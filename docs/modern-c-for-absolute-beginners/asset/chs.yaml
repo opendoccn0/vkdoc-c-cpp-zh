@@ -1,0 +1,2230 @@
+- '
+
+
+  ![](img/979-8-8688-0224-9_CoverFigure.jpg)
+
+
+  ISBN 979-8-8688-0223-2（印刷版）e-ISBN 979-8-8688-0224-9（电子版） [`doi.org/10.1007/979-8-8688-0224-9`](https://doi.org/10.1007/979-8-8688-0224-9)
+  © Slobodan Dmitrović 2021, 2024 本作品受版权保护。所有权利均由出版商独家许可，涉及材料的全部或部分内容，特别是翻译权、重印权、插图复用权、朗诵权、广播权、微缩胶片或其他任何物理形式的复制权，以及信息存储与检索的传输权、电子改编权、计算机软件权，或目前已知或未来开发的类似或不同方法。本出版物中使用的一般描述性名称、注册商标、商标、服务标志等，即使未作明确声明，也不意味着这些名称不受相关保护法律和法规的约束，因此可自由使用。出版商、作者和编辑假定本书中的建议和信息在出版之日是真实准确的。出版商、作者或编辑均不对本书所含材料或可能存在的任何错误或遗漏提供明示或暗示的担保。出版商对已出版地图中的管辖权主张和机构隶属关系保持中立。
+
+
+  本 Apress 印记由隶属于 Springer Nature 的注册公司 APress Media, LLC 出版。
+
+
+  注册公司地址为：1 New York Plaza, New York, NY 10004, U.S.A.
+
+
+  *献给 Sanja 和 Katarina*
+
+
+  引言
+
+
+  亲爱的读者，恭喜您选择学习 C 编程语言，并感谢您拿起这本书。我是 Slobodan Dmitrović，我将尽我所能带您进入精彩的 C 编程世界。
+
+
+  本书分为五个部分。第一部分介绍 C 语言基础。第二部分讲解 C 标准库，第三部分带我们了解现代 C 标准。第四部分解释现代 C 中的注意事项。最后一部分包含附录。让我们开始吧！
+
+
+  致谢
+
+
+  我要感谢在撰写本书第二版过程中给予我支持的读者、朋友和同行。
+
+
+  我特别感谢 Peter Dunne、Glenn Dufke、Bruce McGee、Tim Crouse、Jens Fudge、Rainer Grimm 和 Rob
+  Machin 所做的工作、帮助和支持。
+
+
+  我感谢 Apress 的优秀专业人士在整个写作过程中给予我的支持。
+
+
+  我感谢所有我遇到并合作过的杰出软件开发者、架构师和企业家。
+
+
+  关于作者 关于技术审校者
+
+
+  '
+- '# 第一部分 C 编程语言
+
+
+  '
+- "# 1. 引言\n\n## 1.1 什么是 C？\n\nC 是一种编程语言——一种通用的、过程式的、编译型编程语言。C 语言由丹尼斯·里奇在 20 世纪 60\
+  \ 年代末至 70 年代初创建。C 程序是分布在多个源文件和头文件中的 C 源代码集合。按照惯例，源文件扩展名为*.c*，头文件扩展名为*.h*。源文件和头文件是包含\
+  \ C 代码的纯文本文件。\n\n## 1.2 C 语言用于什么？\n\nC 语言常用于所谓的*系统编程*，包括操作系统编程、应用程序编程和嵌入式系统编程等。Linux\
+  \ 和 Windows 操作系统的大部分代码都是用 C 语言编写的。C 语言常被用作汇编语言的替代品。C 语言结构能高效地直接映射到硬件层面。\n\n## 1.3\
+  \ C 编译器\n\n要编译和运行 C 程序，我们需要一个 C 编译器。编译器编译 C 程序，将源代码转换为目标文件。然后链接器将目标文件链接在一起，生成可执行文件或库。大多数情况下，我们说*编译*程序，并假设编译过程最终生成一个可运行的可执行文件。在撰写本文时，一些较流行的\
+  \ C 编译器包括：\n\n*   gcc – 作为 GCC 工具链的一部分\n*   Clang – 作为 LLVM 工具链的一部分\n*   Visual\
+  \ C/C++编译器 – 作为 Visual Studio IDE 的一部分\n*   MinGW – GCC 的 Windows 移植版\n\n### 1.3.1\
+  \ 安装编译器\n\n这里，我们介绍如何在 Linux 和 Windows 上安装 C 编译器，以及如何编译和运行程序。\n\n#### 1.3.1.1 在 Linux\
+  \ 上\n\n要在 Linux 上安装 GCC 编译器，打开终端窗口并输入：\n\n```\nsudo apt install build-essential\n\
+  ```\n\n此命令安装 GCC 工具链，我们可以用它来编译、调试和运行 C 程序。使用我们选择的文本编辑器，创建一个包含以下代码的文件：\n\n```\n#include\
+  \ \nint main(void)\n{\nprintf(\"Hello World!\\n\");\n}\n```\n\n将此文件保存为*source.c*。要使用\
+  \ GCC 编译器编译此程序，输入：\n\n```\ngcc source.c\n```\n\n这将生成一个默认名为*a.out*的可执行文件。要运行此文件，在控制台窗口中输入：\n\
+  \n```\n./a.out\n```\n\n运行此程序应在控制台窗口中输出`Hello World!`文本。\n\n注意\n\n上述示例代码仅供演示。目前，我们先接受*source.c*文件中的源代码。我们将在后续章节中详细解释和分析代码。\n\
+  \n要在 Linux 系统上安装 clang 编译器，输入：\n\n```\nsudo apt install clang\n```\n\n此命令安装另一个名为*Clang*的编译器，我们也可以用它来编译程序。要使用\
+  \ clang 编译器编译之前的程序，输入：\n\n```\nclang source.c\n```\n\n和之前一样，编译器编译源文件并生成默认名为*a.out*的可执行文件。要运行此可执行文件，输入：\n\
+  \n```\n./a.out\n```\n\n编译器选择是个人偏好问题。只需将`gcc`替换为`clang`，反之亦然。要启用警告进行编译，输入：\n\n```\n\
+  gcc -Wall source.c\n```\n\n警告不是错误。它们是提示程序中某些内容可能导致错误的消息。我们也希望消除或尽量减少警告。\n\n要生成自定义的可执行文件名，添加`-o`标志，后跟自定义的可执行文件名，这样编译命令变为：\n\
+  \n```\ngcc -Wall source.c -o myexe\n```\n\n现在要运行可执行文件，输入：\n\n```\n./myexe\n```\n\
+  \nISO C 标准规定了 C 编程语言。C 标准有不同版本。我们可以通过添加`-std=`标志，后跟标准名称（如`c99`、`c11`、`c17`和`c2x`（用于即将到来的\
+  \ c23 标准））来指定特定的 C 标准。例如，要为 C99 标准编译，可以写：\n\n```\ngcc -std=c99 -Wall source.c\n\
+  ```\n\n要为 C11 标准编译，使用：\n\n```\ngcc -std=c11 -Wall source.c\n```\n\n要为即将到来的 C23 标准编译，输入：\n\
+  \n```\ngcc -std=c2x -Wall source.c\n```\n\n如果我们希望严格遵守 C 标准规则，可以添加`-pedantic`编译标志。如果代码不符合严格的\
+  \ C 标准规则，此标志会发出警告。一些使用示例如下：\n\n```\ngcc -std=c99 -Wall -pedantic source.c\ngcc -std=c11\
+  \ -Wall -pedantic source.c\ngcc -std=c17 -Wall -pedantic source.c\ngcc -std=c2x\
+  \ -Wall -pedantic source.c #目前用于 C23 标准\n```\n\n要使用单条语句编译并运行程序，输入：\n\n```\ngcc source.c\
+  \ && ./a.out\n```\n\n此语句编译程序，如果编译成功，则执行*a.out*文件。\n\n让我们结合这些选项，在未来的项目中使用以下编译命令。如果使用\
+  \ gcc，我们写：\n\n```\ngcc -Wall -std=c11 -pedantic source.c && ./a.out\n```\n\n如果使用\
+  \ Clang，我们写：\n\n```\nclang -Wall -std=c11 -pedantic source.c && ./a.out\n```\n\n\
+  \n\n\n#### 1.3.1.2 在 Windows 上\n\n在 Windows 上，我们可以安装 *Visual Studio*。选择 *创建新项目*\
+  \ 选项，确保选中 *C++* 选项，选择 *空项目*，然后点击 *下一步*。输入项目名称和解决方案名称，或保留默认值，然后点击 *创建*。至此，我们已创建一个空的\
+  \ Visual Studio 项目。在 *解决方案资源管理器* 窗口中，右键单击项目名称，选择 *添加 – 新建项…*。确保选中 *Visual C++* 选项卡，点击\
+  \ *C++ 文件 (.cpp)* 选项，将文件名修改为 *source.c*，然后点击 *添加*。我们可以使用其他文件名，但扩展名应为 *.c*。双击 *source.c*\
+  \ 文件，将我们之前的 *Hello World* 源代码粘贴进去。按 *F5* 运行程序。若要针对 C11 标准进行编译，请使用 `/std:c11` 编译器开关。若要针对\
+  \ C17 标准进行编译，请使用 `/std:c17` 编译器开关。目前，Visual Studio 支持最高至 C17 的 C 标准。\n\n或者，安装 MinGW（Windows\
+  \ 版最小化 GNU 工具集），并在控制台窗口中使用编译器，操作方式与在 Linux 上相同。\n\n到目前为止，我们已经学习了如何在 Linux 和 Windows\
+  \ 上搭建编程环境，以及如何编译和运行 C 程序。现在，我们准备开始学习 C 语言理论和示例。\n\n## 1.4 C 语言标准\n\nC 编程语言是一种标准化语言。历史上曾出现过不同的\
+  \ C 标准。第一个值得注意的标准是 ANSI C，而现在是被称为 ISO/IEC:9989 标准的 ISO 标准。历年来的一些 C 标准如下：\n\n*  \
+  \ **ANSI C** 标准（简称 ANSI C 和 C89）\n\n*   **C90**（官方名称：ISO/IEC 9899:1990，是 ISO 采纳的\
+  \ ANSI C 标准；C89 和 C90 是同一标准）\n\n*   **C99**（ISO/IEC 9899:1999）\n\n*   **C11**（ISO/IEC\
+  \ 9899:2011）\n\n*   **C17**（ISO/IEC 9899:2018）\n\n*   即将发布的标准，非正式名称为 **C23**（正式名称可能为\
+  \ ISO/IEC 9899:2024）\n\n"
+- "# 2. 我们的第一个程序\n\n本章介绍程序的主入口点、如何使用注释，以及如何编写一个简单的 *“Hello World”* 程序。\n\n## 2.1 main( )\
+  \ 函数\n\n每个生成可执行文件的 C 程序都必须有一个起点。这个起点就是 `main()` 函数。`main` 函数是在我们启动可执行文件时被调用的函数。它是程序的主入口点。`main`\
+  \ 函数的签名如下：\n\n```\nint main(void) {}\n```\n\n`main` 函数的类型是 `int`，代表整数，后面跟着保留名称 `main`，再后面是括号内的空参数列表\
+  \ `(void)`。括号内的名称 `void` 表示该函数不接受任何参数。接下来是用花括号 `{}` 标记的函数体。左花括号 `{` 标记代码块的开始，右花括号\
+  \ `}` 标记代码块的结束。我们将 C 代码写在这些花括号标记的代码块内。当我们启动可执行文件时，我们在此处编写的代码将被执行。\n\n为了提高可读性，我们可以将花括号放在新行：\n\
+  \n```\nint main(void)\n{\n}\n```\n\n我们也可以将左花括号与 `main` 函数定义放在同一行，并将右花括号放在新行：\n\n\
+  ```\nint main(void) {\n}\n```\n\n注意\n\n花括号的放置位置取决于惯例、个人偏好和编码风格。\n\n在早期的 C 标准中，`main`\
+  \ 函数必须包含 `return 0;` 语句。该语句结束程序并将控制权返回给操作系统。返回值为 `0` 表示程序按预期完成执行，即正常结束。如果 `main`\
+  \ 函数返回任何非 `0` 的值，则表示程序意外结束。因此，在以前的标准中，我们的空白程序看起来像这样：\n\n```\nint main(void)\n{\n\
+  return 0;\n}\n```\n\nC 语言中的语句以分号 `;` 结尾。在现代 C 语言中，`main` 函数内的 `return 0;` 语句*不再是必需的*。我们可以省略该语句。当程序执行到右花括号时，其效果与显式编写该语句相同。在现代标准中，我们可以简单地写成：\n\
+  \n```\nint main(void)\n{\n}\n```\n\n我们经常看到以下同样有效的 `main` 签名：\n\n```\nint main()\n\
+  {\nreturn 0;\n}\n```\n\n虽然此签名表示没有参数，但在 ANSI C 中，它可能允许我们使用任意数量的参数调用该函数。由于我们希望避免这种情况，我们将使用\
+  \ `int main(void)` 签名，该签名明确声明该函数不接受参数。\n\n考虑到这一点，在本书中，我们将使用以下 `main` 框架来编写代码：\n\n\
+  ```\nint main(void)\n{\n}\n```\n\n注意\n\n还有另一个接受两个参数的 `main` 签名：`int main(int argc,\
+  \ char* argv[])`。我们将在本书后面学习数组、指针和命令行参数时介绍它。\n\n## 2.2 注释\n\n我们可以在 C 程序中添加注释。注释是对我们有帮助但会被编译器忽略的文本。注释用于记录源代码、作为笔记或注释掉部分源代码。\n\
+  \nC 风格的注释以 `/*` 字符开头，以 `*/` 字符结尾。注释文本位于这些字符之间。示例：\n\n```\nint main(void)\n{\n/*\
+  \ 这是 C 语言中的注释 */\n}\n```\n\n注释也可以是跨越多行的注释：\n\n```\nint main(void)\n{\n/* 这是 C 语言中的\n\
+  多行注释 */\n}\n```\n\n从 C99 开始，我们可以编写以双斜杠 `//` 开头并后跟注释文本的单行注释：\n\n```\nint main(void)\n\
+  {\n// 这是注释\n}\n```\n\n我们可以在不同的行上编写多个单行注释：\n\n```\nint main(void)\n{\n// 这是注释\n//\
+  \ 这是另一条注释\n}\n```\n\n以双斜杠 `//` 开头的注释也被称为 *C++ 风格* *注释*。\n\n## 2.3 Hello World\n\n\
+  让我们编写一个简单的程序，在控制台窗口中输出一条 “Hello World” 消息，并解释每行代码的作用。完整代码如下：\n\n```\n#include \n\
+  int main(void)\n{\nprintf(\"Hello World!\");\n}\n```\n\n第一行 `#include <stdio.h>`\
+  \ 使用 `#include` 预处理器宏将 `<stdio.h>` 头文件的内容包含到我们的 `source.c` 文件中。标准库头文件名 `stdio.h`\
+  \ 用匹配的 `<>` 尖括号括起来。需要使用这个标准库头文件才能使用 `printf()` 函数。我们在 `main` 函数体内使用以下模板调用此函数：\n\n\
+  `printf(\"我们要输出的消息\");`\n\n`printf` 函数接受括号 () 内的一个参数。在我们的例子中，这个参数是一个*字符串常量*或*字符串*\
+  \ `\"Hello World!\"`。字符串文本用双引号 `\"\"` 括起来。整个 `printf(\"Hello World!\")` 函数调用以分号\
+  \ `;` 结尾，然后我们称之为*语句*。在 C 语言中，语句以分号结尾。像 `#include <stdio.h>` 这样的宏不以分号结尾。\n\n我们可以将文本输出到多行。为此，我们需要输出一个换行符，即\
+  \ `\\n`。示例：\n\n```\n#include \nint main(void)\n{\nprintf(\"Hello World!\\n 这是新的一行！\"\
+  );\n}\n```\n\n*输出：*\n\n```\nHello World!\n```\n\n为了提高可读性，我们可以将文本拆分为两个 `printf` 函数调用。请记住，每次我们希望文本在新行开始时，都需要输出换行符\
+  \ `\\n`：\n\n```\n#include \nint main(void)\n{\nprintf(\"Hello World!\\n\");\nprintf(\"\
+  这是新的一行！\");\n}\n```\n\n*输出：*\n\n```\nHello World!\n这是新的一行！\n```\n\n这与在第二个 `printf`\
+  \ 函数调用的开头放置换行符的效果相同：\n\n```\n#include \nint main(void)\n{\nprintf(\"Hello World!\"\
+  );\nprintf(\"\\n 这是新的一行！\");\n}\n```\n\n*输出：*\n\n```\nHello World!\n这是新的一行！\n```\n\
+  \n"
+- "# 3. 类型与声明\n\n在本章中，我们将学习 C 语言中的内置类型和变量声明。\n\n\n\n## 3.1 声明\n\n*声明*用于声明一个（变量）名称。当我们声明一个变量时，需要指定其类型和变量名，编译器会为变量预留内存。这个被占用的空间在内存中被称为*对象*或*数据对象*。这些数据对象通过我们称之为*变量*的名称来访问。在使用变量之前，必须先声明它。声明变量时，我们将`type_name`放在`variable_name`之前，并以分号`;`结束整个语句。声明的伪代码如下所示：\n\
+  \n```\ntype_name variable_name;\n```\n\n我们可以通过逗号分隔来声明多个相同类型的变量：\n\n```\ntype_name\
+  \ variable_name1, variable_name2, variable_name3;\n```\n\n变量名可以包含字母和数字，但不能以数字开头。C\
+  \ 语言是区分大小写的语言，因此`myvar`和`MyVar`是两个不同且独立的名称。变量名不应以下划线开头，例如`_myvar`或`__myvar`。\n\n\
+  ## 3.2 简介\n\n什么是*类型*？类型是一种属性，它描述了一个值的范围以及对这些值允许的操作。类型的实例被称为*对象*或*数据对象*。当我们声明一个变量时，就是在创建一个实例。\n\
+  \nC 语言中有不同的内置类型。例如，一种类型可以容纳（存储）字符，另一种类型可以容纳整数，还有一些类型可用于存储浮点值。部分内置类型包括：\n\n*   `char`\
+  \ – 存储字符值\n*   `int` – 存储整数\n*   `float` – 存储单精度浮点值\n*   `double` – 存储双精度浮点值\n\n\
+  我们的程序数据存储在计算机内存中。计算机内存是一个由称为*位*的内存单元组成的数组。一个位可以有两种状态，我们象征性地将其称为 1 和 0。一组 8 个位通常被称为一个*字节*。一个字节的内存有其自己的标签/编号，我们称之为*地址*。\n\
+  \n我们可以将一个字节可视化为一个矩形区域，即内存中带有地址的已占用空间。这个地址是一个数字，通常用十六进制数表示：\n\n![](img/502111_2_En_3_Fig1_HTML.jpg)\n\
+  \n一个标有“0 乘以 10”的方形结构，用于说明字节。\n\n图 3-1\n\n一个带有地址的字节\n\n类型具有不同的大小。由不同类型变量表示的数据在内存中占用的字节数不同。例如，`char`类型的大小为*一个*字节。我们说它*长度为一个字节*，可用于存储单个字符。其他类型具有不同的大小。例如，`int`类型的大小可以是\
+  \ 4 个字节。\n\n每种类型能容纳的值都有*下限*和*上限*，即类型可以存储的最小值或最大值。\n\n有一些特殊的*限定符*可以应用于上述类型，例如*long*和*unsigned*。我们将在后续章节中更详细地讨论每种类型。\n\
+  \n## 3.3 字符类型\n\n`char`类型允许我们存储单个字符。要在`main`函数体内声明一个`char`类型的变量，我们编写：\n\n```\nint\
+  \ main(void)\n{\nchar mychar;\n}\n```\n\n语句`char mychar;`是一个*变量声明*。简单来说就是：*从现在开始，将有一个名为*\
+  \ `mychar` *的* `char` *类型变量*。我们也说`mychar`*是* `char` *类型*。\n\n在函数`main`内部声明的变量也称为*局部变量*。它对于`main`函数来说是局部的。局部变量默认不会被初始化，并且包含随机值。一旦声明，我们就可以访问该变量。例如，我们可以使用赋值运算符为其赋值：\n\
+  \n```\nint main(void)\n{\nchar mychar;\nmychar = 'a';\n}\n```\n\n`main`函数体内的第一行声明了一个变量，第二行为其赋值为`'a'`。我们使用字符常量`'a'`，通过`=`赋值运算符为变量赋值。字符常量用单引号`''`括起来。字符常量的示例包括'a'、'A'和'z'。某些字符常量必须使用反斜杠字符`\\\
+  `进行*转义*。一些转义序列字符包括：\n\n*   *换行符* `'\\n'`\n*   *单引号字符* `'\\''`\n*   *双引号字符* `'\\\"\
+  '`\n*   *制表符* `'\\t'`\n\n字符类型`char`也是一种整型。我们可以说它是一个小整数。在`char`类型中，每个字符常量都由*编码表*中对应的数字表示。这个编码表被称为*字符集*，根据实现的不同，它可能是\
+  \ ASCII 或其他表。例如，前面的字符常量`'a'`在 ASCII 表中由数字`97`表示。因此，我们可以将值`97`赋给我们的`mychar`变量，底层的字节值将是相同的：\n\
+  \n```\nint main(void)\n{\nchar mychar;\nmychar = 97;\n}\n```\n\n它使用不同的常量表示相同的字节值，要么使用字符常量`'a'`，要么使用整数常量`97`。在大多数情况下，我们将使用字符常量为`char`变量赋值。\n\
+  \n我们也可以将`char`类型视为一种小整数类型。\n\n除了先声明变量再为其赋值，我们也可以*初始化*变量：\n\n```\nint main(void)\n\
+  {\nchar mychar = 97;\n}\n```\n\n要打印出变量的值，我们将使用`printf`函数。要打印单个变量的值，我们使用以下语法调用`printf`函数：\n\
+  \n```\nprintf(\"%格式说明符\", 变量名);\n```\n\n如果要打印多个变量，我们将在双引号中使用多个格式说明符/占位符，后跟一个逗号分隔的变量列表：\n\
+  \n```\nprintf(\"%格式说明符 1 %格式说明符 2\", 变量名 1, 变量名 2);\n```\n\n`%格式说明符 1`部分是变量`变量名\
+  \ 1`值的占位符和格式说明符。格式说明符指定了当我们将变量发送到输出/控制台窗口时，应如何格式化/解释该变量。`%格式说明符 2`是变量`变量名 2`值的占位符，以此类推。格式说明符也称为*转换说明符*。\n\
+  \n要将字符变量作为实际字符打印出来，我们可以使用`c`格式说明符：\n\n```\n#include \nint main(void)\n{\nchar mychar;\n\
+  mychar = 'a';\nprintf(\"%c\", mychar);\n}\n```\n\n*输出：*\n\n```\na\n```\n\n解释：`printf()`函数将数据写入*标准输出*，即我们的控制台窗口。`printf`函数可以接受多个参数。第一个参数是双引号括起来的文本。在双引号文本内部，有一个用于我们变量的占位符。这个占位符由一个起始的百分号**%**后跟*格式说明符*组成，在我们的例子中是**c**。不同的类型有不同的格式说明符。这些说明符决定了变量的值在引号文本中如何呈现/打印。\n\
+  \n\n\n要打印字符变量的整数值，我们使用 `%d` 或 `%i` 格式说明符：\n\n```\n#include \nint main(void)\n{\n\
+  char mychar;\nmychar = 'a';\nprintf(\"%d\", mychar);\n}\n```\n\n*输出：*\n\n```\n\n\
+  ```\n\n`char` 类型的大小为一个字节。这意味着 `mychar` 正好占用一个字节的内存存储空间。我们可以使用 `sizeof` 运算符来检查对象的大小。`sizeof`\
+  \ 运算符返回对象或类型的大小（以字节为单位）：\n\n```\n#include \nint main(void)\n{\nchar mychar;\nmychar\
+  \ = 'a';\nprintf(\"The size of a character object is %zu byte(s).\", sizeof(mychar));\n\
+  }\n```\n\n*输出：*\n\n```\nThe size of a character object is 1 byte(s).\n```\n\n`%zu`\
+  \ 格式说明符用于 `sizeof` 运算符的返回类型。`char` 类型的范围因实现而异，但通常在 -128 到 +127 之间。\n\n可以对整型（包括 `char`\
+  \ 类型）应用特殊的 `unsigned` 限定符。此限定符意味着该类型只能保存正值和零。内存大小仍为一个字节，但现在该类型可以保存两倍的正值。`unsigned\
+  \ char` 的最大值通常为 255。示例：\n\n```\n#include \nint main(void)\n{\nunsigned char mychar\
+  \ = 255;\nprintf(\"The value of mychar is: %d\", mychar);\n}\n```\n\n*输出：*\n\n```\n\
+  The value of mychar is: 255\n```\n\n即使是像 `char` 类型这样简单的东西，也涉及相当多的理论，但我们不必担心。每个部分都附有大量的源代码示例和练习。\n\
+  \n## 3.4 整型\n\n整型 `int` 用于存储整数（整型）数值，并对其执行某些操作。要声明一个整型变量，我们编写 `int variable_name;`。让我们编写一个程序，声明一个整型变量并为其赋值：\n\
+  \n```\nint main(void)\n{\nint x;\nx = 123;\n}\n```\n\n我们可以将不同的*整型常量*赋值给 `int` 变量。\n\
+  \n第一种是*十进制整型常量*，由负数和正数表示，例如 -256、`0`、`128` 等。第二种是*八进制常量*。八进制常量以零 `0` 开头，后跟从 `0`\
+  \ 到 `7` 的数字。八进制常量的一个示例是 `012`，它等于十进制值 `10`。第三种是*十六进制常量*。此常量以 `0x` 或 `0X` 开头，后跟从\
+  \ `0` 到 `9` 的符号和从 `A` 到 `F` 的字母。十六进制值 `0xA` 表示十进制数 `10`。让我们编写一个程序，使用十进制、八进制和十六进制表示法将值\
+  \ `10` 赋值给三个不同的整型变量：\n\n```\nint main(void)\n{\nint x;\nx = 10;  // 十进制常量\nint y;\n\
+  y = 012; // 八进制常量\nint z;\nz = 0xA; // 十六进制常量\n}\n```\n\n在此示例中，`x`、`y` 和 `z` 都具有相同的值\
+  \ `10`（十），由三个不同的常量表示。所有这些常量都是 `int` 类型。\n\n我们可以使用不同的格式说明符打印整数值，`%d` 用于十进制，`%o` 用于八进制，`%x`\
+  \ 或 `%X` 用于十六进制表示：\n\n```\n#include \nint main(void)\n{\nint x;\nx = 10;\nprintf(\"\
+  Decimal: %d Octal: %o Hexadecimal: %X\", x, x, x);\n}\n```\n\n*输出：*\n\n```\nDecimal:\
+  \ 10 Octal: 12 Hexadecimal: A\n```\n\n这里，我们打印出相同的值，但使用了三种不同的表示形式。\n\n根据硬件和实现的不同，`int`\
+  \ 类型在内存中通常为 4 字节宽。它可以保存至少从 -32768 到 +32767 的值，但在我们的计算机上，此范围通常是从 -2147483648 到 +2147483647。\n\
+  \n可以对 `int` 类型应用一些*修饰符*或*限定符*。它们是 `signed`、`unsigned`、`short` 和 `long`。整数默认是 *signed*（有符号）的，因此我们通常不写\
+  \ `signed int`，而直接写 `int`。`unsigned` 限定符表示 `int` 类型只能保存正值和零。该类型的大小相同。无符号整数现在可以保存的正数是常规（有符号）`int`\
+  \ 的两倍。\n\n`unsigned int` 的示例如下：\n\n```\n#include \nint main(void)\n{\nunsigned int\
+  \ x = 123456789u;\nprintf(\"The value of an unsigned integer is: %u\", x);\n}\n\
+  ```\n\n*输出：*\n\n```\nThe value of an unsigned integer is: 123456789\n```\n\n我们可以重写前面的示例，省略\
+  \ `int` 部分：\n\n```\n#include \nint main(void)\n{\nunsigned x = 123456789u;\nprintf(\"\
+  The value of an unsigned integer is: %u\", x);\n}\n```\n\n*输出：*\n\n```\nThe value\
+  \ of an unsigned integer is: 123456789\n```\n\n注意\n\n在 `int` 类型上使用这些说明符中的任何一个时，我们可以省略\
+  \ `int` 部分，只写说明符的名称。\n\n无符号整型常量带有 `u` 或 `U` 后缀，例如我们的 `123456789u` 值。我们使用 `%u` 说明符来打印无符号整数的值。\n\
+  \n可以应用的其他说明符是 `short` 和 `long`。这些说明符会改变整型的长度。`short` 类型通常长度为 `2` 字节，`long` 类型长度至少为\
+  \ `4` 字节。以下是一个演示 `short` 和 `long` 类型使用的源代码示例：\n\n```\n#include \nint main(void)\n\
+  {\nshort x;\nx = 1234;\nprintf(\"The value of a short integer is: %d\\n\", x);\n\
+  long y;\ny = 123456789l;\nprintf(\"The value of a long integer is: %ld\\n\", y);\n\
+  }\n```\n\n*输出：*\n\n```\nThe value of a short integer is: 1234\nThe value of a long\
+  \ integer is: 123456789\n```\n\n第一部分声明了一个 `short` 整数 `x`，并使用 `%d` 格式打印其值。`%d` 占位符后面的\
+  \ `\\n` 只是一个换行符，不是说明符的一部分。第二部分声明了一个 `long` 整数 `y`。长整型常量带有 `l` 或 `L` 后缀，例如我们的 `123456789l`\
+  \ 值。我们使用 `%ld` 格式来打印 `long` 整数的值。\n\n这些类型说明符可以链接在一起，这样我们就可以拥有一个 `unsigned short`：\n\
+  \n```\n#include \nint main(void)\n{\nunsigned short x;\nx = 1234u;\nprintf(\"The\
+  \ value of an unsigned short integer is: %hu\\n\", x);\n}\n```\n\n*输出：*\n\n```\n\
+  The value of an unsigned short integer is: 1234\n```\n\n这里，我们使用 `%hu` 格式说明符来格式化和打印\
+  \ `unsigned short` 的值。我们的 `1234u` 常量也带有 `u` 后缀，因为它属于 `unsigned` 类型。`short` 类型没有特定的后缀。\n\
+  \n要声明并打印 `unsigned long` 值，我们编写：\n\n```\n#include \nint main(void)\n{\nunsigned\
+  \ long y;\ny = 123456789ul;\nprintf(\"The value of an unsigned long variable is:\
+  \ %lu\\n\", y);\n}\n```\n\n*输出：*\n\n```\nThe value of an unsigned long variable\
+  \ is: 123456789\n```\n\n我们使用 `%lu` 格式来打印 `unsigned long` 的值。请注意，我们的 `123456789ul`\
+  \ 常量现在同时带有 `u` 和 `l` 后缀，因为它属于 `unsigned long` 类型。\n\n从 C99 标准开始，还有一种 `long long`\
+  \ 整型，其长度至少为 `8` 字节。它的常量带有 `ll` 或 `LL` 后缀。要打印 `long long` 类型的值，我们使用 `%lld` 或 `%lli`\
+  \ 格式说明符：\n\n```\n#include \nint main(void)\n{\nlong long x;\nx = 123456789ll;\n\
+  printf(\"The value of a long long integer is: %lld\", x);\n}\n```\n\n请记住，至少要为 C99、C11、C17\
+  \ 或 C23 标准进行编译，使用以下命令行编译字符串：\n\n```\ngcc -Wall -std=c99 -pedantic source.c && ./a.out\n\
+  ```\n\n或：\n\n```\ngcc -Wall -std=c11 -pedantic source.c && ./a.out\n```\n\n从 C99\
+  \ 开始，还可以有 `unsigned long long` 类型。它的常量带有 `ull`、`ULL`、`llu` 或 `LLU` 后缀。我们使用 `%llu`\
+  \ 格式说明符来打印该值：\n\n```\n#include \nint main(void)\n{\nunsigned long long x;\nx = 123456789llu;\n\
+  printf(\"The value of an unsigned long long integer is: %llu\", x);\n}\n```\n\n\n\
+  \n## 3.5 浮点类型\n\n有三种类型用于表示浮点数。第一种称为 `float`，第二种称为 `double`，第三种称为 `long double`。\n\
+  \n### 3.5.1 float\n\n`float` 类型是一种用于存储单精度浮点数的类型。该类型宽度为 4 字节。浮点数也称为*实数*。在诸如 `123.456`\
+  \ 这样的浮点数中，包含*整数部分* (123)、*小数点* (.) 和*小数部分* 456。要声明一个 `float` 类型的变量，我们这样写：\n\n```\n\
+  int main(void)\n{\nfloat myfloat;\nmyfloat = 123.456f;\n}\n```\n\n我们将描述两种用于表示浮点值的浮点常量。*浮点常量*，例如\
+  \ `123.456f`，带有后缀 `f` 或 `F`，这使其成为 `float` 类型。同一个值用*指数常量*表示的形式为 `123456e-3f`。它表示\
+  \ *123456* *乘以* *10* 的 *-3* *次方*。要使用指数常量表示数字 `100`，我们可以写成 `1e2f`。要使用十进制常量表示值 `0.123`，我们也可以写成\
+  \ `.123`，省略前导的 `0`。\n\n要打印出 `float` 类型的值，我们使用 `%f` 格式说明符：\n\n```\n#include \nint\
+  \ main(void)\n{\nfloat myfloat;\nmyfloat = 123.456f;\nprintf(\"The value of a floating-point\
+  \ variable is: %f\", myfloat);\n}\n```\n\n*输出：*\n\n```\nThe value of a floating-point\
+  \ variable is: 123.456001\n```\n\n这个示例打印出值 `123.456001`，因为 `%f` 格式说明符的默认精度是 `6`，所以它也会添加（不精确的）`001`\
+  \ 部分。要只打印出三位小数，我们使用 `%.3f` 格式：\n\n```\n#include \nint main(void)\n{\nfloat myfloat;\n\
+  myfloat = 123.456f;\nprintf(\"The value of a floating-point variable is: %.3f\"\
+  , myfloat);\n}\n```\n\n现在输出是 `123.456`，因为 `%.3f` 说明符使用三个位置（字符/位数）来显示浮点值的小数部分。我们也可以使用\
+  \ `%3.3f` 格式说明符来显式指定整数和小数部分的长度。\n\n### 3.5.2 double\n\n另一种用于存储浮点值的类型是 `double` 类型。它宽度为\
+  \ 8 字节，与 `float` 类型相比，提供了更高的精度和更大的范围。要声明一个 `double` 类型的变量，我们这样写：\n\n```\nint main(void)\n\
+  {\ndouble d;\nd = 123.456;\n}\n```\n\n不带后缀的浮点常量，例如我们的 `123.456`，默认是 `double` 类型。因此，对于\
+  \ `double` 类型的简单十进制常量，我们写成 `123.456`；对于指数常量，我们写成 `123456e-3`。\n\n要打印出 `double` 类型的值，我们在\
+  \ `printf` 函数中使用 `%f` 或 `%lf` 格式说明符：\n\n```\n#include \nint main(void)\n{\ndouble\
+  \ mydouble;\nmydouble = 123.456;\nprintf(\"The value of a double variable is: %.3f\"\
+  , mydouble);\n}\n```\n\n*输出：*\n\n```\nThe value of a double variable is: 123.456\n\
+  ```\n\n何时使用 `float`，何时使用 `double`？这取决于上下文、硬件和我们的需求。`float` 比 `double` 占用更少的内存，可能比\
+  \ `double` 更快，但精度较低。当需要更高精度时，我们可以选择 `double`。\n\n通常，我们应该优先选择 `double` 而非 `float`。\n\
+  \n### 3.5.3 long double\n\n第三种浮点类型称为 `long double`。该类型具有更高的精度和更大的范围。要声明这种类型的变量，我们这样写：\n\
+  \n```\nint main(void)\n{\nlong double mylongdouble;\nmylongdouble = 123456.789l;\n\
+  }\n```\n\n`long double` 常量带有 `l` 或 `L` 后缀。要打印出 `long double` 的值，我们使用 `%Lf` 格式说明符：\n\
+  \n```\n#include \nint main(void)\n{\nlong double mylongdouble;\nmylongdouble = 123456.789l;\n\
+  printf(\"The value of a long double variable is: %.3Lf\", mylongdouble);\n}\n```\n\
+  \n*输出：*\n\n```\nThe value of a long double variable is: 123456.789\n```\n\n"
+- "# 4. 练习\n\n## 4.1 带注释的 Hello World\n\n让我们编写一个包含注释的程序，它在一行输出“Hello World!”消息，并在新的一行输出“C\
+  \ rocks!”：\n\n```\n#include \nint main(void)\n{\n// 这是一个注释\n/* 这是一个\n多行注释 */\nprintf(\"\
+  Hello World.\\n\");\nprintf(\"C rocks!.\\n\");\n}\n```\n\n*输出：*\n\n```\nHello World.\n\
+  C rocks!.\n```\n\n### 4.1.1 声明\n\n编写一个程序，分别声明四个类型为 `char`、`int`、`float` 和 `double`\
+  \ 的变量：\n\n```\nint main(void)\n{\nchar c;\nint x;\nfloat f;\ndouble d;\n}\n```\n\
+  \n### 4.1.2 定义\n\n编写一个程序，分别声明并初始化四个类型为 `char`、`int`、`float` 和 `double` 的变量：\n\n\
+  ```\nint main(void)\n{\nchar c = 'a';\nint x = 123;\nfloat f = 123.456f;\ndouble\
+  \ d = 789.101112;\n}\n```\n\n### 4.1.3 输出值\n\n编写一个程序，初始化并打印四个类型分别为 `char`、`int`、`float`\
+  \ 和 `double` 的变量：\n\n```\n#include \nint main(void)\n{\nchar c = 'a';\nint x = 123;\n\
+  float f = 123.456f;\ndouble d = 789.101112;\nprintf(\"%c\\n\", c);\nprintf(\"%d\\\
+  n\", x);\nprintf(\"%f\\n\", f);\nprintf(\"%f\\n\", d);\n}\n```\n\n*输出：*\n\n```\n\
+  a\n\n123.456001\n789.101112\n```\n\n"
+- "# 5. 运算符\n\n运算符是语言的重要组成部分。本章解释它们是什么以及如何使用。关于这个主题似乎有很多理论，但不要担心。我们需要掌握理论部分，以便在本书后面的实际代码示例中使用它。\n\
+  \n## 5.1 介绍\n\n什么是运算符？运算符是一种语言实体，它对其实参执行/应用一个操作并返回一个结果。一个或多个不同的符号用于表示运算符。为了更好地理解术语，让我们看一个简单的数学表达式：`x\
+  \ + y`。这里，`+` 是一个*运算符*。它使用 `x` 和 `y` 执行加法操作。这里，`x` 和 `y` 被称为*操作数*，其中 `x` 是*左操作数*，`y`\
+  \ 是*右操作数*。整个 `x + y` 部分被称为一个*表达式*。\n\n根据操作的类型，我们可以有不同类别的运算符。其中一些是*算术*、*关系*、*赋值*、*逻辑*、*按位*和其他运算符。\n\
+  \n## 5.2 算术运算符\n\n算术运算符对其参数执行算术运算。算术运算符有：\n\n*   `+` – 加法\n\n*   `-` – 减法\n\n* \
+  \  `*` – 乘法\n\n*   `/` – 除法\n\n*   `%` – 取模\n\n*加法运算符* `+` 允许我们将操作数相加。减法允许我们从 `x`\
+  \ 中减去 `y`。乘法运算符将 `x` 和 `y` 相乘，除法运算符将 `x` 除以 `y`。\n\n除法可以是*整数除法*或*浮点除法*。当两个操作数都是某种整数类型（如\
+  \ `int`）时，发生整数除法。这种除法的结果只包含整数部分，余数（小数部分）被丢弃。例如，表达式 `9 / 2` 的结果是 `4`，小数部分 `.5` 被丢弃。由于\
+  \ `9` 和 `2` 都是 `int` 类型，整个表达式的结果也是 `int` 类型。如果只有一个操作数是浮点类型，则整个表达式是浮点类型。例如，`9.0 /\
+  \ 2` 的结果是 `4.5`，因为至少有一个操作数是浮点类型。\n\n让我们看看 `%` 取模运算符的作用。它返回整数除法的余数。表达式 `x % y` 的结果是整数除法\
+  \ `x / y` 的余数。例如，`9 % 2` 的结果等于 `1`。整数除法 9 / 2 的结果等于 4，因为小数部分被丢弃了。而 4 * 2 等于 8。当我们从\
+  \ 9 中减去 8 时，在我们的例子中得到的取模结果等于 1。\n\n`*`、`/` 和 `%` 运算符的优先级高于 `+` 和 `–` 运算符。在像 `x +\
+  \ y * z` 这样的表达式中，子表达式 `y * z` 首先被计算。然后计算 `x +`（子表达式 `y * z` 的结果）。\n\n\n\n## 5.3\
+  \ 赋值运算符\n\n赋值运算符 `=` 用于将值赋给变量或表达式。一个简单赋值运算符的源代码示例如下：\n\n```\n#include \nint main(void)\n\
+  {\nint x;\nx = 123;\nprintf(\"%d\", x);\n}\n```\n\n在 `x = 123` 表达式中，值 `123` 被赋给了变量\
+  \ `x`。在这个表达式中，赋值运算符 `=` 左侧的所有内容称为*左值*表达式，简称 *lhs*。在我们的例子中，它是一个简单的变量 `x`。而赋值运算符右侧的所有内容称为*右值*表达式，简称\
+  \ *rhs*，在这个例子中它是一个整型常量 `123`。我们说赋值运算符*将 rhs 的值赋给 lhs*。在我们的例子中，它将值 `123` 赋给了变量 `x`。我们也可以将一个变量的值赋给另一个变量：\n\
+  \n```\n#include \nint main(void)\n{\nint x;\nint y;\nx = 123;\ny = x;\nprintf(\"\
+  %d\", y);\n}\n```\n\n在 `y = x;` 语句中，我们将 `x` 的值赋给了 `y`。在 `y = x` 表达式中，我们只将 `x` 的*值*的副本赋给了\
+  \ `y`，而不是内存地址。这两个数据对象 `x` 和 `y` 在内存中是两个不同的数据对象。改变其中一个的值不会影响另一个的值。\n\n让我们使用赋值运算符为不同类型的变量赋值，例如\
+  \ `char`、`int` 和 `float`：\n\n```\n#include \nint main(void)\n{\nchar c;\nc = 'A';\n\
+  int x;\nx = 123;\nfloat f;\nf = 123.456f;\nprintf(\"Char: %c int: %d float: %.3f\"\
+  , c, x, f);\n}\n```\n\n这里，我们声明了变量，将常量的值赋给变量，然后打印它们。我们使用了三种不同的类型、常量和格式说明符。\n\n##\
+  \ 5.4 复合赋值运算符\n\n复合赋值运算符对两个操作数执行二元运算，然后将结果赋给其左侧操作数。一些复合赋值运算符包括 `+=`、`-=`、`*=`、`/=`\
+  \ 和 `%=`。\n\n在 `x += 123` 表达式中，复合赋值运算符 `+=` 等价于 `x = x + 123`。示例：\n\n```\n#include\
+  \ \nint main(void)\n{\nint x = 0;\nx += 123;\nprintf(\"%d\", x);\n}\n```\n\n要使用\
+  \ `*=` 复合赋值运算符，我们需要将 `x` 初始化为 `1`，因为我们在复合语句运算符内部使用了乘法：\n\n```\n#include \nint main(void)\n\
+  {\nint x = 1;\nx *= 123;\nprintf(\"%d\", x);\n}\n```\n\n和之前一样，`x *= 123;` 语句是编写\
+  \ `x = x * 123;` 语句的一种更简洁的方式。\n\n## 5.5 关系运算符\n\n关系运算符用于比较两个操作数或表达式的值。它们是：\n\n*\
+  \   `>` – 大于\n*   `<` – 小于\n*   `>=` – 大于或等于\n*   `<=` – 小于或等于\n\n在表达式 `x < y` 中，我们检查\
+  \ `x` 是否小于 `y`。如果为真，整个 `x < y` 表达式的值为 `1`，代表*真*。如果 `x` 不小于 `y`，则整个表达式的计算结果为 `0`，代表*假*。示例：\n\
+  \n```\n#include \nint main(void)\n{\nint x = 123;\nint y = 456;\nint islessthan\
+  \ = x < y;\nint isgreaterthan = x > y;\nprintf(\"“小于”表达式的值是：%d\\n\", islessthan);\n\
+  printf(\"“大于”表达式的值是：%d\\n\", isgreaterthan);\n}\n```\n\n*输出：*\n\n```\n“小于”表达式的值是：1\n\
+  “大于”表达式的值是：0\n```\n\n## 5.6 相等运算符\n\n有两种相等运算符：\n\n*   `==` – 等于\n*   `!=` – 不等于\n\
+  \n在 `x == y` 表达式中，我们检查 `x` 的（值）是否等于 `y`。如果是，整个 `x == y` 表达式的值为 `1`，代表 `true`。如果不是，表达式的值为\
+  \ `0`，代表 `false`。在 `x != y` 表达式中，我们检查 `x` 是否*不等于* `y`。如果为真，表达式的计算结果为 `1`；否则，其值为\
+  \ `0`。示例：\n\n```\n#include \nint main(void)\n{\nint x = 123;\nint y = 456;\nint\
+  \ isequalto = x == y;\nint isnotequalto = x != y;\nprintf(\"“等于”表达式的值是：%d\\n\",\
+  \ isequalto);\nprintf(\"“不等于”表达式的值是：%d\\n\", isnotequalto);\n}\n```\n\n*输出：*\n\n\
+  ```\n“等于”表达式的值是：0\n“不等于”表达式的值是：1\n```\n\n让我们解释一下“*整个 x == y 表达式的值为 1 或 0*”的含义。这意味着表达式本身具有特定类型，并且它们持有值。\n\
+  \n这些表达式通常用作所谓的*条件语句*中的*条件*。它们的值会被检查。如果表达式的计算结果为 `1`，则条件为*真*；如果计算结果为 `0`，则条件为*假*。我们将在本书后面讨论\
+  \ *if 语句*时更详细地介绍这些主题。\n\n## 5.7 逻辑运算符\n\n逻辑运算符对其操作数执行逻辑（布尔）运算，并返回此类运算的结果。逻辑运算符包括：\n\
+  \n*   `&&` – 逻辑与运算符\n*   `||` – 逻辑或运算符\n*   `!` – 一元否定运算符\n\n逻辑运算符 `&&` 对其操作数执行逻辑与运算，当两个操作数都为\
+  \ `1` 时返回 `1`。在所有其他情况下，它返回 `0`。\n\n逻辑运算符 `||` 执行逻辑或运算，当两个操作数都为 `0` 时返回 `0`。在所有其他情况下，它将表达式计算为\
+  \ `1`。一元否定运算符 `!` 对其唯一的右侧操作数执行*否定运算*。因此 `0` 变为 `1`，而 `1` 或任何其他非零值变为 `0`。\n\n示例：\n\
+  \n```\n#include \nint main(void)\n{\nint x = 1;\nint y = 0;\nint myand = x && y;\n\
+  int myor = x || y;\nint mynegation = !x;\nprintf(\"与表达式的值是：%d\\n\", myand);\nprintf(\"\
+  或表达式的值是：%d\\n\", myor);\nprintf(\"非表达式的值是：%d\\n\", mynegation);\n}\n```\n\n*输出：*\n\
+  \n```\n与表达式的值是：0\n或表达式的值是：1\n非表达式的值是：0\n```\n\n## 5.8 自增和自减运算符\n\n自增运算符 `++` 用于给变量加\
+  \ `1`，自减运算符 `--` 用于给变量减 `1`。\n\n这两个运算符都可以以其所谓的*前缀*或*后缀*形式使用。当用在变量名之前时，如 `++my_var`\
+  \ 或 `--my_var`，它们被称为*前缀运算符*。当用在变量名之后时，如 `my_var++` 或 `my_var--`，它们被称为*后缀运算符*。现在我们有了四种可能的组合：\n\
+  \n*   `++var_name` – 前缀 ++ 运算符\n*   `var_name++` – 后缀 ++ 运算符\n*   `--var_name` –\
+  \ 前缀 -- 运算符\n*   `var_name--` – 后缀 -- 运算符\n\n前缀运算符在变量用于表达式之前递增/递减其值。当用作后缀运算符时，程序先计算表达式中的变量，然后再递增其值。\n\
+  \n一个简单的例子：\n\n```\n#include \nint main(void)\n{\nint x = 10;\nint y = 10;\nint myprefix\
+  \ = ++x;\nint mypostfix = y++;\nprintf(\"前缀结果：%d，后缀结果：%d\\n\", myprefix, mypostfix);\n\
+  }\n```\n\n*输出：*\n\n```\n前缀结果：11，后缀结果：10\n```\n\n解释：我们有两个 `int` 变量，`x` 和 `y`，它们的值都是\
+  \ `10`。我们对 `x` 使用前缀 ++ 运算符。在表达式的结果赋给 `myprefix` 变量之前，`x` 先被加 `1`。然后，我们对 `y` 使用后缀运算符。表达式的结果先赋给\
+  \ `mypostfix` 变量，然后该值再加 `1`。\n\n自增和自减运算符将变量值递增/递减 `1`，使我们免于输入：`my_var = myvar +\
+  \ 1` 或 `my_var = myvar - 1`。\n\n注意\n\n我们使用*前缀*还是*后缀*形式，仅在使用这些运算符的**当前** *表达式/语句*的上下文中才相关。当程序流程到达\
+  \ `printf` 点时，`x` 和 `y` 的值都将为 `11`。\n\n还有其他类型的运算符，我们将在本书后续学习更多内容并掌握新知识时进行解释。\n\n\
+  \n\n## 5.9 运算符优先级\n\n某些运算符的优先级高于其他运算符。例如，运算符 `/` 和 `*` 的优先级高于运算符 `+` 和 `-`。这在数学科学中也是如此。例如，在表达式\
+  \ `x + y * z` 中，`y * z` 部分/子表达式会先被求值。然后，这个子表达式的结果会加到 `x` 上，因为 `*` 运算符的优先级高于 `+`\
+  \ 运算符。\n\n如果我们需要先对 `x + y` 子表达式求值，可以用圆括号 `()` 将该子表达式括起来：\n\n```\n(x + y) * z\n```\n\
+  \n这会强制先对 `x + y` 子表达式求值。然后，该子表达式的结果再乘以 `z`。这是因为 `()` 运算符的优先级高于 `+` 和 `*` 运算符。`()`\
+  \ 运算符将各项组合在一起。\n\n以下是一些运算符按优先级从高到低排序的列表：\n\n*   **++ --** – 后缀自增和自减\n\n*   **()**\
+  \ – 函数调用运算符\n\n*   **[]** – 数组下标\n\n*   **.** – 结构体成员访问\n\n*   **->** – 通过指针访问结构体成员\n\
+  \n*   **++ --** – 前缀自增和自减\n\n*   **+ -** – 一元正号和负号\n\n*   **!** – 逻辑非\n\n*   **(类型名)**\
+  \ – 强制类型转换运算符\n\n*   ***** – 解引用运算符\n\n*   **&** – 取地址运算符\n\n*   *** / %** – 乘法、除法和取模\n\
+  \n*   **+ -** – 加法和减法\n\n*   **<< >>** – 按位左移和右移\n\n*   **< <=** – 关系运算符\n\n*  \
+  \ **> >=** – 关系运算符\n\n*   **== !=** – 相等运算符\n\n*   **&&** – 逻辑与\n\n*   **||** –\
+  \ 逻辑或\n\n*   **?:** – 三元条件运算符\n\n*   **=** – 赋值运算符\n\n*   **+= -=** – 复合赋值运算符\n\n"
+- "# 6. 表达式\n\n什么是*表达式*？表达式是运算符和操作数组合在一起，用于执行某些计算并产生结果。表达式有多种类型。有*算术表达式*，如 `x + y`；*比较表达式*，如\
+  \ `x > y`；*赋值表达式*，如 `x = y`；以及*逻辑表达式*，如 `x && y`。\n\n一个表达式可以由多个*子表达式*组成，例如 `z =\
+  \ x + y`。这里，`x + y` 可以被视为*赋值表达式*内部的*算术子表达式*。\n\n整个表达式具有特定的类型。该类型取决于整个表达式结果的性质。例如，如果我们有一个简单的表达式\
+  \ `x + y`，并且 `x` 和 `y` 是 `int` 类型，那么整个表达式也将是 `int` 类型。但如果一个操作数是 `double` 类型，另一个是\
+  \ `int` 类型呢？表达式的结果/类型会是什么？结果将是 `double` 类型，因为 `int` 操作数会被*提升*为 `double` 类型。通常，在算术表达式中，*较小/较窄*的类型会被转换为*较宽*的类型。例如，`char`\
+  \ 会变成 `int`、`float` 或 `double`，具体取决于第二个操作数的类型。\n\n## 6.1 初始化\n\n我们可以在同一行声明一个变量并为其赋值。这种方法称为*初始化*。我们说将变量*初始化*为某个值。初始化的模板是：\n\
+  \n```\n类型名 变量名 = 某个值;\n```\n\n初始化示例：\n\n```\n#include \nint main(void)\n{\nchar\
+  \ c = 'a';\nint x = 123;\nfloat f = 123.456f;\ndouble d = 789.123;\nprintf(\"这些值是:\
+  \ %c, %d, %.3f, %.3f\\n\", c, x, f, d);\n}\n```\n\n*输出：*\n\n```\n这些值是: a, 123, 123.456,\
+  \ 789.123\n```\n\n此示例使用适当的格式说明符初始化并打印了几个不同的变量。如果我们只声明而不初始化这些变量，它们将包含随机的垃圾值。\n\n\
+  `some_type myvar;` 被称为*声明*，而 `some_type myvar = some_value;` 被称为*初始化*或*定义*。初始化（定义）也是一种声明。\n\
+  \n提示\n\n在使用变量之前始终对其进行初始化是一个好习惯。\n\n## 6.2 类型转换\n\n一种类型的表达式可以转换为另一种类型的表达式。某些转换是隐式的，会自动发生。我们也可以使用\
+  \ `(转换到的类型)表达式` 语法*显式地*将表达式转换为特定类型。一个*显式*将 `char` 类型转换为 `int` 类型的简单示例：\n\n```\n\
+  #include \nint main(void)\n{\nchar c = 'A';\nint x;\nx = (int)c;\nprintf(\"结果是:\
+  \ %d\\n\", x);\n}\n```\n\n以下示例依赖于从 `int` 到 `double` 的隐式转换：\n\n```\n#include \nint\
+  \ main(void)\n{\nint x = 10;\nint y = 30;\ndouble d = x / y;\nprintf(\"结果是: %f\\\
+  n\", d);\n}\n```\n\n*输出：*\n\n```\n结果是: 0.000000\n```\n\n整数除法的结果被隐式转换为 `double` 类型，我们得到了值\
+  \ `0.000000`。假设我们显式地将第一个操作数 `x` 转换为 `double`。在这种情况下，我们会得到浮点数除法的预期结果，即 `0.333333`。示例：\n\
+  \n```\n#include \nint main(void)\n{\nint x = 10;\nint y = 30;\ndouble d = (double)x\
+  \ / y;\nprintf(\"结果是: %f\\n\", d);\n}\n```\n\n*输出：*\n\n```\n结果是: 0.333333\n```\n\
+  \n或者，我们可以使至少一个操作数为 `double` 类型，那么整个表达式将是 `double` 类型，因为在计算 `x / y` 表达式时，另一个 `int`\
+  \ 类型的操作数会自动提升为 `double` 类型。这也称为整数提升。示例：\n\n```\n#include \nint main(void)\n{\ndouble\
+  \ x = 10.0;\nint y = 30;\ndouble d = x / y; // 这里的 y 被提升为 double 类型，因为 x 是 double\
+  \ 类型\nprintf(\"结果是: %f\\n\", d);\n}\n```\n\n*输出：*\n\n```\n结果是: 0.333333\n```\n\n"
+- "# 7. 语句\n\n本章将一般性地解释语句——以分号（`;`）结尾的表达式，以及语言本身内置的语句。\n\n## 7.1 引言\n\n什么是*语句*？语句是以分号符号（`;`）结尾的表达式。例如，`x\
+  \ + y` 是一个*表达式*，但 `x + y;` 是一个*语句*。让我们列出一些我们已经使用过的简单语句：\n\n*   `int x;` – 包含声明的语句\n\
+  \n*   `int x = 123;` – 包含初始化的语句\n\n*   `x = 123;` – 简单的赋值语句\n\n*   `z = x + y;`\
+  \ – 包含多个表达式的语句\n\n*   `x++;` – 包含后缀自增表达式的语句\n\n*   `printf(\"Hello World!\");` –\
+  \ 函数调用语句\n\n除了最后一条语句外，每条语句都称为*表达式语句*，因为它们仅由*表达式*组成。最后一条语句是*函数调用语句*。我们常说语句是*执行*的，而表达式是*求值*的。\n\
+  \n让我们编写一个简单的源代码示例来解释这些术语：\n\n```\n#include \nint main(void)\n{\nint x = 123;\nint\
+  \ y = 456;\nint z = x + y;\nprintf(\"结果是: %d\\n\", z);\n}\n```\n\n*输出：*\n\n```\n\
+  结果是: 579\n```\n\n在此示例中，函数 `main()` 内部的语句按*顺序*一条接一条地执行。函数体内用 `{ }` 标记的语句也称为*复合语句*。整个块通常被称为*语句块*或代码块。\n\
+  \n注意\n\n在标记代码块结束的右花括号 `}` 后面没有分号。\n\n现在，术语问题已经解决，让我们来学习*内置*语句。这些语句是 C 编程语言本身的一部分。它们具有保留名称和特殊语法，可以分为以下几类：\n\
+  \n*选择语句（条件语句）：*\n\n*   `if` 语句\n\n*   `if-else` 语句\n\n*   `switch` 语句\n\n*迭代语句或循环：*\n\
+  \n*   `for` 语句\n\n*   `while` 语句\n\n*   `do-while` 语句\n\n\n\n## 7.2 选择语句\n\n选择语句根据某个表达式（条件）来执行其他语句。如果该表达式的计算结果不是\
+  \ `0`，则继续执行其他语句。这里，我们将解释以下选择语句：\n\n*   `if` 语句\n\n*   `if-else` 语句\n\n*   `switch`\
+  \ 语句\n\n### 7.2.1 if\n\n`if` 语句的语法如下：\n\n```\nif (some_condition)\nsome_statement;\n\
+  ```\n\n`if` 语句首先检查一个表达式（条件）。条件由圆括号 `()` 括起来。如果该条件（表达式）计算结果为真（任何非 `0` 的值），则执行指定的语句。如果条件为假（条件计算结果为\
+  \ `0`），则不执行该语句。\n\n以下示例使用 `if` 语句执行单个 `printf` 语句：\n\n```\n#include \nint main(void)\n\
+  {\nint x = 123;\nif (x < 150)\nprintf(\"The x is less than 150.\\n\");\n}\n```\n\
+  \n`if` 语句首先检查条件。在我们的例子中，它检查 `x` 是否小于某个任意数字 `150`。如果是，则条件为真，并执行 `printf` 语句。如果条件为假，则不会执行\
+  \ `printf` 调用。\n\n`if` 语句也可以执行用花括号 `{}` 标记的语句块/多条语句。语法如下：\n\n```\nif (some_condition)\n\
+  {\nsome_statement_1;\nsome_statement_2;\nsome_statement_3;\n// ...\n}\n```\n\n一个使用\
+  \ `if` 语句执行语句块的示例：\n\n```\n#include \nint main(void)\n{\nint x = 123;\nif (x < 150)\n\
+  {\nprintf(\"The x is less than 150.\\n\");\nprintf(\"This is a second statement.\\\
+  n\");\n}\n}\n```\n\n*输出：*\n\n```\nThe x is less than 150.\nThis is a second statement.\n\
+  ```\n\n`if` 语句是逻辑运算符 `&&` 和 `||` 的完美使用场景，这些运算符可以作为条件表达式的一部分出现。一个使用逻辑与运算符 `&&` 的示例：\n\
+  \n```\n#include \nint main(void)\n{\nint x = 123;\nint y = 456;\nif (x < 150 &&\
+  \ y > 150)\n{\nprintf(\"The condition is true.\\n\");\n}\n}\n```\n\n*输出：*\n\n```\n\
+  The condition is true.\n```\n\n这个 `if` 语句中的条件表明：如果 **同时满足** *x 小于 150* **且** *y\
+  \ 大于 150*，则整个条件为真，并执行 `printf` 语句。现在让我们编写一个类似的示例，但使用逻辑或运算符 `||`：\n\n```\n#include\
+  \ \nint main(void)\n{\nint x = 123;\nint y = 456;\nif (x < 150 || y > 150)\n{\n\
+  printf(\"The condition is true.\\n\");\n}\n}\n```\n\n*输出：*\n\n```\nThe condition\
+  \ is true.\n```\n\n这个条件检查 **是否** x 小于 150 **或** y 大于 150。如果 **其中任一** 条件为真，则整个表达式为真，并在代码块内调用/执行\
+  \ `printf` 函数。\n\n要在 `if` 语句条件中使用否定运算符 `!`，我们可以这样写：\n\n```\n#include \nint main(void)\n\
+  {\nint x = 0;\nif (!x)\n{\nprintf(\"The condition is true.\\n\");\n}\n}\n```\n\n\
+  *输出：*\n\n```\nThe condition is true.\n```\n\n在这个例子中，否定运算符 `!` 对 `x` 的值取反。由于 `x`\
+  \ 是 `0`，否定运算符将其变为 `1`，代表 `true`，使得整个 `!x` 表达式为 `true`。现在条件为 `true`，`if` 语句执行包含我们\
+  \ `printf` 函数的代码块。\n\n注意\n\n在 **if** 和其他条件语句中，始终使用 **{}** 标记的代码块是一种良好的实践，即使代码块中只包含一条语句也是如此。这是出于可读性的考虑。\n\
+  \n### 7.2.2 if-else\n\n除了 `if` 语句，还有 `if-else` 变体。`if-else` 语句的语法如下：\n\n```\nif\
+  \ (some_condition)\nsome_statement_1;\nelse\nsome_statement_2;\n```\n\n`if-else`\
+  \ 语句检查条件值，如果条件为真，则执行 `some_statement1`。如果条件为假，则执行 `else` 关键字后面的 `some_statement_2`。示例：\n\
+  \n```\n#include \nint main(void)\n{\nint x = 123;\nif (x < 150)\nprintf(\"The condition\
+  \ is true. X is less than 150.\\n\");\nelse\nprintf(\"The condition is false. X\
+  \ is not less than 150.\\n\");\n}\n```\n\n*输出：*\n\n```\nThe condition is true. X\
+  \ is less than 150.\n```\n\n这个示例使用一个简单的条件来检查 `x` 是否小于某个任意数字 `150`。如果条件为真，则执行第一个\
+  \ `printf` 函数。否则，当 `x` 不小于 `150` 时（条件为假），执行第二个 `printf` 语句。\n\n要在 `if` 或 `else`\
+  \ 部分中执行多条语句，我们用代码块 `{}` 将语句括起来：\n\n```\n#include \nint main(void)\n{\nint x = 123;\n\
+  if (x < 150)\n{\nprintf(\"The condition is true. X is less than 150.\\n\");\nprintf(\"\
+  This is the second statement in the if-block.\\n\");\n}\nelse\n{\nprintf(\"The condition\
+  \ is false. X is not less than 150.\\n\");\nprintf(\"This is the second statement\
+  \ in the else-block.\\n\");\n}\n}\n```\n\n*输出：*\n\n```\nThe condition is true. X\
+  \ is less than 150.\nThis is the second statement in the if-block.\n```\n\n如前所述，在执行条件语句中的语句时，使用代码块\
+  \ `{}` 是一种良好的实践，即使只有一条语句需要执行也是如此：\n\n```\n#include \nint main(void)\n{\nint x =\
+  \ 123;\nif (x < 150)\n{\nprintf(\"The condition is true. X is less than 150.\\n\"\
+  );\n}\nelse\n{\nprintf(\"The condition is false. X is not less than 150.\\n\");\n\
+  }\n}\n```\n\n*输出：*\n\n```\nThe condition is true. X is less than 150.\n```\n\n\n\
+  \n### 7.2.3 switch\n\n`switch` 语句根据整型表达式的值来执行代码。其语法如下：\n\n```\nswitch (expression)\n\
+  {\ncase value_1:\nstatements;\nbreak;\ncase value_2:\nstatements;\nbreak;\ncase\
+  \ value_3:\nstatements;\nbreak;\ndefault:\nstatement;\nbreak;\n}\n```\n\n上述代码是一个\
+  \ `switch` 语句的蓝图。让我们将前面冗长的语法分解成伪代码片段，并逐一分析 `switch` 语句的结构。\n\n`switch` 语句会计算括号内表达式的值，其后是用\
+  \ `{}` 标记的 `switch` 语句体。括号内的表达式必须是 `char`、`int`、`signed`、`unsigned` 或 `enum` 类型（我们将在本书后面介绍枚举）。到目前为止，它看起来像这样：\n\
+  \n```\nswitch (expression)\n{\n}\n```\n\n`switch` 语句体可以包含一个或多个 `case` 标签。每个 `case`\
+  \ 标签都有一个*常量表达式*，其类型为 `char`、`int`、`signed`、`unsigned` 或 `enum`，后跟一个冒号（`:`）。现在 `switch`\
+  \ 语句看起来像这样：\n\n```\nswitch (expression)\n{\ncase value_1:\ncase value_2:\ncase value_3:\n\
+  }\n```\n\n如果 `case:` 标签内的常量表达式的值与表达式的值匹配，则执行该 `case` 标签内的语句。该语句后需要跟一个 `break;` 语句。`break`\
+  \ 或 `return` 语句会退出 `switch` 语句。如果我们省略 `break;` 语句，代码将会“穿透”，这意味着下一个 `case` 标签中的代码也会被执行。现在，我们的\
+  \ switch 语句看起来像这样：\n\n```\nswitch (expression)\n{\ncase value_1:\nsome_statement;\n\
+  break;\ncase value_2:\nsome_statement;\nbreak;\ncase value_3:\nsome_statement;\n\
+  break;\n}\n```\n\n最后，还有一个 `default:` 标签。如果没有一个 `case` 标签的值与表达式的值匹配，则执行 `default:`\
+  \ 标签内的语句。在 `default` 标签中也放置一个 `break` 语句是一个好习惯。我们完整的伪代码 switch 语句现在看起来像这样：\n\n```\n\
+  switch (expression)\n{\ncase value_1:\nstatements;\nbreak;\ncase value_2:\nstatements;\n\
+  break;\ndefault:\nstatement;\nbreak;\n}\n```\n\n现在，我们准备编写一个使用 `switch` 语句的完整源代码示例：\n\
+  \n```\n#include \nint main(void)\n{\nint x = 123;\nswitch (x)\n{\ncase 100:\nprintf(\"\
+  The value of x is 100.\\n\");\nbreak;\ncase 123:\nprintf(\"The value of x is 123.\\\
+  n\");\nbreak;\ncase 456:\nprintf(\"The value of x is 456.\\n\");\nbreak;\ndefault:\n\
+  printf(\"None of the above values matches the value of x.\\n\");\nbreak;\n}\n}\n\
+  ```\n\n*输出：*\n\n```\nThe value of x is 123.\n```\n\n此示例将整型变量 `x` 初始化为 `123`。然后，它使用\
+  \ `switch` 语句检查 `x` 的值是否等于 `100`、`123` 或 `456`。由于第二个 `case` 标签确实检查了值 `123`，因此执行该标签中的\
+  \ printf 语句。\n\n现在让我们编写一个使用 `char` 类型的示例：\n\n```\n#include \nint main(void)\n{\n\
+  char c = 'a';\nswitch (c)\n{\ncase 'a':\nprintf(\"The value of c is 'a'.\\n\");\n\
+  break;\ncase 'b':\nprintf(\"The value of c is 'b'.\\n\");\nbreak;\ncase 'c':\nprintf(\"\
+  The value of c is 'c'.\\n\");\nbreak;\ndefault:\nprintf(\"None of the above values\
+  \ matches the value of c.\\n\");\nbreak;\n}\n}\n```\n\n*输出：*\n\n```\nThe value of\
+  \ c is 'a'.\n```\n\n我们将一个 `char` 变量初始化为 `'a'`。`switch` 语句检查匹配的值，并执行相应 `case` 标签中的代码。我们现在使用的是\
+  \ `char` 类型。这意味着 `case` 标签中的常量表达式现在可以使用用单引号 `''` 标记的*字符常量*。在这里，第一个 `case` 标签内的值与变量\
+  \ `c` 的值匹配，因此执行该标签内的语句。\n\n当我们想要检查多个值并据此执行相应操作时，我们使用 `switch` 语句。`switch` 语句相当于拥有多个\
+  \ `if` 分支。\n\n## 7.3 迭代语句\n\n迭代语句允许我们多次/重复地执行其他语句。这些语句也称为*循环*。C 语言中有三种不同的循环：\n\n\
+  *   `while` 循环\n*   `do-while` 循环\n*   `for` 循环\n\n### 7.3.1 while\n\n`while` 语句的语法如下：\n\
+  \n```\nwhile(some_expression)\n{\nsome_statements;\n}\n```\n\n当括号内的表达式为真/不等于 0 时，`while`\
+  \ 语句会执行一条或多条语句。一个简单的示例，打印一条消息`五`次：\n\n```\n#include \nint main(void)\n{\nint mycounter\
+  \ = 0;\nwhile (mycounter < 5)\n{\nprintf(\"Hello World from a while loop.\\n\");\n\
+  mycounter++;\n}\n}\n```\n\n解释：我们将一个表示计数器的变量初始化为 `0`。`while` 语句计算括号内的表达式 `mycounter\
+  \ < 5`。如果该表达式为真/非 0，则 `while` 循环执行 `while` 循环体内的代码。此过程重复，直到 `mycounter < 5` 变为假/0。在此示例中，`while`\
+  \ 循环体内有两条语句。第一条语句打印一条简单的消息，第二条语句 `mycounter++;` 将计数器加一。在某个时刻，`mycounter` 将获得值 5，导致条件\
+  \ `mycounter < 5` 变为 0，`while` 语句结束。通常，`while` 循环可能执行 0 次或更多次，因为其条件在开头。\n\n### 7.3.2\
+  \ do-while\n\n`do-while` 语句的语法如下：\n\n```\ndo\n{\nsome_statements;\n} while (some_expression);\n\
+  ```\n\n`do-while` 循环在条件/表达式为真/非 0 时，持续执行语句。换句话说，它重复执行一个代码块，直到条件变为 0/假。`do-while`\
+  \ 语句保证其体内的语句*至少执行一次*。这是因为条件位于末尾，在 `do-while` 代码块之后。让我们编写一个使用 `do-while` 循环显示五次消息的示例：\n\
+  \n```\n#include \nint main(void)\n{\nint mycounter = 0;\ndo\n{\nprintf(\"Hello World\
+  \ from a do-while loop.\\n\");\nmycounter++;\n} while (mycounter < 5);\n}\n```\n\
+  \n解释：该示例将整型变量初始化为 0。然后 `do-while` 代码块执行 `printf` 和 `mycounter++` 语句。接着检查条件 `mycounter\
+  \ < 5`。如果条件计算结果为非 0，则再次执行代码块内的代码。一旦 `mycounter` 达到值 5，条件 `mycounter < 5` 计算结果为 0，`do-while`\
+  \ 循环退出。\n\n\n\n### 7.3.3 for\n\n`for`循环的基本结构如下：\n\n```\nfor (初始化; 条件; 迭代;)\n{\n\
+  // 循环体\n}\n```\n\n只要*条件*为真，`for`循环就会重复执行其循环体中的语句。除了条件之外，`for`循环还包含*初始化*和*迭代*部分。\n\
+  \n`for`循环在初始化部分初始化一个计数器变量，检查条件，执行循环体，然后在迭代部分递增或递减计数器。只要条件为真，循环就会继续执行循环体中的语句。\n\n\
+  简而言之，`for`循环就像一个`while`循环，但它有自己的*计数器*、一个*条件*和一个*迭代*部分。让我们编写一个示例，打印五次消息：\n\n```\n\
+  #include \nint main(void)\n{\nfor (int i = 0; i < 5; i++)\n{\nprintf(\"Hello World\
+  \ from a for loop.\\n\");\n}\n}\n```\n\n解释：在 for 循环部分，我们声明了一个名为 i 的整数变量并将其初始化为 0。这个变量将作为我们的计数器，并且这个表达式只计算一次。接下来，计算条件\
+  \ `i < 5`。如果计算结果为真/非 0，则执行 `for` 循环体中的语句。然后，在 `i++;` 部分将 `i` 变量递增 1。现在，整个过程（除了初始化部分）重复进行。当\
+  \ `i` 达到 5 时，条件 `i < 5` 计算结果为 0，`for` 循环退出。\n\n要执行循环体十次，我们将条件重写为 `i < 10,` 等等。计数器也可以在迭代部分使用前缀变体：\n\
+  \n```\n#include \nint main(void)\n{\nfor (int i = 0; i < 5; ++i)\n{\nprintf(\"Hello\
+  \ World from a for loop.\\n\");\n}\n}\n```\n\n要打印出计数器的值，我们编写：\n\n```\n#include \n\
+  int main(void)\n{\nfor (int i = 0; i < 5; i++)\n{\nprintf(\"Counter value: %d\\\
+  n\", i);\n}\n}\n```\n\n计数器变量 `i` 的类型也可以是 `size_t`（代表无符号整数类型）、`unsigned` 等类似类型。\n\
+  \n计数器本身不必从 0 开始，它可以从任何数字开始。按照惯例，它从 0 开始。`for` 循环通常用于打印数组元素，这些元素本身也是从 0 开始索引的。当我们学习*数组*和*数组索引*时，我们将更详细地介绍这一点。\n\
+  \n简而言之，`for` 循环是一种方便的方式，可以在访问索引/计数器的同时，重复执行给定（固定）次数的语句。一个例子是遍历数组元素。我们将在后续章节中讨论这个主题。\n\
+  \n"
+- "# 8. 练习\n\n## 8.1 算术运算\n\n编写一个程序，初始化两个 int 数字。声明第三个 int 变量，表示前两个整数的和。打印结果：\n\n\
+  ```\n#include \nint main(void)\n{\nint x = 123;\nint y = 456;\nint z = x + y;\n\
+  printf(\"The result is: %d\\n\", z);\n}\n```\n\n*输出：*\n\n```\nThe result is: 579\n\
+  ```\n\n## 8.2 整数除法\n\n编写一个执行整数除法的程序：\n\n```\n#include \nint main(void)\n{\nint x\
+  \ = 9;\nint y = 2;\nint z = x / y;\nprintf(\"The result is: %d\\n\", z);\n}\n```\n\
+  \n*输出：*\n\n```\nThe result is: 4\n```\n\n## 8.3 浮点除法与类型转换\n\n编写一个程序，使用整数操作数执行浮点除法。将其中一个操作数转换为\
+  \ double 类型以获得浮点结果：\n\n```\n#include \nint main(void)\n{\nint x = 9;\nint y = 2;\n\
+  double z = (double)x / y;\nprintf(\"The result is: %.3f\\n\", z);\n}\n```\n\n*输出：*\n\
+  \n```\nThe result is: 4.500\n```\n\n## 8.4 相等运算符\n\n编写一个程序，检查两个整数变量是否具有相同的值。\n\n\
+  ```\n#include \nint main(void)\n{\nint x = 10;\nint y = 20;\nif (x == y)\n{\nprintf(\"\
+  The values are equal.\\n\");\n}\nelse\n{\nprintf(\"The values are not equal.\\n\"\
+  );\n}\n}\n```\n\n*输出：*\n\n```\nThe values are not equal.\n```\n\n## 8.5 关系运算符和逻辑运算符\n\
+  \n编写一个程序，检查一个整数变量是否大于 50 且小于 100。\n\n```\n#include \nint main(void)\n{\nint x =\
+  \ 75;\nif (x > 50 && x < 100)\n{\nprintf(\"The value is greater than 50 and less\
+  \ than 100.\\n\");\n}\nelse\n{\nprintf(\"The value is not within the (50..100) range.\\\
+  n\");\n}\n}\n```\n\n*输出：*\n\n```\nThe value is greater than 50 and less than 100.\n\
+  ```\n\n## 8.6 switch 语句\n\n编写一个程序，定义一个值为 2 的简单整数变量。使用 `switch` 语句检查该值是否在 `[1..3]`\
+  \ 范围内：\n\n```\n#include \nint main(void)\n{\nint x = 2;\nswitch (x)\n{\ncase 1:\n\
+  printf(\"The value is equal to 1.\\n\");\nbreak;\ncase 2:\nprintf(\"The value is\
+  \ equal to 2.\\n\");\nbreak;\ncase 3:\nprintf(\"The value is equal to 3.\\n\");\n\
+  break;\ndefault:\nprintf(\"The value is not inside the [1..3] range.\\n\");\nbreak;\n\
+  }\n}\n```\n\n*输出：*\n\n```\nThe value is equal to 2.\n```\n\n## 8.7 迭代语句\n\n编写一个程序，使用\
+  \ for 循环和 while 循环将一个整数变量递增并打印十次：\n\n```\n#include \nint main(void)\n{\nprintf(\"\
+  Using a for-loop:\\n\");\nfor (int i = 0; i < 10; i++)\n{\nprintf(\"%d \", i);\n\
+  }\nprintf(\"\\nUsing a while-loop:\\n\");\nint counter = 0;\nwhile (counter < 10)\n\
+  {\nprintf(\"%d \", counter);\ncounter++;\n}\n}\n```\n\n*输出：*\n\n```\nUsing a for\
+  \ loop:\n0 1 2 3 4 5 6 7 8 9\nUsing a while loop:\n0 1 2 3 4 5 6 7 8 9\n```\n\n"
+- "# 9. 数组\n\n什么是数组？数组是一个或多个相同类型的数据对象，在内存中彼此相邻放置。一旦声明，数组的大小是固定的，我们不能向数组添加或从中删除元素。数组本身也是一种类型。\n\
+  \n## 9.1 声明\n\n数组是某种类型的一个（或多个）元素的序列。要声明数组，我们使用以下语法：\n\n```\n类型名 数组名[数组大小];\n```\n\
+  \n要声明一个包含五个整数的数组，我们编写：\n\n```\nint main(void)\n{\nint myarr[5];\n}\n```\n\n方括号 `[]`\
+  \ 中的数字 5 表示数组元素的数量。在我们的示例中，我们声明了一个包含五个元素的数组，因此编译器为五个整数保留了内存空间。\n\n要声明一个包含五个浮点数的数组，例如，我们将编写：\n\
+  \n```\nint main(void)\n{\nfloat myarr[5];\n}\n```\n\n数组元素是有索引的。第一个数组元素的索引为 0，最后一个数组元素的索引为\
+  \ *元素数量 - 1*。\n\n## 9.2 下标运算符\n\n使用下标运算符 `[]` 和索引来访问单个数组元素。要访问第一个数组元素，我们编写 `myarr[0]`。要访问第二个数组元素，我们编写\
+  \ `myarr[1]`。使用此运算符，我们可以为每个数组元素赋值。示例：\n\n```\nint main(void)\n{\nint myarr[5];\n\
+  myarr[0] = 10;\nmyarr[1] = 20;\nmyarr[2] = 30;\nmyarr[3] = 40;\nmyarr[4] = 50;\n\
+  }\n```\n\n要打印整个数组，我们可以使用 `for` 循环和下标运算符 []：\n\n```\n#include \nint main(void)\n\
+  {\nint myarr[5];\nmyarr[0] = 10;\nmyarr[1] = 20;\nmyarr[2] = 30;\nmyarr[3] = 40;\n\
+  myarr[4] = 50;\nfor (int i = 0; i < 5; i++)\n{\nprintf(\"%d \", myarr[i]);\n}\n\
+  }\n```\n\n*输出：*\n\n```\n10 20 30 40 50\n```\n\n在这个示例中，我们使用了一个 `for` 循环来遍历整个数组并打印出各个数组元素。循环有一个从\
+  \ 0 到 4 的计数器 `i`。我们在下标运算符 `[i]` 中使用这个变量作为索引，通过 `myarr[i]` 访问并打印出各个数组元素。\n\n现在让我们同时打印出数组索引和数组值：\n\
+  \n```\n#include \nint main(void)\n{\nint myarr[5];\nmyarr[0] = 10;\nmyarr[1] = 20;\n\
+  myarr[2] = 30;\nmyarr[3] = 40;\nmyarr[4] = 50;\nfor (int i = 0; i < 5; i++)\n{\n\
+  printf(\"myarr[%d] = %d\\n\", i, myarr[i]);\n}\n}\n```\n\n*输出：*\n\n```\nmyarr[0]\
+  \ = 10\nmyarr[1] = 20\nmyarr[2] = 30\nmyarr[3] = 40\nmyarr[4] = 50\n```\n\n在这个示例中，计数器\
+  \ `i` 代表数组元素的索引，表达式 `myarr[i]` 代表数组元素的值。\n\n\n\n## 9.3 数组初始化\n\n除了逐个为数组元素赋值，我们还可以使用*花括号列表*\
+  \ `{value1, value2, value3, ...}` 来*初始化*整个数组。示例：\n\n```\n#include \nint main(void)\n\
+  {\nint myarr[5] = {10, 20, 30, 40, 50};\nfor (int i = 0; i < 5; i++)\n{\nprintf(\"\
+  %d \", myarr[i]);\n}\n}\n```\n\n*输出：*\n\n```\n10 20 30 40 50\n```\n\n这一行代码——`int\
+  \ myarr[5] = {10, 20, 30, 40, 50};`——声明并初始化了一个包含五个元素的数组，其值来自初始化列表 `{ }`。\n\n![](img/502111_2_En_9_Fig1_HTML.jpg)\n\
+  \n一个被均分为四部分的矩形，展示了五个元素的数组。每个方块中依次包含以下数字：10、20、30、40、50。\n\n图 9-1\n\n一个包含五个整数的数组\n\
+  \n花括号初始化列表 `{ }` 内以逗号分隔的值（此处为数字）被称为*初始化器*。数组的第一个元素被初始化为初始化列表中的第一个值，即 10。数组的第二个元素被初始化为列表中的第二个值，即\
+  \ 20，以此类推。\n\n让我们编写一个示例，先初始化数组，然后使用下标运算符更改个别元素的初始值：\n\n```\n#include \nint main(void)\n\
+  {\nint myarr[5] = {10, 20, 30, 40, 50}; /* 初始化数组 */\nfor (int i = 0; i < 5; i++)\n\
+  {\nprintf(\"%d \", myarr[i]);\n}\nprintf(\"\\n\");\nmyarr[0] = 100; /* 更改第一个元素的值\
+  \ */\nmyarr[2] = 300; /* 更改第三个元素的值 */\nfor (int i = 0; i < 5; i++)\n{\nprintf(\"\
+  %d \", myarr[i]);\n}\n}\n```\n\n*输出：*\n\n```\n10 20 30 40 50\n100 20 300 40 50\n\
+  ```\n\n此示例声明并初始化了一个包含五个整数的数组，并打印出整个数组。然后，我们使用下标 `[]` 和赋值运算符 `=` 为第一个和第三个数组元素赋予了新值。和之前一样，我们使用\
+  \ `for` 循环打印出整个数组。\n\n使用初始化器定义数组时，我们不必显式指定数组长度；编译器会为我们完成这项工作。示例：\n\n```\n#include\
+  \ \nint main(void)\n{\nint myarray[] = {10, 20, 30, 40, 50};\nfor (int i = 0; i\
+  \ < 5; i++)\n{\nprintf(\"%d \", myarray[i]);\n}\n}\n```\n\n*输出：*\n\n```\n10 20 30\
+  \ 40 50\n```\n\n编译器根据花括号列表中初始化器的数量推断出数组的大小，此处为 5。该数组声明等同于 `int myarray[5] = {10,\
+  \ 20, 30, 40, 50};`。\n\n## 9.4 字符数组\n\n要初始化字符数组，我们使用*字符串常量*作为初始化器。示例：\n\n```\n#include\
+  \ \nint main(void)\n{\nchar myarray[] = \"Hello\";\nprintf(\"%s\", myarray);\n}\n\
+  ```\n\n*输出：*\n\n```\nHello\n```\n\n`\"Hello\"` 是一个*字符串常量*，也称为*字符串字面量*。它是一个用双引号（`\"\
+  \"`）括起来的字符数组。此字符串常量末尾还隐藏着一个 `\\0` 字符，标志着字符串的结束：\n\n![](img/502111_2_En_9_Fig2_HTML.jpg)\n\
+  \n一个被均分为六部分的矩形，展示了以下字符串常量。字符串常量如下：Hello。\n\n图 9-2\n\n一个以空终止字符结尾的字符数组\n\n我们没有使用 `for`\
+  \ 循环来打印数组中的字符，而是使用了带有 `%s` 格式说明符的 `printf` 函数。`%s` 格式说明符用于打印字符串字符。\n\n`\"Hello\"\
+  ` 字符串常量的长度是 6，其中 5 个是字符，另外 1 个是不可见的*空终止符* `\\0` 字符。我们没有显式指定数组大小。但由于我们提供了初始化器，编译器会为我们推断出数组大小为\
+  \ 6。这等同于我们显式地写成 `char myarray[6] = \"Hello\";`。\n\n当我们想要将相同类型的数据对象分组时，就会使用数组。因此，我们不必声明五个单独的\
+  \ `int` 类型变量，如 `int myvar1`、`myvar2`、`myvar3`、`myvar4` 和 `myvar5;`，而是声明一个包含五个元素的数组变量：`int\
+  \ myarr[5];`。\n\n## 9.5 多维数组\n\n还有数组的数组，即所谓的*多维数组*。要声明一个二维数组，我们使用以下蓝图：\n\n```\n\
+  some_type myarr[number_of_rows][number_of_columns]\n```\n\n让我们编写一个示例，声明并初始化一个包含两行三列的整数数组：\n\
+  \n```\nint main(void)\n{\nint myarr[2][3] = {{1, 2, 3},\n{4, 5, 6}};\n}\n```\n\n\
+  此示例定义了一个二维数组，包含两行（行是水平的）和三列（列是垂直的）。我们使用了与行数一样多的内部初始化列表，每个列表包含与列数一样多的元素，以此来初始化整个数组。内部初始化列表\
+  \ `{1, 2, 3}` 和 `{4, 5, 6}` 以逗号分隔，并由一个外部初始化列表包围。\n\n要打印出这个二维数组，我们使用两个 `for` 循环。示例：\n\
+  \n```\n#include \nint main(void)\n{\nint myarr[2][3] = {{1, 2, 3},\n{4, 5, 6}};\n\
+  for (int i = 0; i < 2; i++)\n{\nfor (int j = 0; j < 3; j++)\n{\nprintf(\"%d \",\
+  \ myarr[i][j]);\n}\nprintf(\"\\n\");\n}\n}\n```\n\n*输出：*\n\n```\n1 2 3\n4 5 6\n\
+  ```\n\n该示例初始化了一个二维数组。我们使用两个 `for` 循环来打印这些值。有一个*外层*循环从 0 到 1，还有一个*内层*循环（循环内部的循环）从\
+  \ 0 到 2。要访问二维数组中的元素，我们使用两个下标运算符，一个紧挨着另一个，如 `myarr[row_index][column_index];`。例如，要访问第一行中的第二个元素，我们写成\
+  \ `myarr[0][1]`；要访问第一列中的第三个元素，我们写成 `myarr[2][0]`；以此类推。外层循环用于索引行，内层循环用于索引列。这样，我们就可以遍历所有行和所有列，并打印出数组。\n\
+  \n## 9.6 数组大小与计数\n\n要确定数组的字节大小，我们可以使用 `sizeof` 运算符。示例：\n\n```\n#include \nint main(void)\n\
+  {\nint arr[3] = {1, 2, 3};\nsize_t arrsize = sizeof(arr);\nprintf(\"数组总字节大小: %ld\\\
+  n\", arrsize);\n}\n```\n\n*输出：*\n\n```\n数组总字节大小: 12\n```\n\n此示例使用 `sizeof(arr)`\
+  \ 表达式来确定整个数组的字节大小。该大小等于 `int` 的大小（在我们的机器上可能是 4 字节）乘以数组元素的数量，即 3。因此，根据机器和编译器的不同，结果很可能等于\
+  \ 12 字节。\n\n要获取数组中的元素数量，我们将数组总大小 `sizeof(arr)` 除以类型的大小（此处为 `sizeof(int)`）。示例：\n\n\
+  ```\n#include \nint main(void)\n{\nint arr[3] = {1, 2, 3};\nsize_t arrcount = sizeof(arr)\
+  \ / sizeof(int);\nprintf(\"数组元素的数量为: %ld\\n\", arrcount);\n}\n```\n\n*输出：*\n\n```\n\
+  数组元素的数量为: 3\n```\n\n元素数量也可以通过将数组总大小除以第一个数组元素的大小 `sizeof(arr[0])` 来获得：\n\n```\n#include\
+  \ \nint main(void)\n{\nint arr[3] = {1, 2, 3};\nsize_t arrcount = sizeof(arr) /\
+  \ sizeof(arr[0]);\nprintf(\"数组元素的数量为: %ld\\n\", arrcount);\n}\n```\n\n*输出：*\n\n\
+  ```\n数组元素的数量为: 3\n```\n\n"
+- "# 10. 指针\n\n数据存储在计算机内存中。CPU 读取并写入此内存。简单来说，计算机内存是一个由称为比特的单元组成的数组。通常，八个比特组成一个字节。内存中的每个字节都有其编号，我们称之为*（内存）地址*。我们的数据对象驻留在这些内存单元中，每个数据对象都有其地址。如果我们知道一个对象的地址，就可以使用指针来访问内存中的数据对象。\n\
+  \n\n\n## 10.1 引言\n\n到目前为止，我们一直使用常规变量来访问内存中的这些数据对象。另一种操作这些数据对象中数据的方式是通过指针。指针就像其他任何变量一样。它属于某种类型，并具有特定的值。指针的类型被称为*指针类型*。指针的值是内存中另一个变量/数据对象的地址。由于指针保存着其他变量或数组元素的地址，我们说它们*指向*其他对象。\n\
+  \n## 10.2 声明与初始化\n\n要声明一个指针，我们使用以下语法：\n\n```\nsome_type* pointer_name;\n```\n\n\
+  类型名称后的星号 `*` 表示这是一个*指针类型*。要声明一个指向 `int` 的指针（指向另一个 int 类型变量的指针），我们写 `int *p;`；指向\
+  \ `float` 类型的指针是 `float *p;`；指向 `char` 类型的指针是 `char *p;`，以此类推。\n\n让我们声明并初始化一个指向\
+  \ `int` 的指针。要使用另一个对象的地址来初始化指针，我们使用取地址运算符 `&`。该运算符返回其操作数的（内存）地址。示例：\n\n```\nint main(void)\n\
+  {\nint x = 123;\nint *p = &x;\n}\n```\n\n这里，我们声明了一个 `int` 类型的变量，并将其初始化为 123。然后，我们声明了一个\
+  \ `int*` 类型的指针，并用 `x` 的地址对其进行初始化。我们说 `p` 现在*指向* `x`，其值就是 `x` 在内存中的地址。\n\n![](img/502111_2_En_10_Fig1_HTML.jpg)\n\
+  \n一幅插图展示了 int 类型的变量。p 块指向 x，123 块。\n\n图 10-1\n\n指向数组的指针\n\n要访问 `p` 所指向的值，我们在指针名称前加上\
+  \ `*` 符号，如 `*p`。这个 `*` 符号被称为*解引用*运算符。我们说我们*解引用指针*。这使我们能够访问和更改 `p` 所指向的值：\n\n```\n\
+  #include \nint main(void)\n{\nint x = 123;\nprintf(\"更改前的值: %d\\n\", x);\nint* p\
+  \ = &x;\n*p = 456;\nprintf(\"更改后的值: %d\\n\", x);\n}\n```\n\n*输出：*\n\n```\n更改前的值:\
+  \ 123\n更改后的值: 456\n```\n\n我们将一个名为 `x` 的简单整型变量初始化为 123。然后，我们声明一个指针，并使用*取地址* `&` 运算符使其*指向*这个变量（内存中的数据对象）。接着，我们通过\
+  \ `*p` 解引用指针，并为所指向的对象赋予一个新值。\n\n简而言之，`*p` *就是* `x` 的值，我们用它来操作 `x` 的值。\n\n现在让我们编写一个包含多个指向多种类型的指针的示例：\n\
+  \n```\n#include \nint main(void)\n{\nchar c = 'a';\nint x = 123;\nfloat f = 456.789f;\n\
+  char *mycharp = &c;\nint *myintp = &x;\nfloat *myfloatp = &f;\nprintf(\"所指向字符的值:\
+  \ %c\\n\", *mycharp);\nprintf(\"所指向整数的值: %d\\n\", *myintp);\nprintf(\"所指向浮点数的值:\
+  \ %.3f\\n\", *myfloatp);\n}\n```\n\n*输出：*\n\n```\n所指向字符的值: a\n所指向整数的值: 123\n所指向浮点数的值:\
+  \ 456.789\n```\n\n这里，我们分别定义了 `char`、`int` 和 `float` 类型的变量。然后，我们声明了指向这些类型的指针，并用变量的地址初始化它们。我们通过解引用指针来打印所指向对象的值。\n\
+  \n有几点我们应该记住：\n\n*   我们可以通过在类型名称旁放置星号来声明指针类型，如 `some_type* p;`，或者通过在变量名称旁放置星号来声明，如\
+  \ `some_type *p;`。这两种方式没有区别。这只是编码风格和个人偏好的问题。\n\n*   在不同的上下文中使用时，星号 * 表示不同的含义。当在声明中使用时，如\
+  \ `some_type *p;`，它表示一个*指针类型*。当在变量名称前使用时，如表达式 `*p;` *或* `*p = some_value;`，星号表示一个*解引用运算符*。\n\
+  \n我们可以重新赋值一个指针，使其指向内存中的另一个对象。示例：\n\n```\n#include \nint main(void)\n{\nint x = 10;\n\
+  int y = 20;\nprintf(\"更改前 x 和 y 的值: %d, %d\\n\", x, y);\nint *p;   /* 声明一个指向 int\
+  \ 的指针，名为 p */\np = &x;   /* p 指向 x */\n*p = 100; /* 通过解引用指针更改 x 的值 */\np = &y; \
+  \  /* p 现在指向 y */\n*p = 200; /* 更改 y 的值 */\nprintf(\"更改后 x 和 y 的值: %d, %d\\n\",\
+  \ x, y);\n}\n```\n\n*输出：*\n\n```\n更改前 x 和 y 的值: 10, 20\n更改后 x 和 y 的值: 100, 200\n\
+  ```\n\n这里，我们定义了两个整型变量。然后我们声明了一个指针 `p`，并通过 `p = &x;` 将其赋值为 `x` 的地址。接着，我们使用解引用后的指针，通过\
+  \ `*p = 100;` 访问并更改 `x` 的值。之后，我们通过 `p = &y` 重新赋值指针，使其指向 `y`。然后，我们通过 `*p = 200;`\
+  \ 将所指向对象（`y`）的值更改为 200。我们打印出更改前后的 `x` 和 `y` 值。这里，我们使用一个指针更改了多个同类型变量的值。\n\n## 10.3\
+  \ 指针与数组\n\n数组和指针之间有许多相似之处。我们可以使用指针指向数组，并用它来访问数组元素。我们只需将指针赋值为数组名即可。示例：\n\n```\n#include\
+  \ \nint main(void)\n{\nint arr[5] = {10, 20, 30, 40, 50};\nint *p = arr; /* p 现在指向第一个数组元素\
+  \ */\nprintf(\"第一个数组元素是: %d\\n\", *p);\n}\n```\n\n*输出：*\n\n```\n第一个数组元素是: 10\n```\n\
+  \n指针现在指向第一个数组元素：\n\n![](img/502111_2_En_10_Fig2_HTML.jpg)\n\n一幅插图展示了第一个数组元素。p 块指向这些字节。\n\
+  \n图 10-2\n\n指向数组第一个元素的指针\n\n我们可以使用下标 `[]` 运算符解引用指针，并利用这种技术打印整个数组。示例：\n\n```\n#include\
+  \ \nint main(void)\n{\nint arr[5] = {10, 20, 30, 40, 50};\nint *p = arr; /* p 现在指向第一个数组元素\
+  \ */\nfor (int i = 0; i < 5; i++)\n{\nprintf(\"%d \", p[i]);\n}\n}\n```\n\n*输出：*\n\
+  \n```\n10 20 30 40 50\n```\n\n`p[i]` 表达式等价于 `*(p + i)` 表达式。每次，我们将指针值增加 `i` 以指向下一个数组元素。然后，我们解引用指针并打印*所指向*的值。\n\
+  \n我们可以使用指针访问单个数组元素。我们只需使用相应数组元素的地址即可。如果我们想通过指针访问第一个和最后一个数组元素，可以这样写：\n\n```\n#include\
+  \ \nint main(void)\n{\nint arr[5] = {10, 20, 30, 40, 50};\nfor (int i = 0; i < 5;\
+  \ i++)\n{\nprintf(\"%d \", arr[i]);\n}\nint *p;\np = &arr[0]; /* 获取第一个数组元素的地址 */\n\
+  *p = 11;     /* 更改其值 */\np = &arr[4]; /* 获取最后一个数组元素的地址 */\n*p = 55;     /* 更改其值\
+  \ */\nprintf(\"\\n 更改后:\\n\");\nfor (int i = 0; i < 5; i++)\n{\nprintf(\"%d \",\
+  \ arr[i]);\n}\n}\n```\n\n*输出：*\n\n```\n10 20 30 40 50\n更改后:\n11 20 30 40 55\n```\n\
+  \n这个示例定义了一个包含五个整数的数组和一个指向 int 的指针。我们使用 `p = &arr[0];` 语句将第一个数组元素的地址赋给我们的指针。我们通过\
+  \ `*p = 11;` 解引用指针来更改元素的值。我们对最后一个数组元素 `arr[4]` 重复此过程。请记住，数组元素是从 0 开始索引的，而不是 1。在声明为\
+  \ `int arr[5];` 的数组中，最后一个数组元素是 `arr[4]`，而不是 `arr[5]`。我们使用 `p = &arr[4];` 将最后一个数组元素的地址赋给我们的指针。通过解引用指针，我们使用\
+  \ `*p = 55;` 更改所指向对象的值。\n\n注意\n\n当数组用作函数参数时，会被转换为指向数组第一个元素的指针。我们说数组*退化为指针*。如果函数接受一个指针类型参数，我们可以传入一个*指针变量*或一个*数组名变量*作为参数。\n\
+  \n\n\n## 10.4 指针算术\n\n表达式 `&arr[0]` 和 `arr` 是等价的，因为数组名 `arr` 同时也是数组中第一个元素的地址。前面的示例将作为*指针算术*的入门介绍。我们可以对指针应用算术运算符，对指针进行加或减数字的操作。例如，假设我们有一个指向第一个数组元素的指针，类似于前面示例中的情况：\n\
+  \n```\n#include \nint main(void)\n{\nint arr[5] = {10, 20, 30, 40, 50};\nint* p\
+  \ = arr; /* 等同于 int *p = &arr[0]; */\nprintf(\"指向的值是：%d。\\n\", *p);\np++;\nprintf(\"\
+  指向的值是：%d。\\n\", *p);\n}\n```\n\n*输出：*\n\n```\n指向的值是：10。\n指向的值是：20。\n```\n\n此示例定义了一个包含五个整数的数组，并通过\
+  \ `int *p = arr;` 将指针初始化为指向第一个数组元素。我们通过 `*p` 解引用指针来打印出该值。然后，我们通过应用 `++` 运算符将指针递增\
+  \ 1。将指针递增 1 意味着什么？这意味着它现在指向内存中的下一个数据对象。由于数组元素在内存中是顺序排列的，指针现在指向下一个数组元素，其值为 20。指针递增的幅度是*其所指向元素类型大小的一倍*。我们加到指针上的数字会根据所指向对象的大小进行缩放；它会缩放为该对象的字节数。\n\
+  \n如果我们想打印出第三个数组元素，我们会将指针加 2：\n\n```\n#include \nint main(void)\n{\nint arr[5] =\
+  \ {10, 20, 30, 40, 50};\nint* p = arr; /* 等同于 int* p = &arr[0]; */\np += 2;\nprintf(\"\
+  指向的值是：%d。\\n\", *p);\n}\n```\n\n*输出：*\n\n```\n指向的值是：30。\n```\n\n这里，我们定义了一个包含五个元素的数组，并让我们的指针指向数组中的第一个元素。\n\
+  \n然后我们将指针递增 2，这样它现在*在内存中移动两个整数位置，并指向*第三个数组元素。当我们将指针加 2 时，指针的实际值会增加 *2 倍 `int` 类型的大小*。但对我们来说，它只是增加了两个（整数）。\n\
+  \n注意\n\n对不同类型的指针进行加/减/乘操作是**不**允许的。\n\n## 10.5 空类型指针\n\n指针只指向特定类型。`int*` 类型的指针只能指向内存中的\
+  \ `int` 值。例如，它不能指向 `float`。但 `void*` 类型的指针可以指向*任何类型*。所有指针类型都可以隐式转换为 `void*` 类型。`void*`\
+  \ 类型也称为*指向 void 的指针*或*通用指针类型*。让我们编写一个简单的示例，使用 `void*` 指针来访问 `int*` 指针的值：\n\n```\n\
+  #include \nint main(void)\n{\nint x = 123;\nint *ip = &x; // 获取一个整数对象的地址\nvoid *vp;\n\
+  vp = ip; // void 指针获取整数指针的值\nprintf(\"指向的值是：%d\\n\", *((int *)vp));\n}\n```\n\n\
+  *输出：*\n\n```\n指向的值是：123\n```\n\n此示例定义了一个 `int*` 类型的指针，然后将该值赋给一个 `void` 指针。空类型指针在解引用之前必须强制转换为适当的指针类型。因此，我们不能直接写\
+  \ `*vp;`。首先，我们必须将 `void` 指针强制转换为适当的指针类型。在我们的例子中，它是 `int*` 类型，我们使用 `(int*)vp` 表达式。只有这样，我们才能用\
+  \ `*(int*(vp));` 解引用整个表达式。\n\n`void*` 类型的一个用途是在打印指针的值（它指向的内存地址）时。要打印指针的值，我们需要使用\
+  \ `(void*)some_pointer_name` 语法将指针强制转换/转换为 `void*` 类型，然后使用 `%p` 格式说明符。示例：\n\n```\n\
+  #include \nint main(void)\n{\nchar c = 'a';\nint x = 123;\nfloat f = 456.789f;\n\
+  char *mycharp = &c;\nint *myintp = &x;\nfloat *myfloatp = &f;\nprintf(\"字符指针的值：%p\\\
+  n\", (void *)mycharp);\nprintf(\"整数指针的值：%p\\n\", (void *)myintp);\nprintf(\"浮点指针的值：%p\\\
+  n\", (void *)myfloatp);\n}\n```\n\n*输出：*\n\n```\n字符指针的值：0x7ffd3dbcde17\n整数指针的值：0x7ffd3dbcde18\n\
+  浮点指针的值：0x7ffd3dbcde1c\n```\n\n使用 `%p` 说明符打印出的值是指针本身的值。该值是另一个对象的内存地址。根据 C 语言实现的不同，此地址值可能会打印为类似于\
+  \ `0x7ffd3dbcde1c` 的十六进制数。\n\n注意\n\n此示例打印的是指针本身的值，而不是所指向对象的值。所指向对象的值是通过解引用指针获得的。\n\
+  \n所有指针也可以有一个特殊值 `NULL`。当指针的值为 `NULL` 时，它*不指向任何其他对象*。我们说它*指向空*，或者它是一个*空指针*。`NULL`\
+  \ 值可用于将指针初始化为指向空。示例：\n\n```\n#include \nint main(void)\n{\nchar* mycharp = NULL;\n\
+  int* myintp = NULL;\nfloat* myfloatp = NULL;\nprintf(\"字符指针的值：%p\\n\", (void *)mycharp);\n\
+  printf(\"整数指针的值：%p\\n\", (void *)myintp);\nprintf(\"浮点指针的值：%p\\n\", (void *)myfloatp);\n\
+  }\n```\n\n*输出：*\n\n```\n字符指针的值：(nil)\n整数指针的值：(nil)\n浮点指针的值：(nil)\n```\n\n注意\n\n\
+  对 **void** 指针进行指针算术是**不**允许的。\n\n## 10.6 指向字符数组的指针\n\n我们可以用一个字符串常量（例如 `\"Hello World!\"\
+  `）来初始化一个指针。\n\n```\n#include \nint main(void)\n{\nchar* p = \"Hello World!\";\n\
+  printf(\"%s\", p);\n}\n```\n\n*输出：*\n\n```\nHello World!\n```\n\n字符串常量 `\"Hello\
+  \ World!\"` 是一个用双引号括起来的字符数组。我们的 `char*` 指针 `p` 指向该数组的开头——第一个元素。我们使用 `%s` 格式说明符来打印\
+  \ `p` 指向的整个字符串。`%s` 说明符会打印出 `p` 指向的整个字符串。`%c` 格式说明符在使用解引用的字符串指针 *`p` 时，只打印出字符串中的一个（第一个）字符。示例：\n\
+  \n```\n#include \nint main(void)\n{\nchar* p = \"Hello World!\";\nprintf(\"%c\"\
+  , *p);\n}\n```\n\n*输出：*\n\n```\nH\n```\n\n## 10.7 指针数组\n\n由于指针类型只是另一种类型，我们可以拥有*指针数组*。要声明一个指针数组，我们使用以下语法：\n\
+  \n```\nsome_type* pointer_name[number_of_elements];\n```\n\n一个用例是 `char*` 类型的数组。要声明一个指向\
+  \ `char` 的指针数组，我们编写：\n\n```\n#include \nint main(void)\n{\nchar *p[] = {\"第一句话。\"\
+  ,\n\"第二句话。\",\n\"第三句话。\"};\nfor (int i = 0; i < 3; i++)\n{\nprintf(\"%s\\n\", p[i]);\n\
+  }\n}\n```\n\n*输出：*\n\n```\n第一句话。\n第二句话。\n第三句话。\n```\n\n这条语句：\n\n```\nchar *p[] =\
+  \ {\"第一句话\", \"第二句话。\", \"第三句话。\"};\n```\n\n声明了一个包含三个 `char*` 类型指针的数组，并用字符串常量初始化它们。编译器将数字\
+  \ 3 作为数组的长度插入，该语句现在变为 `char *p[3];`。这三个指针指向三个不同的字符串。我们可以将这些字符串视为三个独立的句子。\n\n然后我们使用\
+  \ `for` 循环，通过下标运算符（如 `p[i]`）访问相应的指针，来打印出所有三个句子。因此，`p[0]` 指向 `\"第一句话。\"`，`p[1]` 指向\
+  \ `\"第二句话。\"`，`p[2]` 指向 `\"第三句话。\"`。\n\n下标运算符 `[]` 充当解引用运算符，因为表达式 `p[i]` 等价于 `*(p+i)`。在指针上使用带索引的下标运算符（如\
+  \ `p[i]`）意味着*将指针递增 `i` 个位置并解引用它*。\n\n注意\n\n到目前为止，我们一直将指针与自动变量一起使用。在后面的章节中，我们将探讨指针在动态内存分配中的用法。\n\
+  \n\n\n"
+- "# 11. 命令行参数\n\n还有另一种 `main` 函数签名，允许我们处理命令行参数。这些参数是我们可以在命令行中传递给可执行文件的参数。例如：\n\n\
+  ```\nmyexe param1 param2\n```\n\n这里，`myexe` 是我们的可执行文件名，而 `param1` 和 `param2` 是我们传入的任意参数。允许我们解析这些参数的\
+  \ `main` 函数具有以下签名：\n\n```\nint main(int argc, char *argv[])\n```\n\n`argc` 是我们传递给可执行文件的命令行参数数量。`argv`\
+  \ 是指向表示这些参数的字符串数组的指针。如果我们没有向可执行文件传递任何参数，`argc` 为 `1`。字符串数组的第一个元素 `argv[0]` 是我们的可执行文件名。假设我们像前面的例子那样向可执行文件传递了两个参数。在这种情况下，`argc`\
+  \ 等于 `3`，因为总共有三个参数：一个表示可执行文件名，另外两个是我们显式传入的 `param1` 和 `param2`。此时，`argv[1]` 等于 `param1`，`argv[2]`\
+  \ 等于 `param2`。例如：\n\n```\n#include \nint main(int argc, char *argv[])\n{\nprintf(\"\
+  命令行参数是：\\n\");\nfor (int i = 0; i < argc; i++)\n{\nprintf(\"%s\\n\", argv[i]);\n\
+  }\n}\n```\n\n如果我们用 `./a.out param1 param2` 调用可执行文件，输出将是：\n\n```\n命令行参数是：\n./a.out\n\
+  param1\nparam2\n```\n\n"
+- "# 12. 练习\n\n## 12.1 字符数组\n\n编写一个程序，定义并初始化一个字符数组。使用 `%s` 格式说明符打印该数组：\n\n```\n#include\
+  \ \nint main(void)\n{\nchar arr[] = \"Hello World!\";\nprintf(\"值为：%s\\n\", arr);\n\
+  }\n```\n\n*输出：*\n\n```\n值为：Hello World!\n```\n\n## 12.2 数组元素\n\n编写一个程序，定义并初始化一个包含五个整数的数组。更改第一个和最后一个数组元素的值。打印该数组：\n\
+  \n```\n#include \nint main(void)\n{\nint arr[] = {10, 20, 30, 40, 50};\narr[0] =\
+  \ 11; // 更改第一个元素\narr[4] = 55; // 更改最后一个元素\nfor (int i = 0; i < 5; i++)\n{\nprintf(\"\
+  %d \", arr[i]);\n}\n}\n```\n\n*输出：*\n\n```\n11 20 30 40 55\n```\n\n## 12.3 指向现有对象的指针\n\
+  \n编写一个程序，定义一个简单的 `double` 变量和一个指向该变量的指针。通过解引用指针打印变量的值。然后，通过解引用指针更改变量的值：\n\n```\n\
+  #include \nint main(void)\n{\ndouble d = 123.456;\ndouble *p = &d;\nprintf(\"更改前的值为：%f\\\
+  n\", *p);\n*p = 789.101;\nprintf(\"更改后的值为：%f\\n\", *p);\n}\n```\n\n*输出：*\n\n```\n\
+  更改前的值为：123.456000\n更改后的值为：789.101000\n```\n\n## 12.4 指针与数组\n\n编写一个程序，定义一个包含五个整数的数组。使用指针打印整个数组：\n\
+  \n```\n#include \nint main(void)\n{\nint arr[] = {10, 20, 30, 40, 50};\nint *p =\
+  \ arr;\nfor (int i = 0; i < 5; i++)\n{\nprintf(\"%d\\n\", p[i]);\n}\n}\n```\n\n\
+  *输出：*\n\n```\n10 20 30 40 50\n```\n\n## 12.5 指向字符数组的指针\n\n编写一个程序，定义一个指向字符数组的指针。使用指针打印该字符数组：\n\
+  \n```\n#include \nint main(void)\n{\nchar *p = \"这是一个字符数组。\";\nprintf(\"结果为：%s\"\
+  , p);\n}\n```\n\n*输出：*\n\n```\n结果为：这是一个字符数组。\n```\n\n## 12.6 指针算术运算\n\n编写一个程序，定义一个包含五个整数的数组。使用指针算术运算打印第三个和第四个数组元素：\n\
+  \n```\n#include \nint main(void)\n{\nint arr[] = {10, 20, 30, 40, 50};\nint *p =\
+  \ arr;\np += 2; // p 现在指向第三个数组元素\nprintf(\"第三个数组元素是：%d\\n\", *p);\np += 1; // p\
+  \ 现在指向第四个数组元素\nprintf(\"第四个数组元素是：%d\\n\", *p);\n}\n```\n\n*输出：*\n\n```\n第三个数组元素是：30\n\
+  第四个数组元素是：40\n```\n\n## 12.7 指针数组\n\n编写一个程序，定义一个包含四个指向句子的指针数组。句子本身是字符数组：\n\n```\n\
+  #include \nint main(void)\n{\nchar *p[] = {\"这是第一句话。\",\n\"这是第二句话。\",\n\"这是第三句话。\"\
+  ,\n\"这是最后一句话。\"};\nfor (int i = 0; i < 4; i++)\n{\nprintf(\"%s\\n\", p[i]);\n}\n\
+  }\n```\n\n*输出：*\n\n```\n这是第一句话。\n这是第二句话。\n这是第三句话。\n这是最后一句话。\n```\n\n"
+- "# 13. 函数\n\n简而言之，函数是命名的可重用代码片段。一个函数由与函数名关联的函数体组成。函数可以接受零个或多个参数，并可选地返回一个结果。\n\n\
+  ## 13.1 介绍\n\n函数有一个类型、一个名称、一个可选的参数列表和一个函数体。函数的蓝图具有以下语法：\n\n```\nsome_type function_name(optional_parameters_declarations)\n\
+  {\n// 包含声明和语句的函数体\nreturn some_value; // 可选的返回语句\n}\n```\n\n到目前为止，我们只使用了 `main()`\
+  \ 函数，它是主程序入口点。现在让我们学习如何创建我们自己的*用户自定义函数*。以下程序定义了一个简单的用户自定义函数，该函数输出一条 `\"来自函数的 Hello\
+  \ World。\"` 消息，并从我们的主程序中调用（调用）此函数。例如：\n\n```\n#include \nvoid printMessage(void)\n\
+  {\nprintf(\"来自函数的 Hello World。\\n\");\n}\nint main(void)\n{\nprintMessage();\n}\n\
+  ```\n\n*输出：*\n\n```\n来自函数的 Hello World。\n```\n\n这里，我们在 `main()` 函数之前定义了一个名为 `printMessage()`\
+  \ 的函数。`printMessage(void)` 函数向控制台窗口输出一条简单消息。该函数的类型是 `void`，后跟函数名 `printMessage`，再后跟括号内由\
+  \ `(void)` 表示的空参数列表，最后是由大括号 `{}` 标记的函数体。在函数体内，我们执行语句。在我们的例子中，它是一个简单的 `printf` 语句，用于输出消息。\n\
+  \n我们通过指定函数名后跟括号 `printMessage();` 从主程序中调用 `printmessage` 函数。我们也称之为*调用函数*。\n\n现在让我们编写一个名为\
+  \ `mySum()` 的函数，它计算两个整数的和并返回结果：\n\n```\n#include \nint mySum(int x, int y)\n{\n\
+  return x + y;\n}\nint main(void)\n{\nint myresult = mySum(10, 20);\nprintf(\"结果是：%d\\\
+  n\", myresult);\n}\n```\n\n*输出：*\n\n```\n结果是：30\n```\n\n这个例子定义了一个名为 `mySum` 的函数。该函数的类型是\
+  \ `int`，并接受两个我们命名为 `x` 和 `y` 的参数。两个参数的类型都是 `int`。我们通过指定它们的类型和名称来声明这两个参数。我们使用逗号分隔声明，如\
+  \ `int x, int y` 函数参数签名所示。\n\n`return` 语句终止函数，并将 `x + y` 表达式的结果返回给*函数调用表达式*，在我们的例子中是\
+  \ `mySum(10, 20)` 表达式。我们有时会简化地说，`return` 语句将 `x + y` 表达式的值赋给我们的 `mySum` 函数。\n\n\
+  然后，我们在主程序中通过编写函数名后跟括号内的实际*参数*（如 `mySum(10, 20);`）来调用/调用 `mySum` 函数。第一个参数 `x` 现在变为（接收值为）10，第二个参数\
+  \ `y` 现在变为 20。函数执行计算，`return` 语句将 `x + y` 表达式的值赋给函数调用表达式 `mySum(10, 20)`，并将*控制权返回*给我们的调用者。*调用者*是调用/调用我们函数的另一个函数。在这种情况下，我们的\
+  \ `main()` 函数是*调用者*，因为它*调用*了 `mySum()` 函数。主程序将 `mySum()` 函数的值赋给局部变量 `mySum`，并打印结果。\n\
+  \n\n\n## 13.2 函数声明\n\n我们可以将函数拆分为函数声明和函数定义。函数声明将函数类型、名称和参数声明列表*引入*当前作用域。函数声明没有函数体，并以分号结尾。函数声明的蓝图如下：\n\
+  \n```\nsome_type function_name(optional_parameters_declarations);\n```\n\n让我们编写一个示例，声明一个名为\
+  \ `myFunction` 的简单函数，该函数不接受任何参数且不返回值：\n\n```\n#include \nvoid myFunction(void);\n\
+  int main(void)\n{\nprintf(\"函数已声明。\");\n}\n```\n\n*输出：*\n\n```\n函数已声明。\n```\n\n\
+  函数的返回类型 `void` 表示该函数不返回值。括号 `(void)` 中的 `void` 表示该函数不接受任何参数。\n\n要声明一个接受两个整数参数并返回整数类型的函数，我们编写：\n\
+  \n```\n#include \nint myFunction(int x, int y);\nint main(void)\n{\nprintf(\"函数已声明。\\\
+  n\");\n}\n```\n\n*输出：*\n\n```\n函数已声明。\n```\n\n在声明带有参数的函数时，我们可以省略参数的名称，仅提供参数类型：\n\
+  \n```\n#include \nint myFunction(int, int);\nint main(void)\n{\nprintf(\"函数已声明。\\\
+  n\");\n}\n```\n\n*输出：*\n\n```\n函数已声明。\n```\n\n如果你在问自己“这些函数声明有什么用？”，那么你问了一个合理的问题。答案如下：\n\
+  \n函数确实可以拆分为函数声明和函数定义。如果我们声明一个函数，我们假设它在其他地方被定义。通过声明一个函数，我们是在对编译器/链接器说：“有一个名为 *myFunction*\
+  \ 的函数，我确定它在其他地方（无论是在外部源文件还是库中）被完整定义了。所以这是函数声明，我希望能够从我的程序中调用这个函数。”然后编译器和链接器会按照一组预定义的规则来查找函数定义。我们将在本书后面更详细地讨论这些内容。\n\
+  \n通常，我们将函数声明放在头文件（.h 文件）中，而将函数定义放在源文件（.c 文件）中。这样，我们就将声明与实现（定义）分离开了。实际上，如果我们打开一个属于标准库的头文件，我们会看到其中有很多函数声明。在我们之前的示例中，为了说明问题，我们将函数声明放在了\
+  \ .c 文件中。\n\n例如，`printf` 函数是在 `<stdio.h>` 头文件中声明的。当我们想在主程序中使用 `printf` 函数时，我们必须包含这个头文件。\n\
+  \n## 13.3 函数定义\n\n函数定义是一个完整的函数，包含函数签名和函数体。要定义一个函数，我们使用以下蓝图：\n\n```\nsome_type function_name(optional_parameters_declarations)\n\
+  {\n// 包含声明和语句的函数体\nreturn some_value; // 可选的返回语句\n}\n```\n\n要定义一个输出简单消息且不接受任何参数的简单函数，我们编写：\n\
+  \n```\n#include \nvoid myFunction(void)\n{\nprintf(\"函数已定义。\\n\");\n}\nint main(void)\n\
+  {\nmyFunction();\n}\n```\n\n*输出：*\n\n```\n函数已定义。\n```\n\n要定义一个返回两个整数参数之和的 int 类型函数，我们编写：\n\
+  \n```\n#include \nint myFunction(int x, int y)\n{\nreturn x + y;\n}\nint main(void)\n\
+  {\nint myresult = myFunction(10, 20);\nprintf(\"结果是：%d\\n\", myresult);\n}\n```\n\
+  \n*输出：*\n\n```\n结果是：30\n```\n\n虽然函数声明可以放在另一个函数体内，但函数定义必须放在任何其他函数体（包括 `main` 函数）之外。我们说我们将函数定义放在*文件作用域*中。\n\
+  \n注意我们是如何将 `myFunction` 的定义放在 `main` 的定义之前的。如果我们将用户自定义函数的定义放在 `main` 的定义之后，将会出现编译器错误。编译器在\
+  \ `main` 的函数体内遇到函数调用 `myFunction(10, 20);`，但不知道这是什么函数。为了解决这个问题，我们可以在 `main` 的函数体之前放置一个函数声明，并将函数定义放在\
+  \ `main` 的函数体之后。现在程序可以成功编译：\n\n```\n#include \n//函数声明\nint myFunction(int x, int\
+  \ y);\nint main(void)\n{\nint myresult = myFunction(10, 20);\nprintf(\"结果是：%d\\\
+  n\", myresult);\n}\n// 函数定义\nint myFunction(int x, int y)\n{\nreturn x + y;\n}\n\
+  ```\n\n*输出：*\n\n```\n结果是：30\n```\n\n## 13.4 参数和实参\n\n参数是函数声明或函数定义中括号内的变量声明。一个函数可以有零个、一个或固定数量的参数。如果一个函数不接受任何参数，我们写成\
+  \ `my_function_name(void)`。如果它有一个参数，我们使用以下蓝图：`my_function_name(some_type parameter_name)`。如果一个函数有固定数量的参数，我们使用逗号分隔的声明，例如\
+  \ `my_function_name(some_type param_name1, some_type param_name2)`。\n\n让我们编写一个示例来演示无参数函数的使用：\n\
+  \n```\n#include \nvoid myFunction(void)\n{\nprintf(\"无参数函数。\\n\");\n}\nint main(void)\n\
+  {\nmyFunction();\n}\n```\n\n*输出：*\n\n```\n无参数函数。\n```\n\n当我们定义一个不接受任何参数的函数时，我们使用\
+  \ `(void)` 函数签名。调用函数时，我们只需使用函数调用运算符 `()`，如 `myFunction();`。\n\n一个使用接受一个参数的函数的示例：\n\
+  \n```\n#include \nint myFunction(int x)\n{\nreturn x;\n}\nint main(void)\n{\nint\
+  \ myresult;\nmyresult = myFunction(5);\nprintf(\"单参数函数结果：%d\\n\", myresult);\n}\n\
+  ```\n\n*输出：*\n\n```\n单参数函数结果：5\n```\n\n我们定义了一个接受一个参数的函数。函数定义中的 `x` 参数也称为*形式参数*。然后我们在主程序中调用该函数，并向其传递一个值\
+  \ 5。这个值被称为*实参*。因此，实参 5 替换了形式参数 `x`*。* 无论函数中哪里出现了形式参数 x，我们现在都使用实际值 5 来进行所需的计算。\n\n\
+  我们也可以使用局部变量作为实参。示例：\n\n```\n#include \nint myFunction(int x)\n{\nreturn x;\n}\n\
+  int main(void)\n{\nint myint = 5;\nint myresult;\nmyresult = myFunction(myint);\n\
+  printf(\"单参数函数结果：%d\\n\", myresult);\n}\n```\n\n*输出：*\n\n```\n单参数函数结果：5\n```\n\n\
+  这里我们使用了局部变量 `myint` 作为函数实参。所以现在 `x` 获取了 `myint` 的值，即 5。更准确地说，它获取了 `myint` 值的一个副本，因为实参是*按值*传递的。函数会创建\
+  \ `myint` 的一个副本，并对该副本进行操作。函数内部对参数所做的任何更改都不会影响原始的 `myint` 变量。\n\n要使用具有多个参数的函数，我们可以编写：\n\
+  \n```\n#include \nint myFunction(int x, int y)\n{\nreturn x + y;\n}\nint main(void)\n\
+  {\nint myresult;\nmyresult = myFunction(10, 20);\nprintf(\"双参数函数结果：%d\\n\", myresult);\n\
+  }\n```\n\n*输出：*\n\n```\n双参数函数结果：30\n```\n\n在这个示例中，我们定义了一个接受两个参数的函数。我们使用逗号分隔参数声明，如\
+  \ `(int x, int y)`。然后我们调用一个函数并提供两个逗号分隔的实参 10 和 20，如 `myfunction(10, 20)`。参数 `x`\
+  \ 现在取值为 10，参数 `y` 接收值为 20。\n\n和之前一样，我们可以使用局部变量作为实参：\n\n```\n#include \nint myFunction(int\
+  \ x, int y)\n{\nreturn x + y;\n}\nint main(void)\n{\nint a = 10;\nint b = 20;\n\
+  int myresult;\nmyresult = myFunction(a, b);\nprintf(\"双参数函数结果：%d\\n\", myresult);\n\
+  }\n```\n\n*输出：*\n\n```\n双参数函数结果：30\n```\n\n\n\n### 13.4.1 传递参数\n\n通常，参数可以通过*值*或*引用/指针/地址*传递。在\
+  \ C 语言中，默认情况下所有参数都是通过*值*传递的。这里我们讨论这两种情况。\n\n#### 13.4.1.1 按值传递\n\n当我们向函数传递参数时，函数会创建该参数值的内部副本，并操作该副本。原始参数值不受影响。例如，我们有一个函数，它有一个参数，并在函数体内为该参数赋予一个新值：\n\
+  \n```\n#include \nvoid myFunction(int x)\n{\nx = 456;\n}\nint main(void)\n{\nint\
+  \ a = 123;\nprintf(\"函数调用前的值: %d\\n\", a);\nmyFunction(a);\nprintf(\"函数调用后的值: %d\\\
+  n\", a);\n}\n```\n\n*输出：*\n\n```\n函数调用前的值: 123\n函数调用后的值: 123\n```\n\n该函数有一个参数 `x`，它接收参数\
+  \ `a` 的值。函数创建了 `a` 的一个副本，并不影响原始的 `a` 变量。`a` 的值在函数调用前后保持不变。函数创建了 `a` 的临时副本并操作这些副本，而不是参数\
+  \ `a` 本身。\n\n#### 13.4.1.2 按指针/地址传递\n\n为了使用函数改变参数 `a` 的实际值，我们在函数签名中使用指针类型参数。当我们调用函数时，我们使用*取地址运算符*\
+  \ `&` 提供参数的地址。让我们重写前面的例子，使函数改变参数 `a` 的值：\n\n```\n#include \nvoid myFunction(int\
+  \ *x)\n{\n*x = 456;\n}\nint main(void)\n{\nint a = 123;\nprintf(\"函数调用前的值: %d\\\
+  n\", a);\nmyFunction(&a);\nprintf(\"函数调用后的值: %d\\n\", a);\n}\n```\n\n*输出：*\n\n```\n\
+  函数调用前的值: 123\n函数调用后的值: 456\n```\n\n该函数接受一个指向 `int` 的指针。然后它解引用该指针，并为指向的对象赋予一个新值。接着我们调用函数，不直接提供\
+  \ `a` 作为参数名，而是使用 `&a` 提供 `a` 的地址。现在函数能够修改参数本身。这个技巧让我们能够模拟其他语言中存在的*按引用传递*的行为。\n\n\
+  注意\n\n默认情况下，所有参数都是通过副本/值传递的，函数无法修改参数的值。使用指针参数和参数的地址，我们可以通过地址/引用传递参数，并改变参数的值。\n\n\
+  ## 13.5 返回语句\n\n函数体内的 `return` 语句语法如下：\n\n```\nreturn;\nreturn some_expression_or_value;\n\
+  ```\n\n`return` 语句将（程序流程的）控制权和一个值*返回*给调用者/调用函数。但在日常用语中，我们简单地说它*向我们的函数返回一个值*。然而，正确的说法是它*向我们的函数调用返回一个值*，即我们使用\
+  \ `myFunction();` 语句调用函数的地方。一个返回硬编码整数值 10 的简单函数示例：\n\n```\n#include \nint myFunction()\n\
+  {\nreturn 10;\n}\nint main(void)\n{\nint x;\nx = myFunction();\nprintf(\"函数返回的值为:\
+  \ %d\\n\", x);\n}\n```\n\n*输出：*\n\n```\n函数返回的值为: 10\n```\n\n`return` 语句会导致我们的函数退出。`return`\
+  \ 语句之后的语句将不会被执行。示例：\n\n```\n#include \nint myFunction()\n{\nreturn 10;\nprintf(\"\
+  这条语句不会被执行。\\n\");\n}\nint main(void)\n{\nint x;\nx = myFunction();\nprintf(\"函数返回的值为:\
+  \ %d\\n\", x);\n}\n```\n\n*输出：*\n\n```\n函数返回的值为: 10\n```\n\n一个函数可以有多个 `return` 语句。示例：\n\
+  \n```\n#include \nint myFunction(int a)\n{\nif (a > 0)\n{\nreturn 1;\n}\nif (a <\
+  \ 0)\n{\nreturn -1;\n}\nreturn 0;\n}\nint main(void)\n{\nint x;\nx = myFunction(10);\n\
+  printf(\"函数返回的值为: %d\\n\", x);\n}\n```\n\n*输出：*\n\n```\n函数返回的值为: 1\n```\n\n这个函数有三个\
+  \ `return` 语句，但只有一个会被执行。当遇到其中任何一个时，函数会将值和控制权返回给调用者。函数体中剩余的语句将不会被执行。此处使用返回值 1、0 和\
+  \ -1 仅用于说明目的。\n\n"
+- "# 14. 练习\n\n## 14.1 一个简单的函数\n\n编写一个程序，定义一个 `void` 类型的函数，名为 `printMessage()`。该函数在标准输出上输出一条简单的消息。从\
+  \ `main` 函数中调用这个用户自定义函数：\n\n```\n#include \nvoid printMessage()\n{\nprintf(\"来自函数的\
+  \ Hello World!。\\n\");\n}\nint main(void)\n{\nprintMessage();\n}\n```\n\n*输出：*\n\
+  \n```\n来自函数的 Hello World!。\n```\n\n## 14.2 函数声明与定义\n\n编写一个程序，声明并定义一个 `void` 类型的函数，名为\
+  \ `printMessage()`。该函数在标准输出上输出一条简单的消息。从 `main` 函数中调用这个用户自定义函数：\n\n```\n#include\
+  \ \nvoid printMessage(); // 函数声明\nint main(void)\n{\nprintMessage(); // 函数调用\n}\n\
+  void printMessage() // 函数定义\n{\nprintf(\"来自函数的 Hello World!。\\n\");\n}\n```\n\n\
+  *输出：*\n\n```\n来自函数的 Hello World!。\n```\n\n## 14.3 按值传递参数\n\n编写一个程序，定义一个函数，该函数按值接受一个参数。在其函数体内，将参数加一。在\
+  \ `main` 程序中调用该函数：\n\n```\n#include \nvoid byValue(int arg)\n{\narg++;\n}\nint main(void)\n\
+  {\nint x = 123;\nprintf(\"函数调用前的值: %d\\n\", x);\nbyValue(x);\nprintf(\"函数调用后的值:\
+  \ %d\\n\", x);\n}\n```\n\n*输出：*\n\n```\n函数调用前的值: 123\n函数调用后的值: 123\n```\n\n## 14.4\
+  \ 按指针/地址传递参数\n\n编写一个程序，定义一个函数，该函数通过指针（一个地址）接受一个参数。在其函数体内，将参数加一。在 `main` 程序中通过传递局部变量的地址来调用该函数：\n\
+  \n```\n#include \nvoid byAddress(int *arg)\n{\n(*arg)++;\n}\nint main(void)\n{\n\
+  int x = 123;\nprintf(\"函数调用前的值: %d\\n\", x);\nbyAddress(&x);\nprintf(\"函数调用后的值:\
+  \ %d\\n\", x);\n}\n```\n\n*输出：*\n\n```\n函数调用前的值: 123\n函数调用后的值: 124\n```\n\n## 14.5\
+  \ 函数 – 多个参数\n\n编写一个程序，定义一个名为 `multiply` 的函数。该函数接受两个 `int` 类型的参数，将它们相乘，并返回结果。在 main\
+  \ 函数内部调用该函数。将函数调用的结果赋值给一个局部变量并打印结果：\n\n```\n#include \nint multiply(int a, int b)\n\
+  {\nreturn a * b;\n}\nint main(void)\n{\nint x = 123;\nint y = 456;\nint z = multiply(x,\
+  \ y);\nprintf(\"结果是: %d\\n\", z);\n}\n```\n\n*输出：*\n\n```\n结果是: 56088\n```\n\n"
+- "# 15. 结构体\n\n结构体是一种拥有*成员*的类型。这些成员可以是其他类型的变量。\n\n\n\n## 15.1 结构体简介\n\n结构体声明的语法如下：\n\
+  \n```\nstruct 结构体名\n{\n类型名 成员名 _1;\n类型名 成员名 _2;\n// ...\n};\n```\n\n结构体也是一种*类型*。这种类型的名称就是结构体的名称。结构体是变量的集合，是将变量分组并组织数据的绝佳方式。\n\
+  \n让我们编写一个简单的示例，声明一个包含三个成员的结构体：\n\n```\n#include \nstruct MyStruct\n{\nchar c;\n\
+  int x;\ndouble d;\n};\nint main(void)\n{\nprintf(\"已声明一个类型为 struct MyStruct 的结构体。\\\
+  n\");\n}\n```\n\n*输出：*\n\n```\n已声明一个类型为 struct MyStruct 的结构体。\n```\n\n此示例声明了一个名为\
+  \ `MyStruct` 的结构体。结构体名称 `MyStruct` 也被称为*标签*。该结构体有三个不同的成员。第一个成员的类型是 `char`，名为 `c`。其余两个成员是其他类型，我们给它们起了不同的名字：`x`\
+  \ 和 `d`。结构体声明以右花括号后的分号结束，如 `};` 所示。\n\n现在，我们可以声明一个 `struct MyStruct` 类型的变量 `s`，方法是将变量名放在结构体的右花括号之后：\n\
+  \n```\n#include \nstruct MyStruct\n{\nchar c;\nint x;\ndouble d;\n} s;\nint main(void)\n\
+  {\nprintf(\"已声明结构体类型 struct MyStruct。\\n\");\nprintf(\"已声明 struct MyStruct 类型的变量\
+  \ s。\\n\");\n}\n```\n\n*输出：*\n\n```\n已声明结构体类型 struct MyStruct。\n已声明 struct MyStruct\
+  \ 类型的变量 s。\n```\n\n或者在 `main` 函数内部编写 `struct MyStruct s;`：\n\n```\n#include \nstruct\
+  \ MyStruct\n{\nchar c;\nint x;\ndouble d;\n};\nint main(void)\n{\nprintf(\"已声明结构体类型\
+  \ struct MyStruct。\\n\");\nstruct MyStruct s;\nprintf(\"已声明 struct MyStruct 类型的变量\
+  \ s。\\n\");\n}\n```\n\n两个示例都声明了一个名为 `MyStruct` 的结构体以及一个该 `struct MyStruct` 类型的变量\
+  \ `s`。我们说 `s` 是一个 `struct MyStruct` 类型的结构体。我们可以利用 `typedef` 声明来消除定义结构体类型时冗长的 `struct\
+  \ MyStruct` 写法：\n\n```\n#include \ntypedef struct MyStruct MyStruct;\nstruct MyStruct\n\
+  {\nchar c;\nint x;\ndouble d;\n};\nint main(void)\n{\nMyStruct s;\nprintf(\"已声明\
+  \ MyStruct 类型的变量 s。\\n\");\n}\n```\n\n`typedef struct MyStruct MyStruct;` 语句为 `struct\
+  \ MyStruct` 类型创建了一个*别名*。这个别名现在简称为 `MyStruct`，因此我们在声明此类型的变量时可以省略 `struct` 部分。\n\n\
+  为结构体类型创建别名的另一种方法是使用以下代码：\n\n```\n#include \ntypedef struct\n{\nchar c;\nint x;\n\
+  double d;\n} MyStruct;\nint main(void)\n{\nMyStruct s;\nprintf(\"已声明 MyStruct 类型的变量\
+  \ s。\\n\");\n}\n```\n\n## 15.2 初始化\n\n结构体可以通过提供包含逗号分隔值的初始化列表来*初始化*，例如 `{值 _1, 值\
+  \ _2, 值 _n}`：\n\n```\n#include \ntypedef struct\n{\nchar c;\nint x;\ndouble d;\n\
+  } MyStruct;\nint main(void)\n{\nMyStruct s = {'a', 123, 456.789};\nprintf(\"已初始化\
+  \ MyStruct 类型的变量 s。\\n\");\nprintf(\"成员 c 的值为 %c\\n\", s.c);\nprintf(\"成员 x 的值为\
+  \ %d\\n\", s.x);\nprintf(\"成员 d 的值为 %f\\n\", s.d);\n}\n```\n\n*输出：*\n\n```\n已初始化\
+  \ MyStruct 类型的变量 s。\n成员 c 的值为 a\n成员 x 的值为 123\n成员 d 的值为 456.789000\n```\n\n成员 `c`\
+  \ 被初始化为 `'a'`，成员 `x` 被初始化为 123，成员 `d` 被赋值为 456.789。成员按照它们声明的顺序进行初始化。\n\n我们也可以使用所谓的*指定初始化器*来初始化结构体。这允许我们不仅按照成员声明的顺序，而且可以按照*任意顺序*来初始化结构体。我们使用\
+  \ `{.成员名 _1 = 值 _1, .成员名 _2 = 值 _2, .成员名 _n = 值 _n}` 语法来指定成员名称及其对应的值。示例：\n\n```\n\
+  #include \ntypedef struct\n{\nchar c;\nint x;\ndouble d;\n} MyStruct;\nint main(void)\n\
+  {\nMyStruct s = {.x = 123, .c = 'a', .d = 456.789};\nprintf(\"已初始化 MyStruct 类型的变量\
+  \ s。\\n\");\nprintf(\"成员 c 的值为 %c\\n\", s.c);\nprintf(\"成员 x 的值为 %d\\n\", s.x);\n\
+  printf(\"成员 d 的值为 %f\\n\", s.d);\n}\n```\n\n这里，我们先初始化了成员 `x`，然后是 `c`，最后是 `d`。我们使用*成员访问运算符*\
+  \ (.) 来打印各个成员的值。\n\n以下变体也是有效的，它在同一语句中声明结构体并初始化变量：\n\n```\n#include \nstruct MyStruct\n\
+  {\nchar c;\nint x;\ndouble d;\n} s = {'c', 123, 456.789};\nint main(void)\n{\nprintf(\"\
+  结构体已初始化。\\n\");\nprintf(\"成员 c 的值为 %c\\n\", s.c);\nprintf(\"成员 x 的值为 %d\\n\", s.x);\n\
+  printf(\"成员 d 的值为 %f\\n\", s.d);\n}\n```\n\n## 15.3 成员访问运算符\n\n要访问单个结构体成员，我们使用变量\
+  \ `s` 的名称，后跟*成员访问运算符* `.`，再后跟相应成员的名称：\n\n```\n#include \ntypedef struct\n{\nchar\
+  \ c;\nint x;\ndouble d;\n} MyStruct;\nint main(void)\n{\nMyStruct s = {'a', 123,\
+  \ 456.789};\nprintf(\"已初始化 MyStruct 类型的变量 s。\\n\");\nprintf(\"成员 c 的值为 %c\\n\",\
+  \ s.c);\nprintf(\"成员 x 的值为 %d\\n\", s.x);\nprintf(\"成员 d 的值为 %f\\n\", s.d);\n}\n\
+  ```\n\n*输出：*\n\n```\n已初始化 MyStruct 类型的变量 s。\n成员 c 的值为 a\n成员 x 的值为 123\n成员 d 的值为\
+  \ 456.789000\n```\n\n这里，我们通过使用 `变量名.成员名` 语法（如 `s.c`、`s.x` 和 `s.d`）来访问并打印各个成员。这个*成员访问运算符*\
+  \ `.` 也被称为*点运算符*。\n\n要访问和更改各个成员的值，我们编写：\n\n```\n#include \ntypedef struct\n{\nchar\
+  \ c;\nint x;\ndouble d;\n} MyStruct;\nint main(void)\n{\nMyStruct s = {'a', 123,\
+  \ 456.789};\nprintf(\"已初始化 MyStruct 类型的变量 s。\\n\");\nprintf(\"正在更改成员值...\\n\");\n\
+  s.c = 'b';\ns.x = 456;\ns.d = 789.101;\nprintf(\"成员 c 的值为 %c\\n\", s.c);\nprintf(\"\
+  成员 x 的值为 %d\\n\", s.x);\nprintf(\"成员 d 的值为 %f\\n\", s.d);\n}\n```\n\n*输出：*\n\n```\n\
+  已初始化 MyStruct 类型的变量 s。\n正在更改成员值...\n成员 c 的值为 b\n成员 x 的值为 456\n成员 d 的值为 789.101000\n\
+  ```\n\n在此示例中，我们使用成员访问运算符来访问、更改和打印各个成员的值。\n\n## 15.4 复制结构体\n\n我们可以将一个结构体类型的变量赋值（复制）给另一个相同类型的变量。赋值时，我们是在复制成员的值，赋值运算符\
+  \ `=` 会复制成员的值：\n\n```\n#include \ntypedef struct\n{\nchar c;\nint x;\ndouble d;\n\
+  } MyStruct;\nint main(void)\n{\nMyStruct s1 = {'a', 123, 456.789};\nMyStruct s2;\n\
+  s2 = s1; /* 复制成员的值 */\nprintf(\"已将 s1 的值复制到 s2。\\n\");\nprintf(\"成员 s2.c 的值为 %c\\\
+  n\", s2.c);\nprintf(\"成员 s2.x 的值为 %d\\n\", s2.x);\nprintf(\"成员 s2.d 的值为 %f\\n\"\
+  , s2.d);\n}\n```\n\n*输出：*\n\n```\n已将 s1 的值复制到 s2。\n成员 s2.c 的值为 a\n成员 s2.x 的值为 123\n\
+  成员 s2.d 的值为 456.789000\n```\n\n在此示例中，我们有两个 `MyStruct` 类型的变量，名为 `s1` 和 `s2`。我们用一些任意值初始化了\
+  \ `s1`。然后，我们使用 `s2 = s1;` 语句将值从 `s1` 复制到 `s2`。我们也可以说我们将 `s1` *赋值*给了 `s2`。会创建 `s1`\
+  \ 成员值的副本，然后将其赋值给 `s2` 的相应成员。现在，两个结构体变量具有相同的值。请记住，此时更改一个结构体的值不会影响另一个结构体的值，反之亦然。\n\
+  \n\n\n## 15.5 结构体指针\n\n我们也可以使用*结构体指针*。让我们看看如何创建一个指向结构体的指针，并将其赋值为一个现有结构体变量的地址：\n\n\
+  ```\n#include \nstruct MyStruct\n{\nchar c;\nint x;\ndouble d;\n};\nint main(void)\n\
+  {\nstruct MyStruct s = {'a', 123, 456.789};\nstruct MyStruct *ps = &s;\nprintf(\"\
+  成员 c 的值为 %c\\n\", (*ps).c);\nprintf(\"成员 x 的值为 %d\\n\", (*ps).x);\nprintf(\"成员 d\
+  \ 的值为 %f\\n\", (*ps).d);\n}\n```\n\n*输出：*\n\n```\n成员 c 的值为 a\n成员 x 的值为 123\n成员 d\
+  \ 的值为 456.789000\n```\n\n这里，我们声明了一个简单的结构体。然后，在主程序中，我们初始化了一个该 `struct MyStruct` 类型的变量\
+  \ `s`。接着，我们声明了一个变量 `ps`，它是一个指向该结构体类型的指针。我们用数据对象 `s` 的地址来初始化这个变量。要通过指针访问结构体成员，我们使用\
+  \ `*` 符号对指针进行解引用。然后，我们使用成员访问运算符，后跟成员名称，如 `(*ps).c`，来访问并打印成员的值。`.` 运算符的优先级高于 `*`\
+  \ 运算符，因此我们必须使用括号来确保解引用操作在成员访问之前发生。\n\n另一种通过指针访问结构体成员的方法是使用*箭头运算符* `->`。该运算符同时解引用指向结构体的指针并访问其成员。示例：\n\
+  \n```\n#include \ntypedef struct\n{\nchar c;\nint x;\ndouble d;\n} MyStruct;\nint\
+  \ main(void)\n{\nMyStruct s = {'a', 123, 456.789};\nMyStruct *ps = &s;\nprintf(\"\
+  成员 c 的值为 %c\\n\", ps->c);\nprintf(\"成员 x 的值为 %d\\n\", ps->x);\nprintf(\"成员 d 的值为\
+  \ %f\\n\", ps->d);\n}\n```\n\n*输出：*\n\n```\n成员 c 的值为 a\n成员 x 的值为 123\n成员 d 的值为 456.789000\n\
+  ```\n\n使用 `->` 运算符替代了同时使用解引用 `(*)` 和成员访问运算符 `(.)` 的需求，因为它同时完成了这两个操作。要访问单个成员，我们无需编写\
+  \ `(*ps).c` 表达式，只需简单地写成 `ps->c` 即可。\n\n## 15.6 自引用结构体\n\n一个结构体可以包含一个指向其自身结构体类型的指针字段。这个字段不是结构体的实例，而是一个指向结构体类型的指针。示例：\n\
+  \n```\nstruct MyStruct\n{\nint x;\nstruct MyStruct* next;\n};\n```\n\n这个声明允许我们创建多个\
+  \ `struct MyStruct` 类型的对象，用于表示一个*单向链表*。\n\n要声明一个可以表示*双向链表*的结构体，我们需要两个指针字段，一个指向链表中的前一个元素，另一个指向链表中的下一个元素。示例：\n\
+  \n```\nstruct MyStruct\n{\nint x;\nstruct MyStruct* previous;\nstruct MyStruct*\
+  \ next;\n};\n```\n\n类似地，要声明一个表示二叉树节点的结构体，我们可以这样写：\n\n```\nstruct MyNode\n{\nint\
+  \ x;\nstruct MyNode* left;\nstruct MyNode* right;\n};\n```\n\n## 15.7 结构体作为函数参数\n\
+  \n我们可以将结构体用作函数参数。函数参数是*按值*传递的，这意味着函数会创建参数的副本并继续使用该副本进行操作。原始参数不受函数影响。要按值传递结构体，我们这样写：\n\
+  \n```\n#include \nstruct MyStruct\n{\nchar c;\nint x;\ndouble d;\n};\nvoid myfunction(struct\
+  \ MyStruct myparameter)\n{\nprintf(\"成员 c 的值为 %c\\n\", myparameter.c);\nprintf(\"\
+  成员 x 的值为 %d\\n\", myparameter.x);\nprintf(\"成员 d 的值为 %f\\n\", myparameter.d);\n\
+  }\nint main(void)\n{\nstruct MyStruct s = {'a', 123, 456.789};\nmyfunction(s);\n\
+  }\n```\n\n*输出：*\n\n```\n成员 c 的值为 a\n成员 x 的值为 123\n成员 d 的值为 456.789000\n```\n\n这个示例使用了一个接受结构体作为参数的函数。我们有一个名为\
+  \ `myparameter` 的函数参数，其类型为 `struct MyStruct`。在主程序中，我们初始化了一个 `struct MyStruct` 类型的变量\
+  \ `s`。然后，我们将这个变量作为参数传递给我们的 `myfunction` 函数，该函数会打印出其成员的值。\n\n为了避免每次都输入冗长的 `struct\
+  \ MyStruct` 类型名称，我们可以使用 `typedef` 来创建一个别名并简化声明：\n\n```\n#include \ntypedef struct\n\
+  {\nchar c;\nint x;\ndouble d;\n} MyStruct;\nvoid myfunction(MyStruct myparameter)\n\
+  {\nprintf(\"成员 c 的值为 %c\\n\", myparameter.c);\nprintf(\"成员 x 的值为 %d\\n\", myparameter.x);\n\
+  printf(\"成员 d 的值为 %f\\n\", myparameter.d);\n}\nint main(void)\n{\nMyStruct s = {'a',\
+  \ 123, 456.789};\nmyfunction(s);\n}\n```\n\n*输出：*\n\n```\n成员 c 的值为 a\n成员 x 的值为 123\n\
+  成员 d 的值为 456.789000\n```\n\n现在，我们无需在声明中键入完整的 `struct MyStruct` 类型名称，只需简单地使用 `MyStruct`\
+  \ 名称即可。\n\n现在让我们创建一个返回结构体值的函数。函数参数代表结构体成员的值。示例：\n\n```\n#include \nstruct MyStruct\n\
+  {\nchar c;\nint x;\ndouble d;\n};\nstruct MyStruct createStruct(char cparam, int\
+  \ xparam, double dparam)\n{\nstruct MyStruct temps;\ntemps.c = cparam;\ntemps.x\
+  \ = xparam;\ntemps.d = dparam;\nreturn temps;\n}\nint main(void)\n{\nstruct MyStruct\
+  \ s;\ns = createStruct('c', 123, 456.789);\nprintf(\"成员 c 的值为 %c\\n\", s.c);\nprintf(\"\
+  成员 x 的值为 %d\\n\", s.x);\nprintf(\"成员 d 的值为 %f\\n\", s.d);\n}\n```\n\n*输出：*\n\n```\n\
+  成员 c 的值为 c\n成员 x 的值为 123\n成员 d 的值为 456.789000\n```\n\n由于结构体是一种类型，我们可以拥有一个该（结构体）类型的函数。这里，我们创建了一个名为\
+  \ `createStruct` 的函数，其类型为 `struct MyStruct`。该函数接受三个参数，这些参数将用于给三个结构体成员赋值。函数体声明了一个名为\
+  \ `temps` 的临时变量，类型为 `struct MyStruct`。然后，我们将参数值赋给这个临时结构体变量，并通过 `return temps;` 语句将变量\
+  \ `temps` 返回给调用者。在我们的主程序中，我们声明了一个 `struct MyStruct` 类型的变量 `s`，并将其赋值为函数调用返回的值。我们使用了任意值\
+  \ `'c', 123, 456.789` 作为函数参数。\n\n当结构体变得很大时，传递指向结构体的指针比传递结构体本身更好/更高效。示例：\n\n```\n\
+  #include \nstruct MyStruct\n{\nchar c;\nint x;\ndouble d;\n};\nvoid printStruct(struct\
+  \ MyStruct *myparameter)\n{\nprintf(\"成员 c 的值为 %c\\n\", myparameter->c);\nprintf(\"\
+  成员 x 的值为 %d\\n\", myparameter->x);\nprintf(\"成员 d 的值为 %f\\n\", myparameter->d);\n\
+  }\nint main(void)\n{\nstruct MyStruct s = {'a', 123, 456.789};\nprintStruct(&s);\n\
+  }\n```\n\n*输出：*\n\n```\n成员 c 的值为 a\n成员 x 的值为 123\n成员 d 的值为 456.789000\n```\n\n这里，我们定义了一个名为\
+  \ `printStruct` 的函数，它接受一个指向结构体的指针作为参数。由于这个函数接受指针类型，我们使用现有变量 `&s` 的地址作为参数，而不是 `s`\
+  \ 本身。\n\n\n\n"
+- "# 16. 联合体\n\n联合体是一种用户自定义类型，其成员在内存中重叠。与结构体成员各自占用独立内存区域不同，联合体的所有成员共享同一块内存区域。联合体的大小等于其最大字段的大小。声明联合体时，我们使用以下语法：\n\
+  \n```\nunion 名称\n{\n类型名 成员名 _1;\n类型名 成员名 _2;\n// ...\n};\n```\n\n要定义并使用一个包含三个字段的简单联合体，我们编写：\n\
+  \n```\n#include \nunion MyUnion\n{\nchar c;\nint x;\ndouble d;\n};\nint main(void)\n\
+  {\nunion MyUnion u;\nu.c = 'A';\nprintf(\"联合体的字符成员值: %c\\n\", u.c);\nu.x = 123;\n\
+  printf(\"联合体的整型成员值: %d\\n\", u.x);\nu.d = 456.789;\nprintf(\"联合体的双精度成员值: %f\\n\"\
+  , u.d);\n}\n```\n\n*输出：*\n\n```\n联合体的字符成员值: A\n联合体的整型成员值: 123\n联合体的双精度成员值: 456.789000\n\
+  ```\n\n使用联合体时，我们只能访问最后被修改的字段。在这个例子中，我们将 `c` 字段设置为 `'A'`，然后使用 `printf` 函数打印/访问它。我们对\
+  \ `x` 和 `d` 也做了同样的操作。尝试访问不是最后被修改的字段会导致未定义行为。由于所有三个成员共享同一块内存，我们不能先执行 `u.x = 123;`，然后尝试访问\
+  \ `u.c` 或 `u.d`。我们只能访问 `u.x`，因为它是最后被修改的字段。在任何给定时刻，联合体只能存储其中一个成员的值。\n\n"
+- "# 17. 条件表达式\n\n下面的例子使用 `if-else` 语句，根据某个 `(x > 10)` 条件为我们的 `result` 变量赋值：\n\n```\n\
+  #include \nint main(void)\n{\nint x = 123;\nint result;\nif (x > 10)\n{\nresult\
+  \ = 456;\n}\nelse\n{\nresult = 789;\n}\nprintf(\"结果是: %d\\n\", result);\n}\n```\n\
+  \n*输出：*\n\n```\n结果是: 456\n```\n\n类似的行为可以通过*条件表达式*来实现，其语法如下：\n\n```\n(条件) ? 表达式 1\
+  \ : 表达式 2\n```\n\n条件表达式会检查 `条件` 的值。如果条件为 `真` */* 任何非 `0` 的值*，* 条件表达式返回 `表达式 1`*。*\
+  \ 否则，它返回 `表达式 2`*。* `?:` 是语法中使用的三元运算符。前面的代码示例可以重写为：\n\n```\n#include \nint main(void)\n\
+  {\nint x = 123;\nint result;\nresult = (x > 10) ? 456 : 789;\nprintf(\"结果是: %d\\\
+  n\", result);\n}\n```\n\n*输出：*\n\n```\n结果是: 456\n```\n\n下面的例子展示了如何在 `printf` 函数内部使用条件表达式：\n\
+  \n```\n#include \nint main(void)\n{\nint x = 123;\nprintf(\"条件表达式结果: %d\\n\", (x\
+  \ > 10) ? 456 : 789);\n}\n```\n\n*输出：*\n\n```\n条件表达式结果: 456\n```\n\n"
+- "# 18. Typedef\n\n`typedef` 声明为现有类型创建一个同义词。我们使用 `typedef` 为现有类型名创建一个*别名*。其用法遵循以下语法：\n\
+  \n```\ntypedef 某种类型 我们的新名称;\n```\n\n要为 `int` 类型创建一个新的同义词，并例如将其命名为 `MyInteger`，我们输入：\n\
+  \n```\ntypedef int MyInteger;\n```\n\n现在，我们可以像使用 `int` 一样使用新的 `MyInteger` 别名。示例：\n\
+  \n```\n#include \ntypedef int MyInteger;\nint main(void)\n{\nMyInteger x = 123;\n\
+  printf(\"值是: %d\\n\", x);\n}\n```\n\n*输出：*\n\n```\n值是: 123\n```\n\n我们也可以为指针类型创建别名：\n\
+  \n```\n#include \ntypedef char* MyString;\nint main(void)\n{\nMyString s = \"Hello\
+  \ World!\";\nprintf(\"值是: %s\\n\", s);\n}\n```\n\n*输出：*\n\n```\n值是: Hello World!\n\
+  ```\n\n要为结构体类型创建别名，我们编写：\n\n```\n#include \ntypedef struct MyStruct MyStruct;\n\
+  struct MyStruct\n{\nchar c;\nint x;\ndouble d;\n};\nint main(void)\n{\nMyStruct\
+  \ s;\nprintf(\"已声明类型为 MyStruct 的变量 s。\\n\");\n}\n```\n\n*输出：*\n\n```\n已声明类型为 MyStruct\
+  \ 的变量 s。\n```\n\n或者我们可以选择等效且更常用的 `typedef struct {} MyStruct;` 方法：\n\n```\n#include\
+  \ \ntypedef struct\n{\nchar c;\nint x;\ndouble d;\n} MyStruct;\nint main(void)\n\
+  {\nMyStruct s;\nprintf(\"已声明类型为 MyStruct 的变量 s。\\n\");\n}\n```\n\n*输出：*\n\n```\n\
+  已声明类型为 MyStruct 的变量 s。\n```\n\n在这种情况下，别名 `MyStruct` 与结构体标签同名，这是允许的。现在，我们无需输入冗长的结构体类型\
+  \ `struct MyStruct`，只需输入 `MyStruct` 即可。\n\n注意\n\n对于结构体，整个 `struct MyStruct` 字样代表类型名。为了避免输入冗长的\
+  \ `struct MyStruct` 名称，我们使用 `typedef struct {} MyStruct;` 方法创建一个*类型别名*。现在我们的类型简称为\
+  \ `MyStruct`。\n\n\n\n"
+- "# 19. const 限定符\n\n为了使对象成为*只读对象*，我们在其声明中应用 `const` 限定符。一旦初始化，这些对象就变为只读，我们称其为*常量*。尝试更改它们的值会导致*编译时错误*。让我们编写一个定义几个简单常量的示例：\n\
+  \n```\n#include \nint main(void)\n{\nconst char c = 'a';\nconst int x = 123;\nconst\
+  \ double d = 456.789;\nprintf(\"我们定义了三个常量。\\n\");\nprintf(\"它们的值分别是：%c, %d, %.3f。\\\
+  n\", c, x, d);\n}\n```\n\n*输出：*\n\n```\n我们定义了三个常量。\n它们的值分别是：a, 123, 456.789。\n```\n\
+  \n此示例定义了三种不同类型的三个常量：`const char`、`const int` 和 `const double`。这三个名称现在是常量，并且是*只读的*。从现在开始，任何更改其值的尝试都将导致编译时错误。示例：\n\
+  \n```\n#include \nint main(void)\n{\nconst char c = 'a';\nconst int x = 123;\nconst\
+  \ double d = 456.789;\nc = 'b';     // 编译时错误\nx = 124;     // 编译时错误\nd = 457.789;\
+  \ // 编译时错误\nprintf(\"定义了三个常量。\\n\");\nprintf(\"它们的值分别是：%c, %d, %.3f。\\n\", c, x,\
+  \ d);\n}\n```\n\n在此示例中，我们尝试更改常量的值。这会导致三个编译时错误，类似于：\n\n```\nerror: assignment of\
+  \ read-only variable 'c'\nerror: assignment of read-only variable 'x'\nerror: assignment\
+  \ of read-only variable 'd'\n```\n\n我们也可以将 `const` 限定符应用于指针类型。但对于指针，我们有两样东西：指针变量本身和指向的对象。要使指针变量只读，我们使用\
+  \ `some_type* const p` 语法将 `const` 限定符放在类型名称之后：\n\n```\n#include \nint main(void)\n\
+  {\nint x = 123;\nint *const p = &x; // 常量指针\nprintf(\"定义了一个常量指针。\\n\");\nprintf(\"\
+  指针值为：%p\\n\", (void *)p);\nprintf(\"指向的对象值为：%d\\n\", *p);\n}\n```\n\n*输出：*\n\n```\n\
+  定义了一个常量指针。\n指针值为：0x7fff8cb8dc7c\n指向的对象值为：123\n```\n\n如果我们现在尝试更改指针的值，例如使用 `p = NULL;`，我们会得到一个编译时错误，因为\
+  \ `p` 是一个常量。\n\n要使指向的对象成为只读对象，我们使用 `const some_type*` 语法将 `const` 限定符放在指针类型名称之前。示例：\n\
+  \n```\n#include \nint main(void)\n{\nint x = 123;\nconst int *p = &x; // 指向常量的指针\n\
+  printf(\"定义了一个指向常量的指针。\\n\");\nprintf(\"指针值为：%p\\n\", (void *)p);\nprintf(\"指向的对象值为：%d\\\
+  n\", *p);\n}\n```\n\n*输出：*\n\n```\n定义了一个指向常量的指针。\n指针值为：0x7ffdce8d2cac\n指向的对象值为：123\n\
+  ```\n\n如果我们现在尝试使用 `*p = 456;` 更改指向对象的值，我们会得到一个编译时错误，因为 `*p` 是一个常量。这仅使得在通过解引用指针尝试修改其值时，指向的对象成为只读对象。但是，我们仍然可以使用变量\
+  \ `x` 来更改该对象的值。\n\n要使指针和指向的对象都只读，我们使用 `const some_type* const` 语法将 const 限定符放在指针类型名称之前和之后。示例：\n\
+  \n```\n#include \nint main(void)\n{\nint x = 123;\nconst int *const p = &x; // 常量指针和指向常量的指针\n\
+  printf(\"定义了一个常量指针和指向常量的指针。\\n\");\nprintf(\"指针值为：%p\\n\", (void *)p);\nprintf(\"\
+  指向的对象值为：%d\\n\", *p);\n}\n```\n\n*输出：*\n\n```\n定义了一个常量指针和指向常量的指针。\n指针值为：0x7ffd3c1cc12c\n\
+  指向的对象值为：123\n```\n\n如果我们现在尝试更改指针值或指向对象的值，我们会得到一个编译时错误。\n\n与使变量成为常量类似，我们也可以拥有常量函数参数。声明一个常量函数参数可以确保函数无法更改该参数的值。一个具有常量参数的函数示例：\n\
+  \n```\n#include \nvoid myfunction(const int *myparam)\n{\nprintf(\"使用一个常量函数参数。\\\
+  n\");\nprintf(\"指针值为：%p\\n\", (void *)myparam);\nprintf(\"指向的对象值为：%d\\n\", *myparam);\n\
+  }\nint main(void)\n{\nint x = 123;\nint *p = &x;\nmyfunction(p);\n}\n```\n\n*输出：*\n\
+  \n```\n使用一个常量函数参数。\n指针值为：0x7fff605a268c\n指向的对象值为：123\n```\n\n此示例定义了一个函数，该函数声明了一个名为\
+  \ `myparam` 的常量参数。拥有一个常量参数可以确保函数不会更改参数的值。\n\n请注意，`const` 限定符是一个*类型限定符*，因此 `int`\
+  \ 和 `const int` 应被视为两种不同的类型。\n\n"
+- "# 20. 枚举\n\n枚举是其值为符号名称的类型。这些名称具有底层的整数值。要声明一个枚举类型，我们使用以下语法：\n\n```\nenum MyEnumName\
+  \ { Some_Enum_Name1, Some_Enum_Name2 };\n```\n\n我们给枚举一个名称，然后在花括号内提供一个枚举器名称列表。这些名称也称为*枚举器*或*枚举常量*。第一个枚举器的底层值为\
+  \ 0。后续的枚举器的值依次为 2、3……。要声明一个枚举类型和该类型的变量，我们编写：\n\n```\n#include \nint main(void)\n\
+  {\nenum MyEnum\n{\nFIRST,\nSECOND,\nTHIRD\n};\nenum MyEnum myEnumVar;\nmyEnumVar\
+  \ = SECOND;\nprintf(\"声明了一个枚举。将值设置为：%d\\n\", myEnumVar);\n}\n```\n\n*输出：*\n\n```\n\
+  声明了一个枚举。将值设置为：1\n```\n\n此示例声明了一个名为 MyEnum 的枚举类型。该类型具有三个符号常量，我们将其命名为 `FIRST`、`SECOND`\
+  \ 和 `THIRD`。这些枚举器的底层值分别为 `0`、`1` 和 `2`。然后我们声明一个此类型的变量，并将其赋值为 SECOND。在声明枚举类型的变量时，我们也必须使用\
+  \ `enum` 关键字，如 `enum MyEnum myEnumVar;`。\n\n我们也可以显式指定底层的枚举值。一个示例，其中我们声明了一个第一个枚举器从\
+  \ 3 开始的枚举：\n\n```\n#include \nint main(void)\n{\nenum Days\n{\nWEDNESDAY = 3,\n\
+  THURSDAY,\nFRIDAY\n};\nenum Days myDays;\nmyDays = FRIDAY;\nprintf(\"声明了一个枚举。将值设置为：%d\\\
+  n\", myDays);\n}\n```\n\n*输出：*\n\n```\n声明了一个枚举。将值设置为：5\n```\n\n在此示例中，我们显式指定第一个枚举的值为\
+  \ 3，后续枚举的值分别为 4 和 5。\n\n声明枚举类型变量的另一种方法是将变量名称放在枚举声明之后。示例：\n\n```\n#include \nint\
+  \ main(void)\n{\nenum Days\n{\nWEDNESDAY = 3,\nTHURSDAY,\nFRIDAY\n} myDays;\nmyDays\
+  \ = FRIDAY;\nprintf(\"声明了一个枚举。将值设置为：%d\\n\", myDays);\n}\n```\n\n*输出：*\n\n```\n\
+  声明了一个枚举。将值设置为：5\n```\n\n枚举也可以在全局作用域中声明，并且可以转换为整数。示例：\n\n```\n#include \nenum Lights\n\
+  {\nRED,\nYELLOW,\nGREEN\n};\nint main(void)\n{\nenum Lights myLights;\nmyLights\
+  \ = GREEN;\nint x = myLights;\nprintf(\"将枚举转换为整数。值为：%d\\n\", x);\n}\n```\n\n*输出：*\n\
+  \n```\n将枚举转换为整数。值为：2\n```\n\n在此示例中，我们在函数 `main` 外部的全局/文件作用域中声明了一个 `enum` 类型。然后我们使用一个\
+  \ `enum` 类型的变量来初始化另一个 `int` 类型的变量。\n\n简而言之，枚举是使用符号名称表示状态的一种便捷方式。\n\n\n\n"
+- "# 21. 函数指针\n\n函数不是变量，但我们仍然可以拥有*指向函数的指针*或*函数指针*。例如，如果我们有一个简单的函数：\n\n```\nvoid myfunction()\n\
+  {\nprintf(\"Hello World from a function.\\n\");\n}\n```\n\n如果我们想声明一个指向该函数的函数指针，可以这样写：\n\
+  \n```\nvoid (*fp)();\n```\n\n由于`*`运算符的优先级，我们需要将函数指针名称括在括号中。\n\n函数指针的返回类型与函数的返回类型匹配，在本例中为`void`。要将函数赋值给函数指针，我们这样写：\n\
+  \n```\nfp = myfunction;\n```\n\n现在，我们可以使用函数指针调用函数：\n\n```\n#include \nvoid myfunction()\n\
+  {\nprintf(\"Hello World from a function.\\n\");\n}\nint main(void)\n{\nvoid (*fp)();\n\
+  fp = myfunction;\nfp();\n}\n```\n\n*输出：*\n\n```\nHello World from a function.\n\
+  ```\n\n假设我们的函数有一个`char*`类型的参数。在这种情况下，我们需要修改函数指针声明以包含该参数的类型：\n\n```\n#include \n\
+  void myfunction(char *arg)\n{\nprintf(\"%s\\n\", arg);\n}\nint main(void)\n{\nvoid\
+  \ (*fp)(char *);\nfp = myfunction;\nfp(\"This is a function argument.\");\n}\n```\n\
+  \n*输出：*\n\n```\nThis is a function argument.\n```\n\n类似地，如果函数有多个参数，我们也要在函数指针声明中匹配这些参数的类型：\n\
+  \n```\n#include \nvoid myfunction(char *arg1, int arg2)\n{\nprintf(\"%s %d\\n\"\
+  , arg1, arg2);\n}\nint main(void)\n{\nvoid (*fp)(char *, int);\nfp = myfunction;\n\
+  fp(\"The value of an int argument is:\", 123);\n}\n```\n\n*输出：*\n\n```\nThe value\
+  \ of an int argument is: 123\n```\n\n请注意，我们不需要显式释放函数指针。\n\n"
+- "# 22. 练习\n\n## 22.1 结构体定义\n\n编写一个程序，定义一个名为`Person`的简单结构体。该结构体包含`char*`、`int`和`double`字段。在`main`函数内部声明一个该结构体类型的变量，并为每个成员字段赋值。打印出这些值：\n\
+  \n```\n#include \nstruct Person\n{\nchar *name;\nint age;\ndouble salary;\n};\n\
+  int main(void)\n{\nstruct Person o;\no.name = \"John Doe\";\no.age = 35;\no.salary\
+  \ = 2500.00;\nprintf(\"Name: %s\\n\", o.name);\nprintf(\"Age: %d\\n\", o.age);\n\
+  printf(\"Salary: %.2f\\n\", o.salary);\n}\n```\n\n*输出：*\n\n```\nName: John Doe\n\
+  Age: 35\nSalary: 2500.00\n```\n\n## 22.2 结构体 Typedef 别名\n\n编写一个程序，为结构体类型定义一个名为`TPerson`的`typedef`别名。该结构体包含`char*`、`int`和`double`字段。在`main`函数内部声明一个该结构体类型的变量，并为每个成员字段赋值。打印出这些值：\n\
+  \n```\n#include \ntypedef struct\n{\nchar *name;\nint age;\ndouble salary;\n} TPerson;\n\
+  int main(void)\n{\nTPerson o;\no.name = \"Sample Name\";\no.age = 35;\no.salary\
+  \ = 2500.00;\nprintf(\"Name: %s\\n\", o.name);\nprintf(\"Age: %d\\n\", o.age);\n\
+  printf(\"Salary: %.2f\\n\", o.salary);\n}\n```\n\n*输出：*\n\n```\nName: Sample Name\n\
+  Age: 35\nSalary: 2500.00\n```\n\n## 22.3 结构体初始化\n\n编写一个程序，定义一个结构体。该结构体包含`char[]`、`int`和`double`字段。声明并初始化一个该结构体类型的变量。打印出这些值：\n\
+  \n```\n#include \ntypedef struct\n{\nchar name[50];\nint age;\ndouble salary;\n\
+  } TPerson;\nint main(void)\n{\nTPerson o = {\"John Doe\", 25, 2500.00};\nprintf(\"\
+  Name: %s\\n\", o.name);\nprintf(\"Age: %d\\n\", o.age);\nprintf(\"Salary: %.2f\\\
+  n\", o.salary);\n}\n```\n\n*输出：*\n\n```\nName: John Doe\nAge: 25\nSalary: 2500.00\n\
+  ```\n\n## 22.4 指向结构体的指针\n\n编写一个程序，定义一个任意的结构体。在`main`程序中创建该结构体的一个实例。定义一个指向该结构体实例的指针变量。使用指针打印对象字段：\n\
+  \n```\n#include \ntypedef struct\n{\nchar arr[50];\nint x;\ndouble d;\n} TMyStruct;\n\
+  int main(void)\n{\nTMyStruct o = {\"Hello World from a struct!\", 123, 456.789};\n\
+  TMyStruct *p = &o;\nprintf(\"Array field: %s\\n\", p->arr);\nprintf(\"Integer field:\
+  \ %d\\n\", p->x);\nprintf(\"Double field: %f\\n\", p->d);\n}\n```\n\n*输出：*\n\n```\n\
+  Array field: Hello World from a struct!\nInteger field: 123\nDouble field: 456.789000\n\
+  ```\n\n## 22.5 联合体\n\n编写一个程序，使用`typedef`别名定义一个`union`类型。该`union`包含`char*`、`int`和`double`类型的字段。在`main`程序中创建该联合体的一个实例。修改并打印每个字段。确保只访问最后修改的字段：\n\
+  \n```\n#include \ntypedef union\n{\nchar *arr;\nint x;\ndouble d;\n} TMyUnion;\n\
+  int main(void)\n{\nTMyUnion u;\nu.arr = \"Hello World from a union!\";\nprintf(\"\
+  Union's array field: %s\\n\", u.arr);\nu.x = 123;\nprintf(\"Union's integer field:\
+  \ %d\\n\", u.x);\nu.d = 456.789;\nprintf(\"Union's double field: %f\\n\", u.d);\n\
+  }\n```\n\n*输出：*\n\n```\nUnion's array field: Hello World from a union!\nUnion's\
+  \ integer field: 123\nUnion's double field: 456.789000\n```\n\n## 22.6 常量与指针\n\n\
+  编写一个程序，定义一个常量名称、一个常量指针和一个常量指向对象。这些值可以是任意的：\n\n```\n#include \nint main(void)\n{\n\
+  // const name\nconst int x = 123;\n// const pointer, can not use: p = \"Something\
+  \ else\";\nchar *const p = \"Hello World\";\nint y = 456;\n// const pointee, can\
+  \ not use: *p2 = 789;\nconst int *p2 = &y;\nprintf(\"Constant name: %d\\n\", x);\n\
+  printf(\"Constant pointer: %p\\n\", (void *)p);\nprintf(\"Constant pointee: %d\\\
+  n\", *p2);\n}\n```\n\n*输出：*\n\n```\nConstant name: 123\nConstant pointer: 0x5570c62d0004\n\
+  Constant pointee: 456\n```\n\n## 22.7 常量函数参数\n\n编写一个程序，定义一个具有常量参数的函数。在`main`程序中调用该函数。函数参数类型和参数值可以是任意的：\n\
+  \n```\n#include \ndouble myfunction(const int a, const double b)\n{\nreturn a /\
+  \ b;\n}\nint main(void)\n{\nint x = 123;\ndouble y = 456.789;\ndouble result = myfunction(x,\
+  \ y);\nprintf(\"The function call result is: %f\\n\", result);\n}\n```\n\n*输出：*\n\
+  \n```\nThe function call result is: 0.269271\n```\n\n## 22.8 枚举\n\n编写一个程序，定义一个名为`MyEnum`的`enum`类型。该`enum`有三个枚举常量，代表任意颜色。创建一个该枚举类型的对象，并在`switch`语句中使用它。使用`switch`语句打印枚举对象的值：\n\
+  \n```\n#include \nenum MyEnum\n{\nRED,\nYELLOW,\nGREEN\n};\nint main(void)\n{\n\
+  enum MyEnum myenum;\nmyenum = GREEN;\nswitch (myenum)\n{\ncase RED:\nprintf(\"The\
+  \ color is red.\\n\");\nbreak;\ncase YELLOW:\nprintf(\"The color is yellow.\\n\"\
+  );\nbreak;\ncase GREEN:\nprintf(\"The color is green.\\n\");\nbreak;\ndefault:\n\
+  printf(\"None of the above.\\n\");\nbreak;\n}\n}\n```\n\n*输出：*\n\n```\nThe color\
+  \ is green.\n```\n\n## 22.9 函数指针\n\n编写一个程序，定义两个函数。函数类型和参数类型可以是任意的。为这两个函数定义函数指针。使用函数指针调用函数：\n\
+  \n```\n#include \nvoid printmessage(const char *arg)\n{\nprintf(\"%s\\n\", arg);\n\
+  }\ndouble division(int a, double b)\n{\nreturn a / b;\n}\nint main(void)\n{\nvoid\
+  \ (*fp1)(const char *);\ndouble (*fp2)(int, double);\nfp1 = printmessage;\nfp2 =\
+  \ division;\nfp1(\"This is the function call through a function pointer.\");\ndouble\
+  \ result = fp2(123, 456.789);\nprintf(\"The result obtained through a function pointer\
+  \ is: %f\\n\", result);\n}\n```\n\n*输出：*\n\n```\nThis is the function call through\
+  \ a function pointer.\nThe result obtained through a function pointer is: 0.269271\n\
+  ```\n\n\n\n"
+- "# 23. 预处理器\n\n当我们编译程序时，许多步骤会按顺序发生。在这里，我们将了解三个主要阶段：\n\n*   预处理\n\n*   编译\n\n*  \
+  \ 链接\n\n*预处理*是预处理器以多种方式修改源文件内容的过程。然后，编译器*编译*源代码并将其转换为*目标文件*。链接器随后将目标文件*链接*在一起，生成可执行文件或库。\n\
+  \n当我们启动编译过程时，预处理器工具会在编译开始前修改文件的源代码。它通过使用各种*预处理器指令*来实现这一点。指令以 `#` 符号开头，并且不以分号结尾。指令不是语句。虽然当我们阅读代码时，它们对我们人类来说看起来像语句，但它们是对预处理器的指示，告诉它如何在编译阶段开始前修改我们源代码的内容。还记得\
+  \ `#include <stdio.h>` 的用法吗？那也是一条预处理器指令。让我们从 `#include` 指令开始。\n\n## 23.1 #include\n\
+  \n`#include` 指令将指定文件的内容包含/插入到我们的源文件中。要包含的文件通常是扩展名为 (.h) 的头文件。该指令的语法如下：\n\n```\n\
+  #include <filename.ext>\n以及：\n#include \"filename.ext\"\n```\n\n当我们需要包含标准库中的文件时，我们将文件名括在尖括号\
+  \ `< >` 中。这告诉编译器在预定的标准库位置搜索该文件。\n\n我们可以创建自己的头文件，并将其称为*用户自定义头文件*。要包含用户自定义头文件，我们将文件名括在双引号\
+  \ (`\" \"`) 中。现在，编译器会在我们的源代码文件所在的同一目录中搜索该文件。如果在那里找不到，它也会在标准库位置搜索。\n\n让我们创建一个包含几个标准库文件的示例：\n\
+  \n```\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint main(void)\n\
+  {\nprintf(\"包含了几个标准库头文件。\\n\");\n}\n```\n\n*输出：*\n\n```\n包含了几个标准库头文件。\n```\n\n这个示例包含了多个标准库头文件。这使我们能够在主程序中使用这些头文件中声明的功能。我们将在第\
+  \ 2 部分更详细地讨论标准库。\n\n现在，让我们创建自己的头文件，将其命名为 *myheaderfile.h*，并放在我们的 *source.c* 文件所在的同一文件夹中。该头文件目前可以为空，因为我们仅用它来演示如何将用户自定义头文件包含到我们的源文件中。我们的\
+  \ *source.c* 文件的内容是：\n\n```\n#include <stdio.h>         // 标准库头文件\n#include \"myheaderfile.h\"\
+  \ // 用户自定义头文件\nint main(void)\n{\nprintf(\"包含了一个标准库头文件和一个用户自定义头文件。\\n\");\n}\n```\n\
+  \n*输出：*\n\n```\n包含了一个标准库头文件和一个用户自定义头文件。\n```\n\n第一个 `#include` 指令包含了名为 *stdio.h*\
+  \ 的标准库头文件，第二个 `#include` 指令将我们名为 *myheaderfile.h* 的用户自定义头文件包含到了 *source.c* 文件中。\n\
+  \n因此，我们无需手动复制头文件内容然后粘贴到源文件中，只需使用 `#include` 指令，它就会为我们完成这项工作。\n\n## 23.2 #define\n\
+  \n`#define` 指令创建一个宏名称。其语法如下：\n\n```\n#define some_identifier replacement_text\n\
+  ```\n\n`#define` 指令用*替换文本*替换源代码中的*标识符*。当编译开始时，预处理器会用*替换文本*替换源代码中所有出现的*标识符名称*。示例：\n\
+  \n```\n#include <stdio.h>\n#define MAX 100\nint main(void)\n{\nprintf(\"符号标识符 MAX\
+  \ 是：%d\\n\", MAX);\n}\n```\n\n*输出：*\n\n```\n符号标识符 MAX 是：100\n```\n\n这个示例定义了一个符号名称\
+  \ `MAX`，我们可以在程序中使用它。该标识符每次出现都会被文本 `100` 替换。按照惯例，宏标识符名称全部大写。我们可以将此宏用作变量的初始化器：\n\n\
+  ```\n#include <stdio.h>\n#define MAX 100\nint main(void)\n{\nint x = MAX;\nprintf(\"\
+  x 的值是：%d\\n\", x);\n}\n```\n\n*输出：*\n\n```\nx 的值是：100\n```\n\n或者在数组声明和循环中使用：\n\n\
+  ```\n#include <stdio.h>\n#define ARRAY_ELEMENTS 3\nint main(void)\n{\nint arr[ARRAY_ELEMENTS];\n\
+  arr[0] = 10;\narr[1] = 20;\narr[2] = 30;\nfor (int i = 0; i < ARRAY_ELEMENTS; i++)\n\
+  {\nprintf(\"%d\\n\", arr[i]);\n}\n}\n```\n\n*输出：*\n\n```\n10\n20\n30\n```\n\n请记住，这里的标识符\
+  \ `ARRAY_ELEMENTS` 只是一个文本宏，在编译开始时会被*展开*为其他文本。该名称本身不是一个占用内存的变量/对象。预处理器只是在编译开始时将每次出现的\
+  \ `ARRAY_ELEMENTS` 替换为 `100`。对我们来说，使用符号名称 `ARRAY_ELEMENTS` 而不是魔法数字 `100` 更有意义。\n\
+  \n我们也可以定义一个表示字符值的宏：\n\n```\n#include <stdio.h>\n#define MY_NEW_LINE '\\n'\n#define\
+  \ MY_SPACE ' '\nint main(void)\n{\nprintf(\"这个示例%c 使用了%c 宏。\", MY_SPACE, MY_NEW_LINE);\n\
+  }\n```\n\n*输出：*\n\n```\n这个示例使用了\n宏。\n```\n\n## 23.3 #undef\n\n当我们不再需要一个宏，或者想要重新定义一个宏时，我们使用\
+  \ `#undef` 指令来*取消定义*一个宏名称。一个取消定义宏的示例：\n\n```\n#include <stdio.h>\n#define MY_MAX\
+  \ 123\nint main(void)\n{\nint x = MY_MAX;\nprintf(\"值是：%d\\n\", x);\n#undef MY_MAX\n\
+  printf(\"宏已取消定义。名称 MY_MAX 不再存在。\\n\");\n}\n```\n\n*输出：*\n\n```\n值是：123\n宏已取消定义。名称\
+  \ MY_MAX 不再存在。\n```\n\n在我们可以*重新定义*一个宏之前，必须先*取消定义*它。示例：\n\n```\n#include <stdio.h>\n\
+  #define MY_MAX 123\nint main(void)\n{\nint x = MY_MAX;\nprintf(\"值是：%d\\n\", x);\n\
+  #undef MY_MAX\nprintf(\"宏已取消定义。名称 MY_MAX 不再存在。\\n\");\n#define MY_MAX 456\nprintf(\"\
+  宏 MY_MAX 已重新定义并再次存在。\\n\");\nx = MY_MAX;\nprintf(\"值是：%d\\n\", x);\n}\n```\n\n*输出：*\n\
+  \n```\n值是：123\n宏已取消定义。名称 MY_MAX 不再存在。\n宏 MY_MAX 已重新定义并再次存在。\n值是：456\n```\n\n这个示例用新值*重新定义*了\
+  \ `MY_MAX` 宏。工作流程如下：定义一个宏，使用它，取消定义它，然后用新值再次定义它。如果我们省略了 #undef 步骤，编译器会发出警告。\n\n##\
+  \ 23.4 条件编译\n\n我们也可以编译源代码的某些部分（片段、章节、区域）而排除其他部分。我们通过使用一些*条件指令*来实现这一点。\n\n\n\n###\
+  \ 23.4.1 #if\n\n`#if` 指令的语法如下：\n\n```\n#if some_condition_that_is_constant_expression\n\
+  我们的源代码\n#endif\n```\n\n被 `#if` 和 `#endif` 指令包围的代码部分，在条件为真时会被编译。\n\n`#if` 指令检查一个条件（即常量表达式）的值。它标记了我们想要编译的源代码的开始。每个\
+  \ `#if` 指令都与一个 `#endif` 指令配对。`#endif` 指令标记了 `#if` 块的结束，也就是我们想要编译的源代码块的结束。如果 `#if`\
+  \ 指令检查的条件为真，则该部分代码会被编译。否则，它会被跳过。示例：\n\n```\n#include \n#define MY_FLAG 123\nint\
+  \ main(void)\n{\n#if MY_FLAG < 123\nprintf(\"这部分代码 (A)\\n\");\nprintf(\"将不会被编译。\\\
+  n\");\n#endif\nprintf(\"这部分代码 (B)\\n\");\nprintf(\"将会被编译。\\n\");\n}\n```\n\n*输出：*\n\
+  \n```\n这部分代码 (B)\n将会被编译。\n```\n\n这里，我们定义了一个名为 `MY_FLAG` 的宏，它展开为一个值为 123 的常量表达式。然后我们使用\
+  \ `#if` 指令检查宏表达式是否*小于* 123。由于条件不成立，被 `#if` 和 `#endif` 指令包围的代码部分将不会被编译——它会被跳过。\n\n\
+  我们还可以在 `#if #endif` 块内包含额外的 `#else` 和 `#elif` 指令，以创建多个分支或检查多个条件。示例：\n\n```\n#include\
+  \ \n#define MY_FLAG 123\nint main(void)\n{\n#if MY_FLAG < 123\nprintf(\"这部分代码 (A)\\\
+  n\");\nprintf(\"将不会被编译。\\n\");\n#elif MY_FLAG == 123\nprintf(\"这部分代码 (B)\\n\");\n\
+  printf(\"将会被编译。\\n\");\n#else\nprintf(\"这部分代码 (C)\\n\");\nprintf(\"也将被跳过。\\n\");\n\
+  #endif\n}\n```\n\n*输出：*\n\n```\n这部分代码 (B)\n将会被编译。\n```\n\n在这个例子中，只有 `#elif` 部分/分支中的源代码会被编译，因为只有\
+  \ `MY_FLAG == 123` 这个条件求值为真。\n\n### 23.4.2 #ifdef\n\n`#ifdef` 指令检查一个宏名称是否已被定义。该指令的语法如下：\n\
+  \n```\n#ifdef macro_name\n我们的源代码\n#endif\n```\n\n我们使用 `#ifdef` 指令，通过检查某个宏是否先前已被定义，来有条件地编译部分源代码。如果为真，则该部分源代码会被编译。示例：\n\
+  \n```\n#include \n#define MY_MACRO\nint main(void)\n{\n#ifdef MY_MACRO\nprintf(\"\
+  这部分代码 (A)\\n\");\nprintf(\"将会被编译。\\n\");\n#endif\n#ifdef NON_EXISTING_MACRO\nprintf(\"\
+  这部分代码 (B)\\n\");\nprintf(\"将不会被编译。\\n\");\n#endif\n}\n```\n\n*输出：*\n\n```\n这部分代码\
+  \ (A)\n将会被编译。\n```\n\n解释：在这个例子中，我们使用 `#define MY_MACRO` 语句定义了一个名为 `MY_MACRO` 的宏（没有指定替换值，这是可以的；我们可以用\
+  \ `#define` 这样做）。然后，我们使用 `#ifdef MY_MACRO` 预处理命令检查这个宏是否已定义。由于它已被定义，该源代码块被编译。\n\n\
+  接着，我们使用 `#ifdef NON_EXISTING_MACRO` 命令检查一个名为 `NON_EXISTING_MACRO` 的不存在的宏是否已定义。它没有被定义，因为之前没有定义过名为\
+  \ `NON_EXISTING_MACRO` 的宏，因此接下来的源代码被排除在编译之外。\n\n### 23.4.3 #ifndef\n\n`#ifndef`\
+  \ 指令检查一个宏名称*是否未被定义*。该指令使用以下语法：\n\n```\n#ifndef macro_name\n我们的源代码\n#endif\n```\n\
+  \n该指令检查给定的宏名称是否*未被定义*，如果是，则编译以 `#endif` 指令结尾的那部分源代码。示例：\n\n```\n#include \n#define\
+  \ MY_MACRO\nint main(void)\n{\n#ifndef MY_MACRO\nprintf(\"这部分代码 (A)\\n\");\nprintf(\"\
+  将不会被编译。\\n\");\n#endif\n#ifndef NON_EXISTING_MACRO\nprintf(\"这部分代码 (B)\\n\");\n\
+  printf(\"将会被编译。\\n\");\n#endif\n}\n```\n\n*输出：*\n\n```\n这部分代码 (B)\n将会被编译。\n```\n\
+  \n这个例子定义了一个名为 `MY_MACRO` 的宏，然后检查这个宏是否*未*被定义。由于该宏在前面已被定义，这部分源代码被跳过，不会被编译。\n\n然后，该例子检查\
+  \ `NON_EXISTING_MACRO` 是否未被定义。这是真的——该宏确实没有被定义，因此接下来的源代码被编译。\n\n我们可以利用这个指令，在宏尚未被定义时定义它。示例：\n\
+  \n```\n#include \nint main(void)\n{\n#ifndef MY_MACRO\n#define MY_MACRO\nprintf(\"\
+  宏已定义。\\n\");\n#endif\n}\n```\n\n*输出：*\n\n```\n宏已定义。\n```\n\n这个例子检查 `MY_MACRO` 是否未被定义。由于它未被定义，我们继续在后续代码中定义它。这段代码也被称为*代码守卫*，常用于头文件中以避免多次包含文件。我们将在后续章节中更详细地讨论代码守卫。\n\
+  \n## 23.5 内置宏\n\n有一些我们可以使用的内置宏。例如，`__LINE__` 内置宏会给出使用该宏的语句所在的行号：\n\n```\n#include\
+  \ \nint main(void)\n{\nprintf(\"当前源代码行是：%d\\n\", __LINE__);\nprintf(\"这条语句在第：%d\
+  \ 行\\n\", __LINE__);\n}\n```\n\n*输出：*\n\n```\n当前源代码行是：5\n这条语句在第：6 行\n```\n\n`__FILE__`\
+  \ 宏会给出（展开为）源代码文件的名称：\n\n```\n#include \nint main(void)\n{\nprintf(\"这个源代码文件名为：%s\\\
+  n\", __FILE__);\n}\n```\n\n*输出：*\n\n```\n这个源代码文件名为：source2.c\n```\n\n还有 `__TIME__`\
+  \ 和 `__DATE__` 宏，它们会展开为预处理器被使用的时间和日期。另一个内置宏是 `__STDC_VERSION__`，它展开为一个代表用于编译的 `C`\
+  \ 标准的常量整数值。\n\n`__func__` 字符串返回调用函数的名称。示例：\n\n```\n#include \nvoid myfunction()\n\
+  {\nprintf(\"这个函数的名字是：%s\\n\", __func__);\n}\nint main(void)\n{\nmyfunction();\n\
+  }\n```\n\n*输出：*\n\n```\n这个函数的名字是：myfunction\n```\n\n## 23.6 类函数宏\n\n还有一些更复杂的宏可以接受参数。这些被称为*类函数宏*。我们调用这些宏的方式与调用函数相同。\n\
+  \n让我们编写一个简单的类函数宏，它接受两个参数并展开为表示这两个参数之和的文本：\n\n```\n#include \n#define MY_SUM(x, y)\
+  \ ((x) + (y))\nint main(void)\n{\nint mysum = MY_SUM(10, 20);\nprintf(\"结果是：%d\\\
+  n\", mysum);\n}\n```\n\n*输出：*\n\n```\n结果是：30\n```\n\n这个例子定义了一个类函数宏，它有两个参数 `x` 和\
+  \ `y`。然后该宏*展开*为使用相同参数的 `((x) + (y))` 文本。我们在宏展开中的参数周围使用了*额外的括号*，以避免任何运算符优先级问题。在主程序中，我们像调用函数一样调用这个宏，并提供了两个任意参数\
+  \ `10` 和 `20`。此时，预处理器将 `MY_SUM(10, 20)` 文本替换为 `((10) + (20))` 文本。我们也可以说宏 `MY_SUM(10,\
+  \ 20)` *展开为* `((10) + (20))` 文本。\n\n我们也可以使用前面的宏来对两个浮点数求和：\n\n```\n#include \n#define\
+  \ MY_SUM(x, y) ((x) + (y))\nint main(void)\n{\ndouble mysum = MY_SUM(123.456, 789.101);\n\
+  printf(\"结果是：%.3lf\\n\", mysum);\n}\n```\n\n*输出：*\n\n```\n结果是：912.557\n```\n\n这个例子使用了相同的宏\
+  \ `MY_SUM`，但参数类型不同。这里，我们使用该宏对两个 `double` 类型的参数求和。\n\n虽然类函数宏和宏编程乍一看可能很有用，但出于几个原因应该避免使用它们。类函数宏会被求值两次，不保留类型安全性，更难阅读，并且会引入不必要的复杂性。\n\
+  \n注意\n\n优先使用真正的函数，而不是类函数宏。\n\n"
+- "# 24. 练习\n\n\n\n## 24.1 定义与取消定义宏\n\n编写一个程序，用于定义、使用然后取消定义一个宏。宏名称及其内容可任意指定：\n\n```\n\
+  #include \n// 定义宏\n#define MAX 999\nint main(void)\n{\nprintf(\"宏已定义。名称 MAX 存在。\\\
+  n\");\nint x = MAX;\nprintf(\"赋给宏的变量值为：%d\\n\", x);\n// 取消定义宏\n#undef MAX\nprintf(\"\
+  宏已取消定义。名称 MAX 不再存在。\\n\");\n}\n```\n\n*输出：*\n\n```\n宏已定义。名称 MAX 存在。\n赋给宏的变量值为：999\n\
+  宏已取消定义。名称 MAX 不再存在。\n```\n\n## 24.2 条件编译\n\n编写一个程序，定义一个名为 `MY_CONDITIONAL_MACRO`\
+  \ 的任意宏。基于宏的存在与否执行条件编译。使用 `#define`、`#ifdef` 和 `#endif` 指令：\n\n```\n#include \n#define\
+  \ MY_CONDITIONAL_MACRO\nint main(void)\n{\n#ifdef MY_CONDITIONAL_MACRO\nprintf(\"\
+  这段代码将被编译。\\n\");\n#endif\n#ifdef NON_EXISTING_MACRO\nprintf(\"这段代码不会被编译。\\n\");\n\
+  #endif\n}\n```\n\n*输出：*\n\n```\n这段代码将被编译。\n```\n\n## 24.3 内置宏\n\n编写一个程序，使用内置宏名称。程序输出语句的行号、文件名、文件创建日期、被调用函数的名称以及当前使用的\
+  \ C 标准：\n\n```\n#include \nvoid myfunction()\n{\nprintf(\"被调用的函数名称为：%s\\n\", __func__);\n\
+  }\nint main(void)\n{\nprintf(\"该语句位于第：%d 行\\n\", __LINE__);\nprintf(\"源文件名为：%s\\\
+  n\", __FILE__);\nprintf(\"文件创建于：%s\\n\", __DATE__);\nmyfunction();\nprintf(\"使用的\
+  \ C 标准为：%ld\\n\", __STDC_VERSION__);\n}\n```\n\n*输出：*\n\n```\n该语句位于第：10 行\n源文件名为：source.c\n\
+  文件创建于：Dec 18 2023\n被调用的函数名称为：myfunction\n使用的 C 标准为：201112\n```\n\n## 24.4 函数式宏\n\
+  \n编写一个程序，定义两个类似函数的宏。第一个宏接受两个参数，返回两者中较小的值。第二个宏也接受两个参数，返回两者中较大的值。在主程序中调用这些宏：\n\n```\n\
+  #include \n#define MY_MIN(a, b) (((a) < (b)) ? (a) : (b))\n#define MY_MAX(a, b)\
+  \ (((a) > (b)) ? (a) : (b))\nint main(void)\n{\nint x = 123;\nint y = 456;\nprintf(\"\
+  MY_MIN 宏展开为：%d。\\n\", MY_MIN(x, y));\nprintf(\"MY_MAX 宏展开为：%d。\\n\", MY_MAX(x, y));\n\
+  }\n```\n\n*输出：*\n\n```\nMY_MIN 宏展开为：123。\nMY_MAX 宏展开为：456。\n```\n\n"
+- "# 25. 动态内存分配\n\n到目前为止，我们使用的指针都指向常规的、静态分配的变量。我们使用取地址运算符 `&` 将现有对象的地址赋给指针。例如：\n\n\
+  ```\n#include \nint main(void)\n{\nint x = 123;\nint *p = &x;\nprintf(\"所指向对象的值为：%d\\\
+  n\", *p);\n}\n```\n\n*输出：*\n\n```\n所指向对象的值为：123\n```\n\n我们还展示了指针如何指向数组：\n\n```\n\
+  #include \nint main(void)\n{\nint arr[] = {10, 20, 30, 40, 50};\nint *p = arr;\n\
+  printf(\"第一个数组元素为：%d\\n\", *p);\n}\n```\n\n*输出：*\n\n```\n第一个数组元素为：10\n```\n\n或者指向字符串常量：\n\
+  \n```\n#include \nint main(void)\n{\nchar *p = \"Hello World!\";\nprintf(\"字符串常量：%s\\\
+  n\", p);\n}\n```\n\n*输出：*\n\n```\n字符串常量：Hello World!\n```\n\n到目前为止，我们仅将指针用作内存中现有对象的另一层间接引用。\n\
+  \n我们还可以用另一种方式使用指针。在程序执行期间，我们可以*动态地*分配所需内存，使用它，然后释放它。为此，我们需要使用一些函数和一个指针。本章讨论动态内存分配所涉及的函数和技术。\n\
+  \n## 25.1 malloc\n\n`malloc` 函数从系统中分配 n 字节的内存，并返回一个指向新分配内存的指针。该函数的签名如下：\n\n```\n\
+  void* malloc(size_t size_in_bytes);\n```\n\n使用此函数时，我们需要包含 `<stdlib.h>` 头文件。为了学习如何使用此函数，我们从简单、不完整的代码示例开始，逐步增加复杂度，直到涵盖所有概念。\n\
+  \n要为单个整数分配内存，我们编写：\n\n```\n#include \n#include \nint main(void)\n{\nint *p = malloc(sizeof(int));\n\
+  *p = 123;\nprintf(\"值为：%d\\n\", *p);\n}\n```\n\n*输出：*\n\n```\n值为：123\n```\n\n这里，`malloc`\
+  \ 函数为单个整数分配内存。指针 `p` 现在指向分配内存块的起始位置。我们使用 `sizeof(int)` 表达式来确定单个整数需要多少字节：\n\n![](img/502111_2_En_25_Fig1_HTML.jpg)\n\
+  \n两个方块表示单个整数的字节。指针 p 指向分配的内存块。\n\n图 25-1\n\n指向单个未初始化内存块的指针，该内存块代表一个未初始化的整数数据对象\n\
+  \n我们为单个整数分配了空间。假设我们机器上 `int` 的大小为 4 字节，那么我们就分配了 4 字节的内存：\n\n![](img/502111_2_En_25_Fig2_HTML.jpg)\n\
+  \n两个方块表示单个整数的字节。指针 p 指向包含 4 字节的分配内存块。\n\n图 25-2\n\n指向单个未初始化内存块的指针，该内存块代表一个未初始化的整数数据对象。例如，单个未初始化的整数数据对象可能占用\
+  \ 4 字节内存\n\n当我们解引用指针并将值 123 赋给所指向的整数对象时，图像变为：\n\n![](img/502111_2_En_25_Fig3_HTML.jpg)\n\
+  \n两个方块。指针 p 指向值 123。\n\n图 25-3\n\n指向单个已初始化内存块的指针，该内存块代表一个已初始化的整数数据对象，其值为 123\n\n\
+  如果我们检查各个字节及其十六进制值，并假设为大端序，图像可能如下所示：\n\n![](img/502111_2_En_25_Fig4_HTML.jpg)\n\n\
+  两个方块。指针 p 指向十六进制值。十六进制值如下：0x00、0x00、0x00、0x7B。\n\n图 25-4\n\n指向单个已初始化内存块的指针，该内存块代表一个已初始化的整数数据对象，并显示底层字节值\n\
+  \n如果分配失败，该函数返回 NULL。使用 `if` 语句检查 `malloc` 的返回结果是一种良好的实践：\n\n```\n#include \n#include\
+  \ \nint main(void)\n{\nint *p = malloc(sizeof(int));\nif (p)\n{\n*p = 123;\nprintf(\"\
+  值为：%d\\n\", *p);\n}\n}\n```\n\n*输出：*\n\n```\n值为：123\n```\n\n如果我们想检查内存分配的结果是否为 `NULL`，可以这样写：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nint *p = malloc(sizeof(int));\n\
+  if (p == NULL)\n{\nprintf(\"分配内存时出错。正在退出。\");\nreturn -1;\n}\n*p = 123;\n}\n```\n\
+  \n注意\n\n前面的示例缺少一段重要的代码，即对 `free` 函数的调用。\n\n表达式 `sizeof(int)` 可以重写为 `sizeof *p`，这样我们就不必重复类型名称。类型\
+  \ `size_t` 代表一种无符号整数类型，常用于索引和循环计数器。它也是 `sizeof` 运算符的返回类型。\n\n\n\n一旦分配了内存，我们在使用完毕后**必须**手动释放（free）它。我们通过使用\
+  \ `free()` 函数来实现，该函数接收 `malloc` 返回的指针作为参数，例如 `free(p);`。如果省略了 `free` 这一步，就会导致所谓的*内存泄漏*。这意味着动态分配的内存（使用\
+  \ `malloc`）从未被释放。我们正在泄漏可用的内存，它无法被再次分配。因此，未能释放动态分配内存的情况被称为*内存泄漏*。牢记这一点，现在让我们编写一个完整的示例：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nint *p = malloc(sizeof(int));\n\
+  if (p)\n{\n*p = 123;\nprintf(\"The value is: %d\\n\", *p);\n}\nfree(p);\n}\n```\n\
+  \n*输出：*\n\n```\nThe value is: 123\n```\n\n有一种观点认为，在释放内存后将指针设置为 `NULL` 是一种良好的实践。虽然在现代\
+  \ C 语言中可能并非必须如此，但我们还是提供一个简单的示例：\n\n```\n#include \n#include \nint main(void)\n{\n\
+  int *p = malloc(sizeof(int));\nif (p)\n{\n*p = 123;\nprintf(\"The value is: %d\\\
+  n\", *p);\n}\nfree(p);\np = NULL;\n}\n```\n\n*输出：*\n\n```\nThe value is: 123\n```\n\
+  \n除了使用 `sizeof(type_name)` 表达式，我们也可以使用解引用指针的大小 `sizeof *p`，两者是等价的。示例：\n\n```\n#include\
+  \ \n#include \nint main(void)\n{\nint *p = malloc(sizeof *p);\nif (p)\n{\n*p = 123;\n\
+  printf(\"The value is: %d\\n\", *p);\n}\nfree(p);\n}\n```\n\n*输出：*\n\n```\nThe value\
+  \ is: 123\n```\n\n让我们编写一个示例，为五个整数分配空间，设置所有五个成员的值，并在使用完毕后释放内存：\n\n```\n#include \n\
+  #include \nint main(void)\n{\nint *p = malloc(5 * sizeof(int));\nif (p)\n{\np[0]\
+  \ = 10;\np[1] = 20;\np[2] = 30;\np[3] = 40;\np[4] = 50;\nprintf(\"Allocated an array\
+  \ of 5 integers.\\n\");\n// 打印数组\nfor (int i = 0; i < 5; i++)\n{\nprintf(\"%d \"\
+  , p[i]);\n}\n}\nfree(p);\n}\n```\n\n*输出：*\n\n```\nAllocated an array of 5 integers.\n\
+  10 20 30 40 50\n```\n\n在这个示例中，我们使用 `malloc` 函数和 `5 * sizeof(int)` 表达式为五个整数分配了空间。这个表达式计算出的字节数足以容纳五个整数。然后，我们为每个（数组）元素赋值并打印出这些值。\n\
+  \n简而言之，工作流程如下：\n\n*   使用 `malloc` 函数从系统分配（预留/借用）足够的堆（自由存储）内存。\n*   使用指针访问和操作这块内存。\n\
+  *   使用 `free` 函数释放内存，该函数会将之前分配的内存释放（归还）给系统，以便它可以被再次分配。\n\n我们可以类似地为 `char` 分配内存：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nchar *p = malloc(sizeof(char));\n\
+  if (p)\n{\n*p = 'A';\nprintf(\"The value is: %c\\n\", *p);\n}\nfree(p);\n}\n```\n\
+  \n*输出：*\n\n```\nThe value is: A\n```\n\n要为结构体动态分配内存空间，我们编写如下代码：\n\n```\n#include\
+  \ \n#include \ntypedef struct\n{\nchar c;\nint x;\ndouble d;\n} MyStruct;\nint main(void)\n\
+  {\nMyStruct *p = malloc(sizeof(MyStruct));\nif (p)\n{\np->c = 'A';\np->x = 123;\n\
+  p->d = 456.789;\nprintf(\"The value is: %c\\n\", p->c);\nprintf(\"The value is:\
+  \ %d\\n\", p->x);\nprintf(\"The value is: %f\\n\", p->d);\n}\nfree(p);\n}\n```\n\
+  \n*输出：*\n\n```\nThe value is: A\nThe value is: 123\nThe value is: 456.789000\n```\n\
+  \n我们声明了一个名为 `MyStruct` 的结构体。该结构体有三个字段：`char c`、`int x` 和 `double d`。然后，我们使用 `malloc`\
+  \ 函数为 `MyStruct` 类型的一个数据对象分配内存空间。该函数返回一个指针 `p`。我们使用这个指针访问内存中的对象，并通过*通过指针访问成员*的 `->`\
+  \ 运算符填充字段。我们打印出这些值，最后释放内存。\n\n这种 `struct`–`malloc` 组合常用于在内存中创建数据结构，例如*链表*、*二叉树*等。\n\
+  \n## 25.2 calloc\n\n`calloc` 函数定义在 `<stdlib.h>` 头文件中，它为 *n* 个大小为 *some_size* 的对象分配空间，并将所有字节初始化为零。使用\
+  \ `malloc` 分配的内存块是*未初始化*的。该内存块内的字节不包含任何有意义的值。如果我们需要分配一个初始化为零的空间，则应使用 `calloc` 函数。与\
+  \ `malloc` 不同，此函数接受两个参数，其签名如下：\n\n```\nvoid* calloc(size_t number_of_objects, size_t\
+  \ size_of_the_object)\n```\n\n要为单个整数分配空间并将分配的内存填充为零，我们编写如下代码：\n\n```\n#include \n\
+  #include \nint main(void)\n{\nint *p = calloc(1, sizeof(int));\nif (p)\n{\nprintf(\"\
+  The initial value is: %d\\n\", *p);\n}\nfree(p);\n}\n```\n\n*输出：*\n\n```\nThe initial\
+  \ value is: 0\n```\n\n`calloc` 函数分配所需的内存空间，并将所有分配的字节初始化为零：\n\n![](img/502111_2_En_25_Fig5_HTML.jpg)\n\
+  \n两个块。指针 p 指向十六进制值。十六进制值如下：0 乘以 00。\n\n图 25-5\n\n一个指针指向一个单一的、零初始化的内存块，该内存块表示一个已初始化的整数数据对象及其底层字节值\n\
+  \n要为单个整数分配空间，用零填充内存，然后更改内存中指针所指向数据对象的值，我们编写如下代码：\n\n```\n#include \n#include \n\
+  int main(void)\n{\nint *p = calloc(1, sizeof(int)); // 或 (1, sizeof *p)\nif (p)\n\
+  {\nprintf(\"The initial value is: %d\\n\", *p);\n*p = 123;\nprintf(\"The new value\
+  \ is: %d\\n\", *p);\n}\nfree(p);\n}\n```\n\n*输出：*\n\n```\nThe initial value is:\
+  \ 0\nThe new value is: 123\n```\n\n要为包含五个整数的数组分配空间，我们编写如下代码：\n\n```\n#include \n\
+  #include \nint main(void)\n{\nint *p = calloc(5, sizeof(int));\nif (p)\n{\nprintf(\"\
+  Initial values:\\n\");\nfor (int i = 0; i < 5; i++)\n{\nprintf(\"%d \", p[i]);\n\
+  }\n// 设置一些值并打印出来\nprintf(\"\\nNew values:\\n\");\nfor (int i = 0; i < 5; i++)\n\
+  {\np[i] = (i + 1) * 10;\nprintf(\"%d \", p[i]);\n}\n}\nfree(p);\n}\n```\n\n*输出：*\n\
+  \n```\nInitial values:\n0 0 0 0 0\nNew values:\n10 20 30 40 50\n```\n\n\n\n## 25.3\
+  \ realloc\n\n一旦我们使用 `malloc` 或 `calloc` 分配了空间，在释放该内存之前，我们可以使用 `realloc` 来增大或缩小该内存空间。该函数定义在\
+  \ `<stdlib.h>` 头文件中。`realloc` 函数具有以下签名：\n\n```\nvoid *realloc(void *pointer, size_t\
+  \ new_size_in_bytes)\n```\n\n该函数接受两个参数。第一个是原始指针，第二个是新的内存大小。该函数返回一个指向新分配/重新分配的内存块的指针。现在，让我们从一个简单但*不完整*且省略了错误检查的示例开始：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nint *p = malloc(sizeof(int));\n\
+  printf(\"已分配 %zu 字节。\\n\", sizeof *p);\nprintf(\"正在调整已分配内存的大小...\\n\");\nint *pnew\
+  \ = realloc(p, 10 * sizeof(int));\nprintf(\"该内存块现在长度为 %zu 字节。\\n\", 10 * sizeof(int));\n\
+  }\n```\n\n*输出：*\n\n```\n已分配 4 字节。\n正在调整已分配内存的大小...\n该内存块现在长度为 40 字节。\n```\n\n通过使用\
+  \ `malloc` 函数，此示例分配了足够容纳一个整数的内存块。然后，它将这个新分配的内存块的地址赋给指针 `p`。接着，我们将此指针作为第一个参数传递给 `realloc`\
+  \ 函数。第二个参数是内存块的新大小。我们希望通过 `10 * sizeof(int)` 表达式将内存块扩展为容纳十个整数。\n\n现在，让我们编写一个包含错误检查和正确放置\
+  \ `free` 函数的完整示例：\n\n```\n#include \n#include \nint main(void)\n{\nint *p = malloc(sizeof(int));\n\
+  if (p)\n{\nprintf(\"已分配 %zu 字节。\\n\", sizeof *p);\n}\nint *pnew = realloc(p, 10\
+  \ * sizeof(int));\nif (pnew)\n{\nprintf(\"正在调整已分配内存的大小...\\n\");\nprintf(\"该内存块现在长度为\
+  \ %zu 字节。\\n\", 10 * sizeof(int));\n// 重新分配成功，释放新指针\nfree(pnew);\n}\nelse\n{\n//\
+  \ 如果重新分配失败，释放原始指针\nfree(p);\n}\n}\n```\n\n*输出：*\n\n```\n已分配 4 字节。\n正在调整已分配内存的大小...\n\
+  该内存块现在长度为 40 字节。\n```\n\n此示例为单个整数分配空间，然后重新分配/扩展空间，使其能够容纳十个整数。如果重新分配成功，则返回一个新指针，并且旧/原始指针失效。我们需要使用\
+  \ `free(pnew)` 释放这个新的/重新分配的指针。如果重新分配失败，该函数返回 `NULL`，并且旧/原始指针得以保留，因此我们必须使用 `free(p)`\
+  \ 释放原始内存/指针。\n\n"
+- "# 26. 存储与作用域\n\n变量和数据对象具有某些属性，例如*可见性*、*作用域*、*存储*和*生命周期*。这些术语都密切相关，在此，我们将解释它们如何相互影响。我们将描述名称如何对其他名称可见，以及数据对象在内存中驻留多长时间。\n\
+  \n## 26.1 作用域\n\n当声明一个变量（或函数）时，其名称仅在源代码的某个部分/区域中有效。源代码的那个区域被称为*作用域*。存在不同类型的作用域——局部作用域和全局作用域。\n\
+  \n### 26.1.1 局部作用域\n\n以 `{` 开始并以 `}` 结束的函数体可以被视为一个*局部* *作用域*。它对于函数来说是局部的。在函数内部声明的变量仅在该函数内可见和可访问。它们在函数作用域之外是不可访问的。我们说这些变量具有局部作用域。示例：\n\
+  \n```\n#include \nvoid myFunction(void)\n{\nint x = 10; // x 是一个局部变量，局部于 myFunction\n\
+  printf(\"局部作用域变量 x 的值：%d\\n\", x);\n}\nint main(void)\n{\nmyFunction();\nint y =\
+  \ 20; // y 是一个局部变量，局部于 main\nprintf(\"局部作用域变量 y 的值：%d\\n\", y);\n}\n```\n\n*输出*：*\n\
+  \n```\n局部作用域变量 x 的值：10\n局部作用域变量 y 的值：20\n```\n\n在此示例中，`x` 仅在 `myFunction` 内部可见和可访问，其他地方不可见。类似地，`y`\
+  \ 仅在函数 `main` 内部可见，其他地方不可见。\n\n### 26.1.2 全局作用域\n\n当我们把源文件作为一个整体来看待时，我们看到的是*文件作用域*或*全局作用域*。在文件作用域内声明的所有内容，对于该文件作用域中在其声明之后的所有其他内容都是可访问和可见的。示例：\n\
+  \n```\n#include \nint x = 123; // x 具有全局作用域\nint main(void)\n{\nprintf(\"X 具有全局作用域，其值为：%d\\\
+  n\", x);\n}\n```\n\n*输出：*\n\n```\nX 具有全局作用域，其值为：123\n```\n\n全局作用域内的变量和函数（名称）对于局部作用域内的名称是可见的。示例：\n\
+  \n```\n#include \nint x = 123; // x 具有全局作用域\nvoid printX(void)\n{\n// x 在此处可见，因为它具有全局作用域\n\
+  printf(\"X 具有全局作用域，其值为：%d\\n\", x);\n}\nint main(void)\n{\nprintX();\n}\n```\n\n\
+  *输出：*\n\n```\nX 具有全局作用域，其值为：123\n```\n\n局部作用域内的名称对于全局作用域内的名称是不可见的。示例：\n\n```\n#include\
+  \ \nvoid myFunction(void)\n{\nint x = 123; // x 具有局部作用域\n// 并且仅在此代码块中可见\n}\n// x\
+  \ 在此处不可见，因为它具有局部作用域\nint main(void)\n{\n// x 在此处不可见，因为它具有局部作用域\n}\n```\n\n\n\n##\
+  \ 26.2 存储\n\n每个数据对象都有其*存储*（占用的内存）和*存储期*（在内存中停留的时间）。存储期决定了对象的*生命周期*。生命周期是指对象占用内存的一段时间（在我们的程序执行期间）。存储期有不同的类型。这里我们讨论几种。\n\
+  \n### 26.2.1 自动存储期\n\n默认的存储期是*自动*存储期。当控制流进入声明数据对象的代码块时，会分配此存储。当控制流退出标记为 `}` 的代码块时，它会自动释放。这里，我们可以说作用域决定了自动存储变量的生命周期。当程序的控制流到达函数的结束花括号（`}`）时，变量超出作用域。一旦超出作用域，它就会被销毁，之前占用的内存也会自动释放。自动存储通常被称为*栈内存*。示例：\n\
+  \n```\n#include \nint main(void)\n{\nint x = 123; // 在此处声明 x\nprintf(\"变量 x 具有自动存储期，其值为：%d\\\
+  n\", x);\n} // x 在此处超出作用域\n```\n\n*输出：*\n\n```\n变量 x 具有自动存储期，其值为：123\n```\n\n我们的变量\
+  \ `x` 在函数 main 内部声明。当程序启动，控制流进入 main 函数的 `{` 花括号时，该变量的存储被分配；当控制流遇到结束花括号 `}` 时，存储被释放。在这里，`x`\
+  \ 超出作用域，其占用的内存被自动释放。这同样适用于用户自定义函数：\n\n```\n#include \nvoid myFunction(void)\n{\n\
+  int x = 123; // 在此处声明 x\nprintf(\"变量 x 具有自动存储期，其值为：%d\\n\", x);\n} // x 在此处超出作用域\n\
+  int main(void)\n{\nmyFunction();\n}\n```\n\n*输出：*\n\n```\n变量 x 具有自动存储期，其值为：123\n\
+  ```\n\n### 26.2.2 静态存储期\n\n当我们在变量声明中应用 `static` 说明符时，数据对象就具有了静态存储期。它在*整个程序执行期间*都保留在内存中。标记为\
+  \ `static` 的对象以及在全局/文件作用域中声明的对象都具有此存储期。静态存储期对象只初始化一次，并在多次函数调用中保持其（最后的）值。示例：\n\n\
+  ```\n#include \nvoid myCounter(void)\n{\nstatic int x = 10; // 仅初始化一次\nx++;\nprintf(\"\
+  静态变量值：%d\\n\", x);\n}\nint main(void)\n{\nmyCounter(); // x == 11\nmyCounter();\
+  \ // x == 12\nmyCounter(); // x == 13\n}\n```\n\n*输出：*\n\n```\n静态变量值：11\n静态变量值：12\n\
+  静态变量值：13\n```\n\n此外，对在全局（文件）作用域内声明的变量或函数应用 `static` 说明符，会使它们仅在该文件/翻译单元内可见。\n\n###\
+  \ 26.2.3 分配存储期\n\n动态分配的对象具有所谓的*分配存储期*。这意味着这些对象的存储在程序执行期间会动态变化。我们手动为对象分配内存，使用它，然后在不再需要时手动释放它。我们的责任是在不再需要内存时手动且显式地释放它。具有分配存储期的对象在超出作用域时不会自动释放内存。我们需要手动释放内存。示例：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nprintf(\"正在分配一个对象...\\n\");\nint\
+  \ *p = malloc(sizeof(int));\n*p = 123;\nprintf(\"具有分配存储期的对象值为：%d\\n\", *p);\nprintf(\"\
+  正在释放一个对象...\\n\");\nfree(p);\nprintf(\"完成。\\n\");\n}\n```\n\n*输出：*\n\n```\n正在分配一个对象...\n\
+  具有分配存储期的对象值为：123\n正在释放一个对象...\n完成。\n```\n\n使用 `malloc`、`calloc` 和 `realloc` 分配的对象具有*分配存储期*。\n\
+  \n"
+- "# 27. 练习\n\n## 27.1 动态内存分配\n\n编写一个程序，使用解引用指针的大小，为 double 和 int 动态分配空间。之后释放内存块：\n\
+  \n```\n#include \n#include \nint main(void)\n{\n// 为 double 分配空间\ndouble *p1 = malloc(sizeof(double));\n\
+  if (p1)\n{\n*p1 = 123.456;\nprintf(\"值为：%f\\n\", *p1);\n}\nfree(p1);\n// 为 int 分配空间\n\
+  int *p2 = malloc(sizeof *p2);\nif (p2)\n{\n*p2 = 789;\nprintf(\"值为：%d\\n\", *p2);\n\
+  }\nfree(p2);\n}\n```\n\n*输出：*\n\n```\n值为：123.456000\n值为：789\n```\n\n## 27.2 动态内存分配：数组\n\
+  \n编写一个程序，为包含五个 double 的数组动态分配空间。使用 for 循环设置并打印所有数组元素。之后释放内存：\n\n```\n#include \n\
+  #include \nint main(void)\n{\n// 为 5 个 double 分配空间\ndouble *p = malloc(5 * sizeof(double));\n\
+  if (p)\n{\nprintf(\"值为：\\n\");\nfor (int i = 0; i < 5; i++)\n{\np[i] = i;\nprintf(\"\
+  %.2f \", p[i]);\n}\n}\nfree(p);\n}\n```\n\n*输出：*\n\n```\n值为：\n0.00 1.00 2.00 3.00\
+  \ 4.00\n```\n\n## 27.3 动态内存调整大小\n\n编写一个程序，为包含五个整数的数组动态分配内存，然后将分配的内存块调整为容纳十个整数。之后释放内存：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nint *p = malloc(5 * sizeof(int));\n\
+  if (p)\n{\nprintf(\"已分配 %zu 字节。\\n\", 5 * sizeof(int));\n}\nint *pnew = realloc(p,\
+  \ 10 * sizeof(int));\nif (pnew)\n{\nprintf(\"正在调整分配的内存大小...\\n\");\nprintf(\"内存块现在长度为\
+  \ %zu 字节。\\n\", 10 * sizeof(int));\n// 调整大小成功，释放 realloc 返回的指针\nfree(pnew);\n}\n\
+  else\n{\n// 调整大小失败，释放原始指针\nfree(p);\n}\n}\n```\n\n*输出：*\n\n```\n已分配 20 字节。\n正在调整分配的内存大小...\n\
+  内存块现在长度为 40 字节。\n```\n\n## 27.4 自动存储与分配存储\n\n编写一个程序，定义两个变量。第一个变量具有自动存储期，第二个变量具有分配存储期：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nint x = 123;\nprintf(\"具有自动存储期的变量：%d\\\
+  n\", x);\nint *p = malloc(sizeof(int));\nprintf(\"具有分配存储期的变量：%p\\n\", (void *)p);\n\
+  free(p); // 在此处手动释放 p\n} // x 在此处自动释放\n```\n\n*输出：*\n\n```\n具有自动存储期的变量：123\n具有分配存储期的变量：0x555fd1ec16b0\n\
+  ```\n\n"
+- "# 28. 标准输入与输出\n\nC 标准库提供了函数，允许我们从标准输入接收数据/字符，并将数据/字符输出到*标准输出*。*标准输入*通常是键盘。*标准输出*通常是我们输出数据的显示器/控制台窗口。\n\
+  \n## 28.1 标准输入\n\n本章描述了一些允许我们从标准输入/键盘接收数据的函数。这里，我们提到 `scanf` 和 `fgets` 函数。值得注意的是，这些函数本身并非语言的一部分，而是标准库的一部分。\n\
+  \n\n\n### 28.1.1 scanf\n\n`scanf` 函数允许我们从标准输入接受格式化数据，并将其存储到一个或多个变量中。该函数在 `<stdio.h>`\
+  \ 头文件中声明，并具有以下签名：\n\n`int scanf(const char* format, …)`\n\n该函数接受以下参数：*格式说明符* 和 *变量的地址*，这些变量将存储/保存输入数据。格式说明符用于解释/格式化来自标准输入的数据。变量的地址用于存储读取到的数据。该函数返回成功赋值的变量数量，如果发生错误则返回\
+  \ EOF。\n\n要从键盘接受单个字符并将其存储到我们的 `char` 变量中，我们会使用 `%c` 格式说明符和一个 `char` 变量的地址：\n\n```\n\
+  #include \nint main(void)\n{\nprintf(\"Enter a single character: \");\nchar mychar;\n\
+  scanf(\"%c\", &mychar);\nprintf(\"You entered: %c\\n\", mychar);\n}\n```\n\n*输出：*\n\
+  \n```\nEnter a single character: a\nYou entered: a\n```\n\n要从键盘接受一个整数并将其存储到我们的 `int`\
+  \ 变量中，我们使用 `%d` 格式说明符和一个 `int` 变量的地址。示例：\n\n```\n#include \nint main(void)\n{\n\
+  printf(\"Enter an integer number: \");\nint x;\nscanf(\"%d\", &x);\nprintf(\"You\
+  \ entered: %d\\n\", x);\n}\n```\n\n*输出：*\n\n```\nEnter an integer number: 123\n\
+  You entered: 123\n```\n\n要从标准输入接受多个值，我们可以使用多个由空格分隔的格式说明符，以及多个由逗号分隔的变量地址。例如，要从键盘接受一个\
+  \ `int` 和一个 `double`，我们编写：\n\n```\n#include \nint main(void)\n{\nprintf(\"Enter\
+  \ an integer and a double: \");\nint x;\ndouble d;\nscanf(\"%d %lf\", &x, &d);\n\
+  printf(\"You entered: %d and %lf\\n\", x, d);\n}\n```\n\n*输出：*\n\n```\nEnter an\
+  \ integer and a double: 123 456.789\nYou entered: 123 and 456.789000\n```\n\n注意\n\
+  \n`scanf` 函数不执行边界检查，可能会导致缓冲区溢出。\n\n### 28.1.2 sscanf\n\n`sscanf` 函数从字符数组缓冲区读取数据，而不是从标准输入读取。它根据提供的格式说明符，将读取的数据存储到一个由逗号分隔的变量列表中。该函数具有以下语法：\n\
+  \n```\nint sscanf ( const char * buffer, const char * format, ...);\n```\n\n要将字符数组缓冲区提取到单独的变量中，我们编写：\n\
+  \n```\n#include \nint main(void)\n{\nchar buff[50] = \"A 123 456.789\";\nchar c;\n\
+  int x;\ndouble d;\nsscanf(buff, \"%c %d %lf\", &c, &x, &d);\nprintf(\"The values\
+  \ are: %c, %d and %lf\\n\", c, x, d);\n}\n```\n\n*输出：*\n\n```\nThe values are: A,\
+  \ 123 and 456.789000\n```\n\n在这个例子中，字符缓冲区 `\"A 123 456.789\"` 被 `sscanf` 函数内部的 `\"\
+  %c %d %f\"` 格式描述符匹配。如果缓冲区中的字符串包含逗号分隔的值 `\"A,123,456.789\"`，我们将在 `sscanf` 函数中使用 `\"\
+  %c,%d,%f\"` 说明符来匹配它们。\n\n### 28.1.3 fgets\n\n在接受字符串时，使用 `fgets` 函数比使用 `scanf` 更好。`scanf`\
+  \ 可能导致所谓的*缓冲区溢出*。当读取的字符数大于缓冲区大小时，就会发生缓冲区溢出。这在尝试接受一个大于缓冲区大小的字符串时发生。`fgets` 函数在这方面是安全的，不会导致上述错误。`fgets`\
+  \ 函数定义在 `<stdio.h>` 头文件中，接受三个参数，并具有以下签名：\n\n```\nchar *fgets(char *str, int char_count,\
+  \ FILE *stream_name);\n```\n\n`fgets` 函数从给定的流中读取输入/字符，并将读取的字符存储到由 `str` 指向的字符数组/缓冲区中。当我们按下\
+  \ ENTER 键，或者在流中遇到换行符时，该函数会停止读取输入。我们传入代表键盘的 `stdin` 参数来从键盘读取（接受输入）。\n\n以下示例从键盘读取输入并将其存储到我们的字符数组中。一个省略了错误检查的简单示例：\n\
+  \n```\n#include \nint main(void)\n{\n// error checking omitted\nprintf(\"Enter a\
+  \ string: \");\nchar str[10];\nfgets(str, 10, stdin);\nprintf(\"You entered: %s\\\
+  n\", str);\n}\n```\n\n*输出：*\n\n```\nEnter a string: Sample string\nYou entered:\
+  \ Sample st\n```\n\n此示例从键盘接受输入并将其存储到 `str` 缓冲区中。它最多接受九个字符，保留第十个位置给空字符 ‘\\0’。任何剩余的字符都会被丢弃。\n\
+  \n我们提供了指向缓冲区 `str` 的指针，这是一个包含十个字符的简单数组。然后我们告诉 `fgets` 函数它应该接受多少个字符：`10`（实际上是九个，因为第十个位置保留给空字符）。这个数字通常与数组大小相同。最后，通过第三个参数，我们告诉函数从哪里接受输入，在我们的例子中是键盘（由\
+  \ `stdin` 表示）。\n\n如果函数成功，它会返回指向我们提供的缓冲区的指针，在我们的例子中是 `str`。如果失败，函数返回 NULL。以下是包含错误检查的完整示例：\n\
+  \n```\n#include \nint main(void)\n{\nprintf(\"Enter a string: \");\nchar str[10];\n\
+  if (fgets(str, 10, stdin) != NULL)\n{\nprintf(\"You entered: %s\\n\", str);\n}\n\
+  else\n{\nprintf(\"Failure. No characters are read.\\n\");\n}\n}\n```\n\n*输出：*\n\n\
+  ```\nEnter a string: Sample string\nYou entered: Sample st\n```\n\n## 28.2 标准输出\n\
+  \n本节描述允许我们将数据写入/输出到*标准输出流*的函数，在大多数情况下，标准输出流就是我们的控制台窗口。\n\n### 28.2.1 printf\n\n\
+  `printf` 函数将格式化的字符串发送/输出到标准输出。它可以读取我们的变量，根据格式说明符对其进行格式化，并将它们放入输出字符串中。该函数具有以下签名：\n\
+  \n```\nint printf(const char *message, var1, var2...);\n```\n\n要向控制台窗口输出一个简单的字符串，我们编写：\n\
+  \n```\n#include \nint main(void)\n{\nprintf(\"This message ends with a new-line\
+  \ character.\\n\");\n}\n```\n\n*输出：*\n\n```\nThis message ends with a new-line character.\n\
+  ```\n\n要输出变量的值，我们编写：\n\n```\n#include \nint main(void)\n{\nchar c = 'A';\nint x\
+  \ = 123;\ndouble d = 456.789;\nprintf(\"The values are: %c, %d, and %3.2lf\\n\"\
+  , c, x, d);\n}\n```\n\n*输出：*\n\n```\nThe values are: A, 123, and 456.79\n```\n\n\
+  我们使用了三种不同的格式说明符 `%c`、`%d` 和 `%f` 来格式化 `char`、`int` 和 `double` 值。格式说明符描述了变量的内容应如何格式化以用于输出。格式说明符也充当值的占位符，是输出字符串中的一个占位符。\n\
+  \n格式说明符还可以包含输出值所需的长度/字符数。例如，要使用三个字符位表示整数部分、两个字符位表示小数部分来输出 double 值 `123.456`，我们使用\
+  \ `%3.2f` 格式说明符：\n\n```\n#include \nint main(void)\n{\ndouble d = 123.456;\nprintf(\"\
+  %3.2lf\\n\", d);\n}\n```\n\n*输出：*\n\n```\n123.46\n```\n\n此示例显示四舍五入到小数点后第二位。变量的值保持不变。\n\
+  \n以下列表包含一些最常用的*格式说明符*：\n\n*   `%c` – 写入一个字符，用于 `char` 类型\n*   `%s` – 写入一个字符串，用于\
+  \ `char` 数组\n*   `%d` 或 `%i` – 写入（转换）一个整数，用于 `char`、`short` 或 `int` 类型\n*   `%u`\
+  \ – 用于 `unsigned char`、`unsigned short` 或 `unsigned int`\n*   `%ld` – 输出一个 `long\
+  \ int`\n*   `%f` – 将 `float` 或 `double` 值输出为十进制表示形式\n*   `%lf` – 将 `double` 值输出为十进制表示形式\n\
+  *   `x` – 写入 `char`、`short` 或 `int` 的十六进制表示形式\n\n\n\n### 28.2.2 puts\n\n此函数仅用于向标准输出（控制台窗口）写入一个字符串和一个换行符。该函数定义在\
+  \ `<stdio.h>` 头文件中，语法如下：\n\n```\nint puts(const char *message);\n```\n\n要使用此函数，我们输入：\n\
+  \n```\n#include \nint main(void)\n{\nputs(\"This is a puts() message.\");\n}\n```\n\
+  \n*输出：*\n\n```\nThis is a puts() message.\n```\n\n该函数向标准输出输出一条简单的消息。它还会在输出字符串的末尾额外添加一个换行符。这使我们无需在消息末尾显式输入\
+  \ `\\n` 字符。\n\n### 28.2.3 fputs\n\n另一个用于写入输出流的函数是 `fputs`。该函数将空终止字符串写入指定的输出流。此函数定义在\
+  \ `<stdio.h>` 头文件中，具有以下签名：\n\n```\nint fputs(const char *message, FILE *stream_name);\n\
+  ```\n\n要写入标准输出，我们提供消息字符串和用于*标准输出*的 `stdout` 参数。示例：\n\n```\n#include \nint main(void)\n\
+  {\nfputs(\"This is a fputs() message.\\n\", stdout);\n}\n```\n\n*输出：*\n\n```\nThis\
+  \ is a fputs() message.\n```\n\n### 28.2.4 putchar\n\n`putchar` 函数向标准输出输出/写入一个字符。该函数在\
+  \ `<stdio.h>` 头文件中声明，语法如下：\n\n```\nint putchar (int ch);\n```\n\n要向标准输出写入单个字符，我们使用：\n\
+  \n```\n#include \nint main(void)\n{\nchar c = 'A';\nputchar(c);\n}\n```\n\n*输出：*\n\
+  \n```\nA\n```\n\n要逐个字符地打印字符数组（不进行错误检查），我们编写：\n\n```\n#include \nint main(void)\n\
+  {\nchar arr[] = \"Hello!\";\nfor (size_t i = 0; i < 7; i++)\n{\nputchar(arr[i]);\n\
+  }\n}\n```\n\n*输出：*\n\n```\nHello!\n```\n\n如果函数无法打印该字符，它将返回一个等于 `EOF` 的 `int` 值。\n\
+  \n"
+- "# 29. 文件输入与输出\n\n文件是一个字节数组，通常存储在驱动器等介质上。我们可以使用几个 C 标准库函数对文件进行读写操作。以下各节将解释工作流程和所使用的函数。\n\
+  \n## 29.1 文件输入\n\n为了能够从文件读取数据，我们需要使用几个函数。工作流程如下：\n\n*   使用 `fopen` 函数打开一个文件以供读取。\n\
+  \n*   使用 `fgets` 函数从文件中读取一行文本。\n\n*   完成后，使用 `fclose` 函数关闭文件。\n\n我们首先创建一个名为 `myfile.txt`\
+  \ 的文本文件，并用任意文本填充它。然后将该文本文件放在与可执行文件相同的文件夹中。一个省略了错误检查的简单示例：\n\n```\n#include \nint\
+  \ main(void)\n{\nchar str[100];\nFILE *fp = fopen(\"myfile.txt\", \"r\"); // 打开一个文件\n\
+  while (fgets(str, 100, fp) != NULL) // 读取一行文本\n{\nprintf(\"%s\", str); // 打印该行文本\n\
+  }\nfclose(fp); // 关闭文件\n}\n```\n\n*可能的输出：*\n\n```\nThis is line no. 1\nSample text\n\
+  Hello World!\n```\n\n语句 `FILE *fp = fopen(\"myfile.txt\", \"r\");` 使用 `fopen` 函数打开一个文件以供读取。`fopen`\
+  \ 函数返回一个指向由 `FILE *` 类型表示的文件流的指针。该函数接受两个参数。第一个参数是*文件名*，在我们的例子中是 `\"myfile.txt\"\
+  `。第二个参数是*读取模式*，在我们的例子中是 `\"r\"`，它指定我们正在打开一个文件以供读取。\n\n然后，在循环内部，我们使用 `fgets` 函数从文件中逐行读取：`while\
+  \ (fgets(str, 100, fp) != NULL)`。\n\n在 `while` 循环内部，我们使用 `printf` 函数打印读取的行。当到达文件末尾时，`fgets`\
+  \ 函数返回 `NULL`，`while` 循环退出。\n\n最后，我们使用 `fclose(fp);` 语句关闭文件句柄。所有这些函数都定义在 `<stdio.h>`\
+  \ 头文件中。\n\n为了检查文件是否能够打开，我们使用 `if (!fp)` 表达式检查指针的值。如果它为 `NULL`，则文件打开失败，我们退出程序：\n\n\
+  ```\n#include \nint main(void)\n{\nchar str[100];\nFILE *fp = fopen(\"myfile.txt\"\
+  , \"r\"); // 打开一个文件以供读取\nif (!fp)\n{\nprintf(\"Error opening the file. Exiting...\\\
+  n\");\nreturn 1; // 退出程序并返回错误\n}\nwhile (fgets(str, 100, fp) != NULL) // 读取一行文本\n\
+  {\nprintf(\"%s\", str); // 打印该行文本\n}\nfclose(fp); // 关闭文件\n}\n```\n\n*可能的输出：*\n\n\
+  ```\nThis is line no. 1\nSample text\nHello World!\n```\n\n## 29.2 文件输出\n\n要写入文件，我们按顺序使用几个函数。写入文件时的工作流程如下：\n\
+  \n*   使用 `fopen` 函数打开一个文件以供写入。\n\n*   使用 `fprintf` 函数写入文件。\n\n*   写入完成后，使用 `fclose`\
+  \ 函数关闭文件。\n\n以下示例创建一个名为 `myfile.txt` 的文件，并向其中写入一行文本：\n\n```\n#include \nint main(void)\n\
+  {\nFILE *fp = fopen(\"myfile.txt\", \"w\"); // 打开一个文件以供写入\nfprintf(fp, \"%s\", \"\
+  my line of text\"); // 写入一行文本\nfclose(fp); // 关闭文件\n}\n```\n\n此语句打开/创建一个文件以供写入：`FILE\
+  \ *fp = fopen(\"myfile.txt\", \"w\");`。`fopen` 函数返回一个指向文件流的指针，即我们的 `fp`。然后我们使用 `fprintf`\
+  \ 函数向此流/文件写入一行文本。`fprintf` 函数与 `fprint` 类似，但多接受一个参数：指向文件流的指针。\n\n完成文件写入后，我们需要通过使用\
+  \ `fclose(fp);` 语句将文件指针 `fp` 传递给 `fclose` 函数来关闭文件句柄。\n\n要写入两行文本，我们使用以下示例：\n\n```\n\
+  #include \nint main(void)\n{\nFILE *fp = fopen(\"myfile.txt\", \"w\"); // 打开一个文件以供写入\n\
+  fprintf(fp, \"%s\\n%s\", \"Line 1\", \"Line 2\"); // 写入两行\nfclose(fp); // 关闭文件\n\
+  }\n```\n\n"
+- "# 30. 练习\n\n## 30.1 标准输入\n\n编写一个程序，从标准输入接受两个类型分别为 `int` 和 `double` 的变量。使用 `fgets`\
+  \ 函数将输入存储到缓冲区中。使用 `sscanf` 函数将缓冲区内容提取到变量中：\n\n```\n#include \nint main(void)\n{\n\
+  printf(\"Enter an int and a double and press : \\n\");\nchar buffer[50];\nint x;\n\
+  double d;\n// 读取输入并将其存储在缓冲区字符串中\nif (fgets(buffer, 50, stdin) != NULL)\n{\n// 从缓冲区字符串读取到我们的变量中\n\
+  sscanf(buffer, \"%d %lf\", &x, &d);\nprintf(\"You entered: %d and %f\\n\", x, d);\n\
+  }\nelse\n{\nprintf(\"Failure. No characters are read.\\n\");\n}\n}\n```\n\n*输出：*\n\
+  \n```\nEnter an int and a double and press :\n123 456.789\nYou entered: 123 and\
+  \ 456.789000\n```\n\n当使用 `sscanf` 函数扫描 `double` 类型时，我们需要使用 `%lf` 格式说明符。对于 `float`\
+  \ 类型，简单的 `%f` 就足够了。\n\n## 30.2 标准输出\n\n编写一个程序，定义几个内置类型的变量。在 `printf` 函数内部使用适当的格式说明符打印这些变量：\n\
+  \n```\n#include \nint main(void)\n{\nchar c = 'A';\nint x = 123;\ndouble d = 456.789;\n\
+  size_t size = sizeof(long);\nint *p = &x;\nlong l = 12345678910L;\nchar str[] =\
+  \ \"Hello World!\";\nprintf(\"Type char: %c\\n\", c);\nprintf(\"Type int: %d\\n\"\
+  , x);\nprintf(\"Type double: %f\\n\", d);\nprintf(\"Type size_t: %zu\\n\", size);\n\
+  printf(\"Pointer type: %p\\n\", (void *)p);\nprintf(\"Type long: %ld\\n\", l);\n\
+  printf(\"Character array: %s\\n\", str);\n}\n```\n\n*输出：*\n\n```\nType char: A\n\
+  Type int: 123\nType double: 456.789000\nType size_t: 8\nPointer type: 0x7ffcc5acd424\n\
+  Type long: 12345678910\nCharacter array: Hello World!\n```\n\n\n\n"
+- "# 31. 头文件和源文件\n\n我们的 C 源代码可以分割成多个文件，这些文件被称为*头文件*和*源文件*。这些文件是包含 C 源代码的纯文本文件。按照惯例，头文件使用\
+  \ `.h` 扩展名，源文件使用 `.c` 扩展名。当然也可以使用其他扩展名。\n\n标准库头文件通过将头文件名放在尖括号 `<>` 中来包含，如下所示：\n\n\
+  ```\n#include \n```\n\n而用户自定义的头文件通过将头文件名放在双引号中来包含：\n\n```\n#include \"someheader.h\"\
+  \n```\n\n通常，我们可以将变量和函数的声明/接口放在头文件中，而将实现/定义放在源文件中。简单来说，我们在头文件中声明内容，在源文件中包含该头文件，并在源文件中定义内容。这样，我们可以组织代码，并将声明与定义分离开。\n\
+  \n当编译开始时，被包含的头文件的内容会与源文件拼接在一起。这会生成一个源代码文件，即所谓的*翻译单元*。因此，使用 `#include \"someheader.h\"\
+  ` 等同于手动将整个头文件的内容输入到我们的源文件中。\n\n将声明放在头文件中，允许我们将这些声明共享给多个源文件。例如，让我们创建一个名为 *myutils.h*\
+  \ 的头文件，在其中声明一些函数，例如：\n\n```\n#include \nvoid myFunction();\n```\n\n然后，让我们创建一个名为\
+  \ *myutils.c* 的源文件，在其中包含这个头文件并定义一个函数：\n\n```\n#include \"myutils.h\"\nvoid myFunction()\n\
+  {\nprintf(\"Declared in a header file and defined in a source file.\\n\");\n}\n\
+  ```\n\n最后，我们在主 *source.c* 文件中包含 *myutils.h* 头文件并调用该函数：\n\n```\n#include \n#include\
+  \ \"myutils.h\"\nint main(void)\n{\nmyFunction();\n}\n```\n\n*输出：*\n\n```\nDeclared\
+  \ in a header file and defined in a source file.\n```\n\n要编译这个程序，我们必须编译所有源文件：\n\n\
+  `gcc -Wall` **source.c myutils.c** `-std=c11 -pedantic && ./a.out`\n\n最后要做的一件事是在共享的头文件中添加*代码保护*。代码保护是一个宏，用于防止头文件内容被多次包含。现在我们的\
+  \ *myutils.h* 头文件看起来像下面这样：\n\n```\n#ifndef MY_UTILS_H\n#define MY_UTILS_H\n#include\
+  \ \nvoid myFunction();\n#endif\n```\n\n我们仍然使用 `#include \"myutils.h\"` 指令在多个文件中包含我们的头文件。但现在，代码保护确保了在编译多个文件时，头文件的源代码只被包含一次。和之前一样，我们使用以下命令编译：\n\
+  \n```\ngcc -Wall source.c myutils.c -std=c11 -pedantic && ./a.out\n```\n\n或者，将 `-std=c11`\
+  \ 标志替换为 `-std=c2x` 以针对即将到来的 C23 标准进行编译。\n\n"
+- '# 第二部分 C 标准库
+
+
+  '
+- "# 32. C 标准库简介\n\nC 编译器附带了许多有用的函数和宏，称为*C 标准库*。这些函数定义在标准库头文件中。要使用 C 标准库函数，我们只需在程序中包含相应的头文件。以下是一些\
+  \ C 标准库头文件：\n\n| *所有 C 标准均可用：* |\n| --- |\n| `<assert.h>` | 断言宏 |\n| `<ctype.h>`\
+  \ | 单个字符的工具函数 |\n| `<errno.h>` | 报告错误条件的宏 |\n| `<float.h>` | 浮点类型限制 |\n| `<limits.h>`\
+  \ | 基本类型的大小 |\n| `<locale.h>` | 本地化工具函数 |\n| `<math.h>` | 数学函数 |\n| `<setjmp.h>`\
+  \ | 跳转函数 |\n| `<signal.h>` | 信号函数 |\n| `<stdarg.h>` | 可变参数 |\n| `<stddef.h>` | 通用宏\
+  \ |\n| `<stdio.h>` | 输入和输出函数 |\n| `<stdlib.h>` | 内存、字符串和程序流程的通用工具 |\n| `<string.h>`\
+  \ | 字符串操作函数 |\n| `<time.h>` | 时间和日期 |\n| `<wchar.h>` | 多字节和宽字符工具 |\n| `<wctype.h>`\
+  \ | 宽字符类型 |\n| `<iso646.h>` | 替代运算符拼写的宏 |\n| ***自 C99 起可用：*** |\n| `<complex.h>`\
+  \ | 复数算术 |\n| `<fenv.h>` | 浮点环境 |\n| `<inttypes.h>` | 整数类型的格式转换 |\n| `<stdbool.h>`\
+  \ | 布尔类型 |\n| `<stdint.h>` | 固定宽度整数类型 |\n| `<tgmath.h>` | 通用数学和复数宏 |\n| ***自 C11\
+  \ 起可用：*** |\n| `<threads.h>` | 线程库 |\n| `<stdalign.h>` | `alignas` 和 `alignof` 宏\
+  \ |\n| `<stdatomic.h>` | 原子类型 |\n| `<stdnoreturn.h>` | noreturn 宏 |\n| `<uchar.h>`\
+  \ | UTF-16 和 UTF-32 工具 |\n| ***自 C23 起可用：*** |   |\n| `<stdbit.h>` | 位和字节工具 |\n\
+  | `<stdckdint.h>` | 检查整数算术 |\n\n以下章节描述了库中一些最常用的函数。\n\n## 32.1 字符串操作\n\n在这里，我们描述一些用于操作字符数组（字符串）的有用函数。\n\
+  \n### 32.1.1 strlen\n\n`strlen` 函数返回一个以空字符结尾的字符数组中的字符数，不包括空终止字符。该函数的签名如下：\n\n```\n\
+  sizet_t strlen (const char* str);\n```\n\n要使用此函数，我们包含 `<string.h>` 头文件，并提供一个字符数组作为参数。示例：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nconst char str[] = \"How many characters\
+  \ here?\";\nsize_t myStrLength = strlen(str);\nprintf(\"The string contains %zu\
+  \ characters.\\n\", myStrLength);\n}\n```\n\n*输出：*\n\n```\nThe string contains 25\
+  \ characters.\n```\n\n我们可以重写前面的示例，使用一个指向字符串的 `const char *p` 指针：\n\n```\n#include\
+  \ \n#include \nint main(void)\n{\nconst char *p = \"How many characters here?\"\
+  ;\nsize_t myStrLength = strlen(p);\nprintf(\"The string contains %zu characters.\\\
+  n\", myStrLength);\n}\n```\n\n*输出：*\n\n```\nThe string contains 25 characters.\n\
+  ```\n\n### 32.1.2 strcmp\n\n`strcmp` 函数比较两个字符串。如果字符串相等，函数返回值 0。如果字符串不相等，函数返回一个小于\
+  \ 0 或大于 0 的值。该函数逐个字符地比较字符串。当左侧字符串中的字符与右侧字符串中的字符不匹配时，函数可以：\n\n*   如果左侧不匹配字符在字典序中位于右侧字符之前，则返回一个小于\
+  \ 0 的值\n\n*   如果左侧不匹配字符在字典序中位于右侧字符之后，则返回一个大于 0 的值\n\n大多数情况下，我们会检查两个字符串是否相等。示例：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nconst char *str1 = \"Hello World!\"\
+  ;\nconst char *str2 = \"Hello World!\";\nif (strcmp(str1, str2) == 0)\n{\nprintf(\"\
+  The strings are equal.\\n\");\n}\nelse\n{\nprintf(\"The strings are not equal.\\\
+  n\");\n}\n}\n```\n\n*输出：*\n\n```\nThe strings are equal.\n```\n\n### 32.1.3 strcat\n\
+  \n`strcat` 函数连接两个字符串。它将 `source` 字符串追加到 `destination` 字符串的末尾。该函数的签名如下：\n\n```\n\
+  char *strcat(char *destination, const char *source);\n```\n\n要连接两个字符串，我们编写：\n\n\
+  ```\n#include \n#include \nint main(void)\n{\nchar destination_str[30] = \"Hello\
+  \ \";\nchar source_str[30] = \"World!\";\nstrcat(destination_str, source_str);\n\
+  printf(\"The concatenated string is: %s\\n\", destination_str);\n}\n```\n\n*输出：*\n\
+  \n```\nThe concatenated string is: Hello World!\n```\n\n目标字符串数组必须足够大，以容纳连接后的字符串。\n\
+  \n\n\n### 32.1.4 strcpy\n\n`strcpy` 函数用于将一个字符串复制到另一个字符串。它将 `source_str` 字符串中的字符复制到\
+  \ `destination_str` 字符串中。函数签名如下：\n\n```\nchar *strcpy(char *destination, const char\
+  \ *source);\n```\n\n要将一个字符串复制到另一个字符串，我们编写：\n\n```\n#include \n#include \nint main(void)\n\
+  {\nchar destination_str[30];\nchar source_str[30] = \"Hello World!\";\nstrcpy(destination_str,\
+  \ source_str);\nprintf(\"The copied string is: %s\\n\", destination_str);\n}\n```\n\
+  \n*输出：*\n\n```\nThe copied string is: Hello World!\n```\n\n目标数组必须足够大，以容纳被复制的字符，包括（不可见的）空终止字符。\n\
+  \n### 32.1.5 strstr\n\n`strstr` 函数用于在一个字符串中搜索子串。它返回子串首次出现的位置。该函数的签名如下：\n\n```\n\
+  char *strstr(const char* string, const char* substring);\n```\n\n要在一个字符串中搜索子串，我们编写：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nchar myString[] = \"Hello World!\"\
+  ;\nchar mySubstring[] = \"World\";\nif (strstr(myString, mySubstring))\n{\nprintf(\"\
+  Substring found.\\n\");\n}\nelse\n{\nprintf(\"Substring not found.\\n\");\n}\n}\n\
+  ```\n\n*输出：*\n\n```\nSubstring found.\n```\n\n要打印出子串被发现的位置，我们将原始字符串的地址从 `strstr`\
+  \ 函数的返回值中减去，如 `posFound - myString`。请记住，数组名在用作函数参数时会转换为指针。指针相减能给出子串的位置：\n\n```\n\
+  #include \n#include \nint main(void)\n{\nchar myString[] = \"Hello World!\";\nchar\
+  \ mySubstring[] = \"World\";\nchar *posFound = strstr(myString, mySubstring);\n\
+  if (posFound)\n{\nprintf(\"Substring found at position: %ld.\\n\", posFound - myString);\n\
+  }\nelse\n{\nprintf(\"Substring not found.\\n\");\n}\n}\n```\n\n*输出：*\n\n```\nSubstring\
+  \ found at position: 6.\n```\n\n## 32.2 内存操作函数\n\nC 标准库提供了几个函数，允许我们操作内存块中的字节。例如，这些函数允许我们设置整个内存块的值、将字节从一个内存块复制到另一个、比较内存块等等。请注意，`unsigned\
+  \ char` 类型可用于表示单个字节。\n\n### 32.2.1 memset\n\n通过 `malloc` 获得的内存是未初始化的。分配的内存块不包含有意义的值。尝试读取未初始化的内存会导致*未定义行为*。之前，我们使用\
+  \ `calloc` 函数来分配并将内存块初始化为零。\n\n另一种初始化内存的方式是通过 `<string.h>` 头文件中声明的 `memset` 函数。该函数的签名如下：\n\
+  \n```\nvoid *memset(void *destination, int value, size_t N);\n```\n\n该函数接受一个指向已分配内存的指针（此处称为\
+  \ `destination`）、用于填充已分配字节的 `value`，以及内存块的大小（以字节为单位，此处命名为 `N`）。\n\n要为五个整数分配空间，然后用零填充整个内存块（即已分配内存中的所有字节），我们编写：\n\
+  \n```\n#include \n#include \n#include \nint main(void)\n{\nint *p = malloc(5 * sizeof(int));\n\
+  if (p)\n{\nmemset(p, 0, 5 * sizeof(int));\nfor (int i = 0; i < 5; i++)\n{\nprintf(\"\
+  %d \", p[i]);\n}\n}\nfree(p);\n}\n```\n\n*输出：*\n\n```\n0 0 0 0 0\n```\n\n### 32.2.2\
+  \ memcpy\n\n`memcpy` 函数将 `N` 个字节/字符从 `source` 指向的内存位置/块复制到 `destination` 指向的内存区域。该函数的签名如下：\n\
+  \n```\nvoid* memcpy( void *dest, const void *source, size_t N );\n```\n\n该函数将内存字节解释为\
+  \ `unsigned char`。该函数定义在 `<string.h>` 头文件中。例如，要将 5 个字节从一个字符串数组复制到另一个字符串数组，我们编写：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nchar source[] = \"Hello World.\"\
+  ;\nchar destination[5];\nmemcpy(destination, source, sizeof destination);\nprintf(\"\
+  The source is: %s\\n\", source);\nprintf(\"The destination after copying 5 characters\
+  \ is:\\n\");\n// 使用 putchar() 函数逐个写入字符\nfor (size_t i = 0; i < sizeof destination;\
+  \ i++)\n{\nputchar(destination[i]);\n}\n}\n```\n\n*输出：*\n\n```\nThe source is: Hello\
+  \ World.\nThe destination after copying 5 characters is:\nHello\n```\n\n此示例将 5 个字符从\
+  \ `source` 数组复制到 `destination` 数组，并使用 `putchar()` 函数逐个打印出 `destination` 中的字符。\n\n\
+  要将一个元素数组复制到动态分配的内存块中，我们编写：\n\n```\n#include \n#include \n#include \nint main(void)\n\
+  {\nint myArr[] = {10, 20, 30, 40, 50};\n// 为 5 个整数分配空间\nint *p = malloc(5 * sizeof(int));\n\
+  // 将字节从数组复制到已分配的空间\nmemcpy(p, myArr, 5 * sizeof(int));\nprintf(\"Copied bytes from\
+  \ an array to an allocated space. The values are:\\n\");\nfor (int i = 0; i < 5;\
+  \ i++)\n{\nprintf(\"%d \", p[i]);\n}\nfree(p);\n}\n```\n\n*输出：*\n\n```\nCopied bytes\
+  \ from an array to an allocated space. The values are:\n10 20 30 40 50\n```\n\n\
+  要将一个结构体数据对象复制到另一个结构体对象，我们编写：\n\n```\n#include \n#include \ntypedef struct\n{\nchar\
+  \ c;\nint x;\ndouble d;\n} MyStruct;\nint main(void)\n{\nMyStruct source, destination;\n\
+  source.c = 'a';\nsource.x = 123;\nsource.d = 456.789;\nmemcpy(&destination, &source,\
+  \ sizeof(destination));\nprintf(\"The result after copying bytes from source to\
+  \ destination:\\n\");\nprintf(\"Member destination.c has a value of: %c\\n\", destination.c);\n\
+  printf(\"Member destination.x has a value of: %d\\n\", destination.x);\nprintf(\"\
+  Member destination.d has a value of: %f\\n\", destination.d);\n}\n```\n\n*输出：*\n\
+  \n```\nThe result after copying bytes from source to destination:\nMember destination.c\
+  \ has a value of: a\nMember destination.x has a value of: 123\nMember destination.d\
+  \ has a value of: 456.789000\n```\n\n这里，我们声明了两个 `MyStruct` 类型的变量，名为 `source` 和 `destination`。我们填充\
+  \ `source` 结构体的数据，然后使用 `memcpy` 函数将 `source` 的各个字节复制到 `destination`。由于 `memcpy`\
+  \ 函数接受指针，我们使用了结构体的地址：`&destination` 和 `&source`。现在，两个结构体拥有相同的数据。\n\n### 32.2.3 memcmp\n\
+  \n`memcmp` 函数将 `p1` 指向的内存块的前 `N` 个字节与 `p2` 指向的前 `N` 个字节进行比较。如果字节值匹配，则函数返回 0。该函数的签名如下：\n\
+  \n```\nint memcmp( const void* p1, const void* p2, size_t N );\n```\n\n要使用 `memcmp`\
+  \ 逐字节比较两个数组，我们编写：\n\n```\n#include \n#include \nint main(void)\n{\nint arr1[] =\
+  \ {10, 20, 30, 40, 50};\nint arr2[] = {10, 20, 20, 40, 50};\nint myResult = memcmp(arr1,\
+  \ arr2, 5 * sizeof(int));\nif (myResult == 0)\n{\nprintf(\"The arrays values match.\\\
+  n\");\n}\nelse\n{\nprintf(\"The arrays values do not match.\\n\");\n}\n}\n```\n\n\
+  *输出：*\n\n```\nThe arrays values do not match.\n```\n\n此示例比较了 `arr1` 和 `arr2` 的各个字节。它比较了两个数组的前\
+  \ 20 个字节。请记住，`int` 的大小是 4，乘以 5 个元素，总共 20 个字节，这个数字是通过 `5 * sizeof(int)` 表达式计算得出的。由于数组不相等，函数返回一个非零值。\n\
+  \n如果字节不匹配，`memcmp` 函数可能返回以下值之一：\n\n*   **<0** – 如果第一个不匹配的字节在 p1 中的值小于在 p2 中的值\n\n\
+  *   **>0** – 如果第一个不匹配的字节在 p1 中的值大于在 p2 中的值\n\n`memcmp` 函数是一种便捷的方式，可以逐字节比较内存中的两个数据对象。\n\
+  \n\n\n### 32.2.4 memchr\n\n`memchr` 函数在由 `p` 指向的内存块的前 `N` 个字符中搜索特定的字节 `c`。该函数声明在\
+  \ `<string.h>` 头文件中，其签名如下：\n\n```\nvoid* memchr( const void* p, int c, size_t N\
+  \ );\n```\n\n该函数搜索 `c` 的首次出现位置，如果找到该字节/字符，则返回指向 `c` 所在位置的指针。如果未找到该字节值，则返回 `NULL`。在内部，`c`\
+  \ 字节被解释为 `unsigned char`。以下示例在 `\"Hello World!\"` 字符数组中搜索值为 `'W'` 的字节：\n\n```\n\
+  #include \n#include \nint main(void)\n{\nchar mystr[] = \"Hello World!\";\nchar\
+  \ *pfound = memchr(mystr, 'W', strlen(mystr));\nif (pfound != NULL)\n{\nprintf(\"\
+  Character/byte found at: %s\\n\", pfound);\n}\nelse\n{\nprintf(\"Character/byte\
+  \ not found: %s\\n\", pfound);\n}\n}\n```\n\n*输出：*\n\n```\nCharacter/byte found\
+  \ at: World!\n```\n\n## 32.3 数学函数\n\nC 标准库提供了一组有用的数学函数。这些函数定义在不同的头文件中。这里，我们讨论一些最常用的函数。\n\
+  \n### 32.3.1 abs\n\n`abs` 函数返回整数参数的绝对值。该函数定义在 `<stdlib.h>` 头文件中。示例：\n\n```\n#include\
+  \ \n#include \nint main(void)\n{\nint x = -123;\nint y = 456;\nprintf(\"The absolute\
+  \ value of x is: %d\\n\", abs(x));\nprintf(\"The absolute value of y is: %d\\n\"\
+  , abs(y));\n}\n```\n\n*输出：*\n\n```\nThe absolute value of x is: 123\nThe absolute\
+  \ value of y is: 456\n```\n\n还有 `labs` 和 `llabs` 函数，分别返回 `long` 和 `long long` 参数的绝对值。\n\
+  \n### 32.3.2 fabs\n\n`fabs` 函数返回 `double` 参数的绝对值。该函数定义在 `<math.h>` 头文件中。示例：\n\n\
+  ```\n#include \n#include \nint main(void)\n{\ndouble x = -123.456;\ndouble y = 789.101;\n\
+  printf(\"The absolute value of x is: %f\\n\", fabs(x));\nprintf(\"The absolute value\
+  \ of y is: %f\\n\", fabs(y));\n}\n```\n\n*输出：*\n\n```\nThe absolute value of x is:\
+  \ 123.456000\nThe absolute value of y is: 789.101000\n```\n\n还有 `fabsf` 和 `fabsl`\
+  \ 版本，分别返回 `float` 和 `long double` 参数的绝对值。\n\n### 32.3.3 pow\n\n`pow` 函数返回*底数*的*指数*次幂的值。该函数的语法如下：\n\
+  \n```\ndouble pow(double base, double exponent);\n```\n\n该函数声明在 `<math.h>` 头文件中。示例：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nprintf(\"The value of 2 to the power\
+  \ of 10 is: %f\\n\", pow(2, 10));\nprintf(\"The value of 2 to the power of 20 is:\
+  \ %f\\n\", pow(2, 20));\n}\n```\n\n*输出：*\n\n```\nThe value of 2 to the power of\
+  \ 10 is: 1024.000000\nThe value of 2 to the power of 20 is: 1048576.000000\n```\n\
+  \n还有 `powf` 和 `powl` 变体，分别接受 `float` 和 `long double` 参数。\n\n### 32.3.4 round\n\n\
+  `round` 返回将浮点参数四舍五入到最接近整数的结果，对于恰好位于中间的值，则向远离 0 的方向舍入。该函数声明在 `<math.h>` 头文件中，语法如下：\n\
+  \n```\ndouble round(double argument);\n```\n\n示例：\n\n```\n#include \n#include \n\
+  int main(void)\n{\ndouble d = 1.5;\nprintf(\"The result of rounding the %f is: %f\\\
+  n\", d, round(d));\nd = 1.49;\nprintf(\"The result of rounding the %f is: %f\\n\"\
+  , d, round(d));\n}\n```\n\n*输出：*\n\n```\nThe result of rounding the 1.500000 is:\
+  \ 2.000000\nThe result of rounding the 1.490000 is: 1.000000\n```\n\n要在 Linux 上运行此示例，我们还需要在编译字符串中提供\
+  \ `-lm` 标志以链接数学库。\n\n还有 `roundf` 和 `roundl` 版本，分别接受 `float` 和 `long double` 参数。\n\
+  \n要使用返回整数类型的舍入函数，我们使用 `lround` 函数。示例：\n\n```\n#include \n#include \nint main(void)\n\
+  {\ndouble d = 1.5;\nprintf(\"The result of rounding the %f is: %ld\\n\", d, lround(d));\n\
+  d = 1.49;\nprintf(\"The result of rounding the %f is: %ld\\n\", d, lround(d));\n\
+  }\n```\n\n*输出：*\n\n```\nThe result of rounding the 1.500000 is: 2\nThe result of\
+  \ rounding the 1.490000 is: 1\n```\n\n### 32.3.5 sqrt\n\n`sqrt` 函数返回参数的平方根。该函数声明在\
+  \ `<math.h>` 头文件中，语法如下：\n\n```\ndouble sqrt(double argument);\n```\n\n示例：\n\n```\n\
+  #include \n#include \nint main(void)\n{\ndouble d = 64.;\nprintf(\"The square root\
+  \ of %f is: %f\\n\", d, sqrt(d));\nd = 256.00;\nprintf(\"The square root of %f is:\
+  \ %f\\n\", d, sqrt(d));\n}\n```\n\n*输出：*\n\n```\nThe square root of 64.000000 is:\
+  \ 8.000000\nThe square root of 256.000000 is: 16.000000\n```\n\n对于 `float` 类型，我们使用\
+  \ `sqrtf` 变体；对于 `long double` 类型，我们使用 `sqrtl` 变体。\n\n\n\n## 32.4 字符串转换函数\n\nC 标准库中提供了一些函数，允许我们将字符串转换为数字，反之亦然。这里，我们讨论用于将字符串转换为数字的\
+  \ `strtol` 函数，以及用于将数字转换为字符串的 `snprintf` 函数。\n\n### 32.4.1 strtol\n\n`strtol` 函数允许我们将字符串转换为\
+  \ `long int` 类型的数字。该函数定义在 `<stdlib.h>` 头文件中，语法如下：\n\n```\nlong strtol(const char\
+  \ *restrict str, char **restrict str_end, int base);\n```\n\n注意\n\n`restrict` 关键字是在\
+  \ C99 中引入的。它有助于编译器优化代码。同时，它也表明函数列表中没有其他参数会指向这个地址/对象。\n\n`strtol` 函数会从 `str` 中尽可能多地提取字符，以构成一个基数为\
+  \ `base` 的整数。`base` 表示所解释整数的基数，其取值范围为 2 到 36。\n\n该函数还可以将 `str_end` 所指向的指针设置为指向最后一个被解释字符之后的位置。我们也可以通过传递一个空指针来忽略这个指针。要将字符串转换为基数为\
+  \ 10 的整数，并忽略 `str_end` 指针，我们可以这样写：\n\n```\n#include \n#include \nint main(void)\n\
+  {\nconst char * str = \"123 to a number.\";\nlong result = strtol(str, NULL, 10);\n\
+  printf(\"The result is: %ld\\n\", result);\n}\n```\n\n*输出：*\n\n```\nThe result is:\
+  \ 123\n```\n\n要将字符串转换为整数并获取无法转换的字符串剩余部分，我们可以这样写：\n\n```\n#include \n#include \n\
+  int main(void)\n{\nconst char * str = \"123 to a number.\";\nchar* str_end;\nlong\
+  \ result = strtol(str, &str_end, 10);\nprintf(\"The result is: %ld\\n\", result);\n\
+  printf(\"The remainder of the string is: %s\\n\", str_end);\n}\n```\n\n*输出：*\n\n\
+  ```\nThe result is: 123\nThe remainder of the string is:  to a number.\n```\n\n\
+  ### 32.4.2 snprintf\n\n`snprintf` 函数允许我们将数字转换为格式化字符串。`printf` 是写入标准输出，而 `snprintf`\
+  \ 则是写入一个字符数组。该函数声明在 `<stdio.h>` 头文件中，语法如下：\n\n```\nint snprintf(char *restrict str_buffer,\
+  \ size_t buffer_size,\nconst char *restrict format, ... );\n```\n\n该函数将结果写入由 `str_buffer`\
+  \ 指向的字符串缓冲区。`buffer_size` 是要写入的最大字符数。该函数最多写入 `buffer_size - 1` 个字符，外加自动添加的空终止字符。要将单个整数\
+  \ `x` 转换为由 `strbuffer` 指向的字符串缓冲区，而不检查返回值，我们可以这样写：\n\n```\n#include \n#include \n\
+  int main(void)\n{\nint x = 123;\nchar strbuffer [100];\nsnprintf(strbuffer, sizeof\
+  \ strbuffer, \"%d\", x);\nprintf(\"The result is: %s\\n\", strbuffer);\n}\n```\n\
+  \n*输出：*\n\n```\nThe result is: 123\n```\n\n如果成功，`snprintf` 函数返回写入的字符数（不包括空终止符）。如果转换不成功，该函数返回一个负数。要将单个整数转换为字符串并检查写入了多少个字符，我们可以这样写：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nint x = 123;\nchar strbuffer [100];\n\
+  int nc = snprintf(strbuffer, sizeof strbuffer, \"%d\", x);\nprintf(\"The result\
+  \ is: %s\\n\", strbuffer);\nprintf(\"The number of characters written is: %d\\n\"\
+  , nc);\n}\n```\n\n*输出：*\n\n```\nThe result is: 123\nThe number of characters written\
+  \ is: 3\n```\n\n要使用 `int` 和 `double` 值构成更具描述性的字符串，我们可以使用带有格式说明符的字符串常量。同时，我们还需要传入逗号分隔的数字列表。示例：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nint x = 123;\ndouble d = 456.789;\n\
+  char strbuffer[100];\nint nc = snprintf(strbuffer, sizeof strbuffer, \"int: %d,\
+  \ double: %g\", x, d);\nprintf(\"%s\\n\", strbuffer);\nprintf(\"The number of characters\
+  \ written is: %d\\n\", nc);\n}\n```\n\n*输出：*\n\n```\nint: 123, double: 456.789\n\
+  The number of characters written is: 25\n```\n\n"
+- '# 第三部分 现代 C 标准
+
+
+  '
+- "# 33. C11 标准简介\n\nC11 标准，正式名称为 `ISO/IEC 9899:2011`，是于 2011 年底采用的一项 C 标准。C11 标准取代了\
+  \ C99 标准，随后又被 C17 标准所取代。C11 为 C 语言和 C 标准库引入了新特性，并修改了一些现有特性。这里，我们讨论其中一些值得注意的特性。\n\
+  \n## 33.1 _Static_assert\n\n`_Static_assert` 在我们的程序启动之前，于编译时执行断言。静态断言的语法如下：\n\n\
+  ```\n_Static_assert(expression, message);\n```\n\n静态断言在编译时计算常量 *expression*。如果表达式的计算结果为\
+  \ `0（假）`，则会显示 *message*，并且编译失败。如果表达式的计算结果不为 0，则不显示任何消息，也不会发生任何事情。例如，让我们使用静态断言检查\
+  \ `int` 类型的大小是否等于 `8`。很可能我们的 `int` 大小等于 `4`，断言将会失败。示例：\n\n```\nint main(void)\n\
+  {\n_Static_assert(sizeof(int) == 8, \"The size of int is not 8.\\n\");\n}\n```\n\
+  \n如果我们使用 `long` 代替 `int`，很可能不会出现错误消息，编译将继续进行。示例：\n\n```\nint main(void)\n{\n_Static_assert(sizeof(long)\
+  \ == 8, \"The size of long is not 8.\\n\");\n}\n```\n\n`_Static_assert` 关键字可以被 `<assert.h>`\
+  \ 头文件中声明的 `static_assert` 宏所替代。示例：\n\n```\n#include \nint main(void)\n{\nstatic_assert(sizeof(int)\
+  \ == 8, \"The size of int is not 8.\\n\");\n}\n```\n\n简而言之，静态断言是一种在编译时强制执行断言并捕获错误的便捷方式。\n\
+  \n## 33.2 _Noreturn 函数说明符\n\n`_Noreturn` 函数说明符，当应用于函数声明时，指定该函数*不返回*。更准确地说，它指定该函数不会通过以下方式返回：\n\
+  \n*   执行 `return` 语句\n*   到达由右花括号（`}`）标记的函数块末尾\n\n使用 `_Noreturn` 说明符可以抑制一些虚假警告，并进一步优化代码。示例：\n\
+  \n```\n#include \n#include \n_Noreturn void justExit()\n{\nprintf(\"This function\
+  \ does not return. Exiting...\\n\");\nexit(0);\n}\nint main(void)\n{\njustExit();\n\
+  }\n```\n\n该说明符可以被 `<stdnoreturn.h>` 头文件中声明的等效 `noreturn` 宏所替代。示例：\n\n```\n#include\
+  \ \n#include \n#include \nnoreturn void justExit()\n{\nprintf(\"This function does\
+  \ not return. Exiting...\\n\");\nexit(0);\n}\nint main(void)\n{\njustExit();\n}\n\
+  ```\n\n\n\n## 33.3 使用 `_Generic` 的类型泛型宏\n\n`_Generic` 提供了一种在编译时根据给定控制表达式的类型，从多个表达式中选择一个的方法。泛型表达式/宏的蓝图如下：\n\
+  \n```\n_Generic ( 控制表达式, 关联列表 )\n```\n\n*控制表达式* 是一个表达式，其类型将与关联列表中列出的类型进行比较。关联列表是一个逗号分隔的列表，包含以下内容：\n\
+  \n*   `类型 1 : 表达式 1,`\n*   `类型 2 : 表达式 2,`\n*   `default : 默认表达式`\n\n控制表达式的类型会与列表中的类型进行比较。如果匹配其中一种类型，则泛型选择将变为冒号后面的表达式。\n\
+  \n假设我们有多个接受不同类型参数的函数。我们希望在使用单个泛型宏名称时，根据参数类型选择合适的函数。在这种情况下，我们可以按如下方式使用 `_Generic`\
+  \ 选择：\n\n```\n#include \n#define myfn(X) _Generic((X), \\\nint : myfn_i, \\\nfloat\
+  \ : myfn_f, \\\ndouble : myfn_d, \\\ndefault : myfn_ld \\\n)(X)\nvoid myfn_i(int\
+  \ x)\n{\nprintf(\"打印 int: %d\\n\", x);\n}\nvoid myfn_f(float x)\n{\nprintf(\"打印\
+  \ float: %f\\n\", x);\n}\nvoid myfn_d(double x)\n{\nprintf(\"打印 double: %f\\n\"\
+  , x);\n}\nvoid myfn_ld(long double x)\n{\nprintf(\"打印 long double: %Lf\\n\", x);\n\
+  }\nint main(void)\n{\nint x = 123;\nfloat f = 456.789f;\ndouble d = 101.112;\nlong\
+  \ double ld = 134.456l;\nmyfn(x);\nmyfn(f);\nmyfn(d);\nmyfn(ld);\n}\n```\n\n*输出：*\n\
+  \n```\n打印 int: 123\n打印 float: 456.789001\n打印 double: 101.112000\n打印 long double:\
+  \ 134.456000\n```\n\n此示例根据 `X` 的类型将 `myfn` 宏展开为相应的表达式。如果在关联列表中找不到匹配的类型，宏将展开为 `default`\
+  \ 表达式。在我们的例子中，默认表达式是 `myfn_ld` 函数。这种方法非常接近其他语言中的*函数重载*概念。\n\n## 33.4 `_Alignof`\
+  \ 运算符\n\n`_Alignof` 运算符返回类型的*对齐要求*。假设内存中有两个相同类型的数据对象，位于连续的内存地址中。对齐要求是对象的一个属性，它表示为了成功存储这些对象，这两个地址之间必须间隔多少字节。`_Alignof`\
+  \ 运算符为我们获取这个数字，其蓝图如下：\n\n```\n_Alignof(类型名称)\n```\n\n示例：\n\n```\n#include \nstruct\
+  \ S1\n{\nchar c;\nchar d;\n};\nstruct S2\n{\nchar c;\nint x;\n};\nint main(void)\n\
+  {\nprintf(\"char 的对齐值: %zu\\n\", _Alignof(char));\nprintf(\"int 的对齐值: %zu\\n\",\
+  \ _Alignof(int));\nprintf(\"struct S1 的对齐值: %zu\\n\", _Alignof(struct S1));\nprintf(\"\
+  struct S2 的对齐值: %zu\\n\", _Alignof(struct S2));\n}\n```\n\n*输出：*\n\n```\nchar 的对齐值:\
+  \ 1\nint 的对齐值: 4\nstruct S1 的对齐值: 1\nstruct S2 的对齐值: 4\n```\n\n在 `<stdalign.h>`\
+  \ 头文件中还有一个名为 `alignof` 的便捷宏，它会展开为我们的 `_Alignof` 运算符。\n\n## 33.5 `_Alignas` 说明符\n\
+  \n`_Alignas` 说明符在声明对象时修改对齐要求。`_Alignas` 说明符有两种语法，一种接受一个计算结果为字节数的*表达式*，另一种接受一个*类型名称*：\n\
+  \n*   `_Alignas (常量整数表达式)`\n*   `_Alignas (类型名称)`\n\n对齐表达式必须是 2 的正整数幂。例如，如果我们想强制结构体的特定对齐，可以这样写：\n\
+  \n```\n#include \nstruct MyStruct\n{\n_Alignas(16) int x[4];\n};\nint main(void)\n\
+  {\nprintf(\"MyStruct 的对齐值为: %zu 字节\\n\", _Alignof(struct MyStruct));\n}\n```\n\n\
+  *输出：*\n\n```\nMyStruct 的对齐值为: 16 字节\n```\n\n在此示例中，`struct MyStruct` 类型的每个对象都将按 16\
+  \ 字节边界对齐。我们也可以使用在 `<stdalign.h>` 头文件中定义的 `alignas` 宏。如果出现以下情况，编译器将报错：\n\n*   该值不是\
+  \ 0 或 2 的正整数幂\n*   该值超过了允许的最大对齐值\n*   该值小于物理上可能的最小对齐值\n\n## 33.6 匿名结构体和联合体\n\n没有名称的结构体（或联合体）称为*匿名结构体*。当我们需要将一个结构体（或联合体）嵌套在另一个结构体（或联合体）内部时，它们会非常有用。示例：\n\
+  \n```\n#include \nstruct MyStruct\n{\nint a;\nstruct // 匿名结构体\n{\nint b;\nint c;\n\
+  };\n};\nint main(void)\n{\nstruct MyStruct s;\ns.a = 123;\ns.b = 456;\ns.c = 789;\n\
+  printf(\"字段 a: %d\\n\", s.a);\nprintf(\"内部字段 b: %d\\n\", s.b);\nprintf(\"内部字段 c:\
+  \ %d\\n\", s.c);\n}\n```\n\n*输出：*\n\n```\n字段 a: 123\n内部字段 b: 456\n内部字段 c: 789\n\
+  ```\n\n在此示例中，我们使用了一个名为 `MyStruct` 的结构体。在该结构体内部，有一个名为 `a` 的整数字段和一个包含两个字段 `b` 和 `c`\
+  \ 的嵌套匿名结构体。要访问这些字段，我们只需使用 `s.b` 和 `s.c` 语法，因为匿名结构体的成员就是其外层结构体的成员。\n\n## 33.7 对齐内存分配：aligned_alloc\n\
+  \nC11 标准引入了 `aligned_alloc` 函数，用于分配具有指定对齐方式的内存块。其语法为：\n\n```\nvoid *aligned_alloc(size_t\
+  \ alignment, size_t size);\n```\n\n该函数定义在 `<stdlib.h>` 头文件中。分配的内存不会被初始化，并且必须使用 `free`\
+  \ 释放或使用 `realloc` 重新分配。以字节为单位的大小必须是 alignment 的倍数。示例：\n\n```\n#include \n#include\
+  \ \nint main(void)\n{\nint *p = aligned_alloc(512, 512 * sizeof *p);\nprintf(\"\
+  已分配一个 512 字节对齐的内存块。\\n\");\nprintf(\"地址为: %p\\n\", (void *)p);\nfree(p);\n}\n```\n\
+  \n*输出：*\n\n```\n已分配一个 512 字节对齐的内存块。\n地址为: 0x55ca95945200\n```\n\n## 33.8 对 UTF-16\
+  \ 和 UTF-32 的 Unicode 支持\n\nC11 标准提供了用于存储 UTF-16 和 UTF-32 编码字符串的类型。它们是 `char16_t`\
+  \ 和 `char32_t`。这两种类型以及 Unicode 转换函数都在 `<uchar.h>` 头文件中声明。示例：\n\n```\n#include \n\
+  int main(void)\n{\nchar16_t arr16[] = u\"我们的 16 位宽字符在此。\\n\";\nchar32_t arr32[]\
+  \ = U\"我们的 32 位宽字符在此。\\n\";\n}\n```\n\n我们对 `char16_t` 字符数组使用 **u** 前缀，对 `char32_t`\
+  \ 字符数组使用 **U** 前缀。\n\n`char16_t` 类型本身的宽度可能大于 16 位，但存储的值的宽度恰好是 16 位。类似地，对于 `char32_t`\
+  \ 类型，`char32_t` 类型本身的大小可能大于 32 位，但存储在该类型中的值的宽度恰好是 32 位。\n\n\n## 33.9 边界检查与线程概述\n\
+  \n虽然对以下特性的详细分析超出了本书的范围，但我们将简要提及 C11 标准中引入的两项额外内容。它们是*边界检查（安全）函数*和*线程支持库*。\n\n###\
+  \ 33.9.1 边界检查函数\n\n一些字符串和 I/O 函数可能会导致*缓冲区溢出*。C11 标准提供了一个可选扩展，其中包含所谓的*边界检查函数*，用于纠正此问题。这些函数也被称为安全函数，并带有\
+  \ `_s` 后缀。其中一些函数包括 `gets_s`、`fopen_s`、`printf_s`、`scanf_s`、`strcpy_s` 和 `wcscpy_s`。编译器可能不提供这些函数，并且只有在定义了\
+  \ `__STD_LIB_EXT1__` 宏时才可用。\n\n### 33.9.2 线程支持\n\nC11 标准提供了一个可选的线程支持库。这些函数定义在 `<threads.h>`\
+  \ 头文件中。这些函数为 C 语言带来了原生线程支持。它们允许创建和连接线程、创建互斥锁、同步访问、使用条件变量等。\n\n以下示例创建了一个线程，该线程执行一个接受一个参数的函数中的代码：\n\
+  \n```\n#include \n#include \nint dowork(void *arg)\n{\nthrd_t mythreadid = thrd_current();\n\
+  for (int i = 0; i < 5; i++)\n{\nprintf(\"Thread id: %lu, counter: %d, code: %s\\\
+  n\", mythreadid, i, (char *)arg);\n}\nreturn 0;\n}\nint main(void)\n{\nthrd_t mythread;\n\
+  // 创建一个执行函数代码的线程\nif (thrd_success != thrd_create(&mythread, dowork, \"Hello from\
+  \ a thread!\"))\n{\nprintf(\"Could not create a thread.\\n\");\nreturn 1;\n}\n//\
+  \ 将线程连接到主线程\nthrd_join(mythread, NULL);\n}\n```\n\n*输出：*\n\n```\nThread id: 140647017862912,\
+  \ counter: 0, code: Hello from a thread!\nThread id: 140647017862912, counter: 1,\
+  \ code: Hello from a thread!\nThread id: 140647017862912, counter: 2, code: Hello\
+  \ from a thread!\nThread id: 140647017862912, counter: 3, code: Hello from a thread!\n\
+  Thread id: 140647017862912, counter: 4, code: Hello from a thread!\n```\n\n此示例定义了一个将由我们的线程执行的函数。在\
+  \ `main` 程序中，我们通过调用 `thrd_create` 函数来创建/生成线程，并向其传递本地 `mythread` 变量的地址、要执行的函数名称 `dowork`\
+  \ 以及一个表示函数参数的字符串。在用户定义的函数 `dowork` 内部，我们还打印了通过 `thrd_current()` 函数调用获取的当前线程 ID。\n\
+  \n在 Linux 上编译多线程应用程序时，我们需要在编译字符串中添加 `-pthread` 标志：\n\n```\ngcc -Wall source.c -std=c11\
+  \ -pedantic -pthread\n```\n\n请注意，`<threads.h>` 支持是可选的，并且在 GCC 中可能未完全实现。\n\n"
+- '# 34. C17 标准
+
+
+  在撰写本文时，C17 标准（官方名称为 `ISO/IEC 9899:2018`）是最后发布的 C 标准。它取代了 C11 标准，没有引入新特性，并修复了 C11
+  中报告的错误。此标准的 `__STDC_VERSION__` 宏的值为 `201710L`。要针对 C17 标准进行编译，我们包含 `-stdc=17` 标志。示例：
+
+
+  ```
+
+  gcc -Wall source.c -std=c17 -pedantic
+
+  ```
+
+
+  C17 标准有时也被称为 *C18 标准*。C17 标准将被即将发布的标准（非正式地称为 C2X (C23) 标准）所取代。
+
+
+  '
+- "# 35. 即将发布的 C23 标准\n\n在撰写本文时，一个新的 C 标准正在制定中，非正式地称为 C23 或 C2X。该标准可能会在 2024 年发布，目前已有工作草案。目前，我们可以安装\
+  \ gcc 13 或更高版本以尝试一些 C23 特性。在针对 C23 标准编译时，我们需要在编译字符串中包含 `-std=c2x` 标志。\n\n## 35.1\
+  \ constexpr\n\n从 C23 开始，标记为 `constexpr` 的对象是在编译期间确定其值的常量。`constexpr` 对象必须在声明点完全初始化。尽管\
+  \ `constexpr` 对象占用内存并具有地址，但它们是只读的。以下示例将 `constexpr` 存储说明符应用于几个不同的对象：\n\n```\n#include\
+  \ \nint main(void)\n{\nconstexpr int x = 123;\nconstexpr unsigned u = 456u;\nconstexpr\
+  \ char mystring[] = {\"Hello.\"};\nprintf(\"The value of x is: %d\\n\", x);\nprintf(\"\
+  The value of u is: %u\\n\", u);\nprintf(\"The value of mystring is: %s\\n\", mystring);\n\
+  }\n```\n\n*输出：*\n\n```\nThe value of x is: 123\nThe value of u is: 456\nThe value\
+  \ of mystring is: Hello.\n```\n\n`constexpr` 对象也可以用作其他常量表达式中的初始化器。示例：\n\n```\n#include\
+  \ \nint main(void)\n{\nconstexpr int x = 10;\nenum\n{\nFIRST = x,\nSECOND,\nTHIRD\n\
+  };\nconstexpr int y = x;\nstatic int myvar = x + 20;\nint myarray[x]; // 有效，不是变长数组\n\
+  printf(\"The value of x is: %d\\n.\", x);\nprintf(\"The value of y is: %d\\n.\"\
+  , y);\nprintf(\"The value of myvar is: %d\\n.\", myvar);\nprintf(\"Declared an array\
+  \ of %d elements. Valid, not a VLA.\\n\", x);\n}\n```\n\n*输出：*\n\n```\nThe value\
+  \ of x is: 10\nThe value of y is: 10\nThe value of myvar is: 30\nDeclared an array\
+  \ of 10 elements. Valid, not a VLA.\n```\n\n此示例使用 `constexpr` 对象来初始化枚举器、另一个 `constexpr`\
+  \ 对象、静态变量以及数组声明内部。与在运行时确定值的常规常量不同，`constexpr` 对象的值在编译期间确定，并且可以安全地用于声明数组的大小，而不会参与创建变长数组。\n\
+  \n## 35.2 二进制整数常量\n\nC23 标准引入了二进制整数常量。二进制常量以 `0b` 或 `0B` 序列开头，后跟二进制数字 1 和/或 0。这允许我们使用二进制表示法来写出整数变量的值。示例：\n\
+  \n```\n#include \nint main(void)\n{\nint x = 0b1010;\nprintf(\"The value of the\
+  \ integer variable x is: %d\\n\", x);\n}\n```\n\n*输出：*\n\n```\nThe value of the\
+  \ integer variable x is 10\n```\n\n`0b1010` 整数常量是十进制数 10 的二进制表示。与以前的标准一样，如果需要，我们也可以向二进制常量添加整数后缀。让我们重写前面的示例以改用\
+  \ `unsigned` 类型：\n\n```\n#include \nint main(void)\n{\nunsigned x = 0b1010u;\nprintf(\"\
+  The value of the unsigned variable x is: %u\\n\", x);\n}\n```\n\n*输出：*\n\n```\n\
+  The value of the unsigned variable x is: 10\n```\n\n我们为整数常量添加了 `u` 后缀，以避免从 `int`\
+  \ 到 `unsigned` 的隐式转换。\n\n现在让我们编写一个示例，该示例使用十进制、十六进制、八进制和二进制整数常量来表示相同的值 100：\n\n```\n\
+  #include \nint main(void)\n{\nint x1 = 100; // 十进制\nint x2 = 0x64; // 十六进制\nint\
+  \ x3 = 0144; // 八进制\nint x4 = 0b01100100; // 二进制\nprintf(\"The value of the variable\
+  \ x1 is: %d\\n\", x1);\nprintf(\"The value of the variable x2 is: %d\\n\", x2);\n\
+  printf(\"The value of the variable x3 is: %d\\n\", x3);\nprintf(\"The value of the\
+  \ variable x4 is: %d\\n\", x4);\n}\n```\n\n*输出：*\n\n```\nThe value of the variable\
+  \ x1 is: 100\nThe value of the variable x2 is: 100\nThe value of the variable x3\
+  \ is: 100\nThe value of the variable x4 is: 100\n```\n\n## 35.3 true 和 false\n\n\
+  从 C23 开始，我们不必包含任何特定的头文件来定义可以为其分配 `true` 或 `false` 值的 `bool` 变量。这些预定义的 `true` 和 `false`\
+  \ 常量现在已成为 C23 中的关键字。示例：\n\n```\n#include \nint main(void)\n{\nbool condition = true;\n\
+  if (condition)\n{\nprintf(\"The condition is true.\\n\");\n}\nelse\n{\nprintf(\"\
+  The condition is false.\\n\");\n}\n}\n```\n\n*输出：*\n\n```\nThe condition is true\n\
+  ```\n\n在 C23 之前，我们必须包含 `<stdbool.h>` 头文件才能使用 `bool` 类型。\n\n\n\n## 35.4 nullptr\n\
+  \nC23 引入了一个新关键字 `nullptr`，用于表示一个*空指针常量*。该值是底层 `nullptr_t` 类型的一个预定义常量。该类型定义在 `<stddef.h>`\
+  \ 头文件中。在 C23 之前，我们必须使用 `NULL`、`(void*)` 或 `0` 来将指针设置为空指针常量。\n\n根据具体实现的不同，这可能会引发问题，因为\
+  \ `NULL` 是一个宏。从 C23 开始，我们可以使用关键字 `nullptr` 将指针初始化为空指针常量。示例：\n\n```\n#include \n\
+  #include \nint main(void)\n{\nint *p1 = nullptr;\ndouble *p2 = nullptr;\nstruct\
+  \ MyStruct *p3 = nullptr;\nprintf(\"The value of the p1 pointer is: %p.\\n\", (void*)p1);\n\
+  printf(\"The value of the p2 pointer is: %p.\\n\", (void*)p2);\nprintf(\"The value\
+  \ of the p3 pointer is: %p.\\n\", (void*)p3);\n}\n```\n\n*输出：*\n\n```\nThe value\
+  \ of the p1 pointer is: (nil).\nThe value of the p2 pointer is: (nil).\nThe value\
+  \ of the p3 pointer is: (nil).\n```\n\n## 35.5 空初始化器 ={}\n\n在 C23 中，我们可以使用 `={}`\
+  \ 语法（而非 `={0}`）为变量、数组和结构体使用空初始化器。当我们使用空初始化器显式初始化一个对象时，其底层值会被清零，我们无需再使用 `memset`\
+  \ 函数。示例：\n\n```\n#include \nint main(void)\n{\nint x = {};\nstruct MyStruct\n{\n\
+  int a;\ndouble b;\n} s = {};\nint arr[5] = {};\nprintf(\"The value of x is: %d.\\\
+  n\", x);\nprintf(\"The value of s.a is: %d.\\n\", s.a);\nprintf(\"The value of s.b\
+  \ is: %f.\\n\", s.b);\nprintf(\"The array values are: \");\nfor (int i = 0; i <\
+  \ 5; i++)\n{\nprintf(\"%d \", arr[i]);\n}\n}\n```\n\n*输出：*\n\n```\nThe value of\
+  \ x is: 0.\nThe value of s.a is: 0.\nThe value of s.b is: 0.000000.\nThe array values\
+  \ are: 0 0 0 0 0\n```\n\n## 35.6 #embed\n\n`#embed` 预处理指令用于在我们的程序/构建中包含二进制资源。\n\n\
+  要使用 `#embed` 指令，用某个外部 *somefile.dat* 文件的内容初始化单个变量，我们可以这样写：\n\n```\nint main(void)\n\
+  {\nint x = {\n#embed \"somefile.dat\"\n};\n}\n```\n\n上述示例仅在 *somefile.dat* 只产生一个值时有效。\n\
+  \n要使用 *somefile.dat* 初始化一个结构体，我们可以这样写：\n\n```\n#include \nint main(void)\n{\nstruct\
+  \ MyStruct\n{\nint x;\ndouble d;\n};\nstruct MyStruct s = {\n// 用逗号分隔的整型常量表达式初始化每个字段\n\
+  #embed \"somefile.dat\"\n};\n}\n```\n\n在这个示例中，我们使用了 `#embed` 预处理指令来初始化一个结构体，因为该指令可以产生以下内容之一：\n\
+  \n*   逗号分隔的整型常量表达式列表\n*   单个整型常量表达式\n*   无内容（以上都不是）\n\n要使用二进制资源（例如外部图片）的内容初始化一个固定宽度的\
+  \ `unsigned` 整型数组，我们可以这样写：\n\n```\n#include \n#include \nint main(void)\n{\nconst\
+  \ uint8_t arr[] = {\n#embed \"somefile.jpg\"\n};\n}\n```\n\n要使用文本文件的内容初始化一个字符数组，我们可以这样写：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nconst char arr[] = {\n#embed \"\
+  myfile.txt\"\n};\n}\n```\n\n`#embed` 指令也可以带有参数。我们要讨论的第一个参数是 `if_empty` 参数。如果二进制资源为空（例如，文件是空的），则\
+  \ `if_empty` 的内容会替换该指令。如果资源非空，则 `if_empty` 令牌的内容会被忽略。让我们修改前面的示例，检查文件是否为空，如果为空，则使用\
+  \ `if_empty` 参数将一些内容放入我们的字符数组中。示例：\n\n```\n#include \nint main(void)\n{\nconst char\
+  \ arr[] = {\n#embed \"myfile.txt\" if_empty('N', 'o ', ' ', 'd', 'a', 't', 'a')\n\
+  , '\\0'};\n}\n```\n\n在这个示例中，我们还添加了 `'\\0'` 的值，这是一个空终止字符。\n\n在需要初始化单个变量的场景中，`if_empty`\
+  \ 令牌可以简单地包含零：\n\n```\n#include \nint main(void)\n{\nint x = {\n#embed \"somefile.dat\"\
+  \ if_empty(0)\n};\n}\n```\n\n如果我们只想嵌入资源的一部分，我们可以限制读取的资源元素数量（不是字节，而是资源元素）。一个只从外部资源嵌入前十个元素的示例：\n\
+  \n```\n#include \nint main(void)\n{\nconst char arr[] = {\n#embed \"myfile.txt\"\
+  \ limit(10)\n};\n}\n```\n\n现在，我们的数组应该只有十个元素。\n\n## 35.7 属性\n\n多年来，存在许多由实现定义的语言扩展。C23\
+  \ 中采用属性是为了提供一种统一的、标准的语法来指定这些扩展/属性。属性主要用于声明和定义中，并且可以关联到类型、变量、声明和代码。属性的语法是：\n\n```\n\
+  [[attribute-list]] what_the_attribute_relates_to\n```\n\n其中一个属性是 `[[deprecated]]`。它将声明标记为已弃用/过时，导致编译器发出警告。示例：\n\
+  \n```\n#include \n// 已弃用的定义\n[[deprecated]]\nvoid myoldfunction()\n{\nprintf(\"\
+  This is a deprecated function.\\n\");\n}\nint main(void)\n{\nmyoldfunction();\n\
+  printf(\"Using deprecated code.\\n\");\n}\n```\n\n其他一些属性包括：\n\n*   `[[fallthrough]]`\
+  \ – 用于预期从前一个 case 中落空的情况\n*   `[[maybe_unused]]` – 当我们想要抑制编译器对未使用名称的警告时\n*   `[[nodiscard]]`\
+  \ – 当我们期望编译器在返回值被丢弃时发出警告时\n\n## 35.8 无参数函数声明\n\n我们现在可以声明一个不接受任何参数的函数，而无需在括号内包含 `void`\
+  \ 文本。我们现在可以确保函数的行为符合预期。示例：\n\n```\n#include \nvoid noparamsfn()\n{\nprintf(\"This\
+  \ function does not accept parameters.\\n\");\n}\nint main(void)\n{\nnoparamsfn();\n\
+  }\n```\n\n*输出：*\n\n```\nThis function does not accept parameters.\n```\n\n## 35.9\
+  \ strdup 函数\n\n`strdup` 函数返回一个指向字符串副本的指针。它的实现方式如同使用 `malloc` 为副本分配了空间。该函数在 `<string.h>`\
+  \ 头文件中声明，并具有以下语法：\n\n```\nchar *strdup(const char* arg);\n```\n\n通过 `strdup` 获得的指针之后必须被释放。示例：\n\
+  \n```\n#include \n#include \n#include \nint main(void)\n{\nconst char *s1 = \"This\
+  \ will be duplicated.\";\nchar *s2 = strdup(s1);\nprintf(\"The result is: %s\\n\"\
+  , s2);\nfree(s2);\n}\n```\n\n*输出：*\n\n```\nThe result is: This will be duplicated.\n\
+  ```\n\n还有一个 `strndup` 变体，它从源字符串复制 `N` 个字节，并具有以下语法：\n\n```\nchar *strndup(const char*\
+  \ arg, size_t N);\n```\n\n示例：\n\n```\n#include \n#include \n#include \nint main(void)\n\
+  {\nconst char *s1 = \"This will be duplicated.\";\nchar *s2 = strndup(s1, 17);\n\
+  printf(\"The result is: %s\\n\", s2);\nfree(s2);\n}\n```\n\n*输出：*\n\n```\nThe result\
+  \ is: This will be dupl\n```\n\n\n\n## 35.10 memccpy 函数\n\n`memccpy` 函数将数据从 *source*\
+  \ 指向的数据对象复制到 *destination* 指向的内存/对象。该函数在满足以下任一条件时停止复制：\n\n*   已复制 N 个字符。\n*   找到字符\
+  \ c。\n\n该函数在 `<string.h>` 头文件中声明，语法如下：\n\n```\nvoid *memccpy(void *restrict destination,\
+  \ const void *restrict source, int c, size_t N);\n```\n\n示例：\n\n```\n#include \n\
+  #include \nint main(void)\n{\nconst char source[] = \"Copy this until ~ is found.\"\
+  ;\nchar destination[sizeof source];\nconst char stopchar = '~';\nvoid *p = memccpy(destination,\
+  \ source, stopchar, sizeof destination);\nif (p)\n{\nprintf(\"找到终止字符。结果为：\\n\");\n\
+  printf(\"%s\\n\", destination);\n}\nelse\n{\nprintf(\"未找到终止字符。结果为：\\n\");\nprintf(\"\
+  %s\\n\", destination);\n}\n}\n```\n\n*输出：*\n\n```\n找到终止字符。结果为：\nCopy this until\
+  \ ~\n```\n\n如果找到终止字符 `stopchar`，该函数会返回一个指针，指向 `destination` 字符串中 `stopchar` 之后的下一个字符。如果未找到终止字符，则返回空指针。\n\
+  \n"
+- '# 第四部分 注意事项
+
+
+  '
+- "# 36. 不要使用 gets 函数\n\n`gets` 函数在 `<stdio.h>` 头文件中声明，它将输入读取到 `str` 指向的字符数组中，语法如下：\n\
+  \n```\nchar *gets (char* str);\n```\n\n此函数很危险，因为它可能导致缓冲区溢出，并可能引发缓冲区溢出攻击。该函数在 C99\
+  \ 标准中已被弃用，并在 C11 标准中被移除。不要使用此函数！\n\n解决方法是使用 `fgets` 替代。与 `gets` 不同，`fgets` 函数会进行边界检查，并且可以安全地避免缓冲区溢出情况。\n\
+  \n要使用 `fgets`，我们只需传入指向缓冲区 `buff` 的指针、可读取的最大字符数以及代表标准输入/键盘的 `stdio`。一个简单的示例：\n\n\
+  ```\n#include \nint main(void)\n{\nchar buff[100];\nprintf(\"请输入一个字符串：\\n\");\n\
+  fgets(buff, 100, stdin);\nprintf(\"结果为：%s\\n\", buff);\n}\n```\n\n*输出：*\n\n```\n\
+  请输入一个字符串：\n不要使用 gets 函数！\n结果为：不要使用 gets 函数！\n```\n\n或者，选择使用 `gets_s` 函数，该函数可能作为可选边界检查接口扩展的一部分，在你的\
+  \ C 实现中可用。\n\n"
+- "# 37. 使用变量前先初始化\n\n当我们声明局部变量时，它们不会被初始化。它们的值是不确定的。尝试访问未初始化的变量会导致*未定义行为*。一种情况是尝试打印未初始化的局部变量。以下示例演示了应避免的情况：\n\
+  \n```\n#include \nint main(void)\n{\nchar c;\nint x;\ndouble d;\nprintf(\"访问未初始化的变量...\\\
+  n\");\nprintf(\"%c, %d, %f\\n\", c, x, d); // 未定义行为\n}\n```\n\n*可能的输出：*\n\n```\n\
+  访问未初始化的变量...\n[, 32767, 0.000000\n```\n\n在此示例中，我们尝试访问/打印未初始化的局部变量。这会导致未定义行为，最好避免。\n\
+  \n我们应该始终在使用变量之前初始化（或赋值）它们。示例：\n\n```\n#include \nint main(void)\n{\nchar c = 'a';\n\
+  int x = 0;\ndouble d = 0.0;\nprintf(\"访问已初始化的变量...\\n\");\nprintf(\"%c, %d, %f\\\
+  n\", c, x, d); // 正确\n}\n```\n\n*输出：*\n\n```\n访问已初始化的变量...\na, 0, 0.000000\n```\n\
+  \n"
+- "# 38. 不要越界读取\n\n尝试访问不存在的数组元素会引发*未定义行为*。我们称之为*越界读取*。以下示例演示了尝试访问不存在的越界数组元素的常见情况：\n\
+  \n```\n#include \nint main(void)\n{\nint arr[5] = {10, 20, 30, 40, 50};\nprintf(\"\
+  尝试越界读取...\\n\");\nprintf(\"不存在的数组元素为：%d\\n\", arr[5]);\n}\n```\n\n*可能的输出：*\n\n```\n\
+  尝试越界读取...\n不存在的数组元素为：32767\n```\n\n在此示例中，我们声明了一个包含五个整数的数组。然后我们尝试使用 `a[5]` 访问第六个数组元素。但由于不存在元素\
+  \ `a[5]`，我们引发了未定义行为。这可能导致我们的程序执行任何操作，包括前面奇怪的输出结果。如果我们尝试访问 `a[10]`、`a[256]` 等，也会产生同样的效果。我们只能访问元素\
+  \ `a[0]` 到 `a[4]`。如果我们只想访问最后一个数组元素，可以将前面的示例重写为：\n\n```\n#include \nint main(void)\n\
+  {\nint arr[5] = {10, 20, 30, 40, 50};\nprintf(\"访问存在的数组元素...\\n\");\nprintf(\"存在的数组元素为：%d\\\
+  n\", arr[4]);\n}\n```\n\n*输出：*\n\n```\n访问存在的数组元素...\n存在的数组元素为：50\n```\n\n"
+- "# 39. 不要重复释放已分配的内存\n\n尝试*两次*释放已分配的内存会导致未定义行为。以下示例展示了错误使用两个 `free` 语句的情况：\n\n```\n\
+  #include \n#include \nint main(void)\n{\nprintf(\"分配内存...\\n\");\nint *p = malloc(sizeof(int));\n\
+  *p = 123;\nprintf(\"值为：%d\\n\", *p);\nprintf(\"释放两次 - 未定义行为。\\n\");\nfree(p);\n\
+  free(p); // 未定义行为\n}\n```\n\n*可能的输出：*\n\n```\n分配内存...\n值为：123\n释放两次 - 未定义行为。\nfree():\
+  \ 在 tcache 2 中检测到双重释放\n已中止（核心已转储）\n```\n\n在此示例中，我们错误地通过调用第二个 `free(p);` 语句尝试释放已经释放的内存。\n\
+  \n正确的方法是*只释放一次*已分配的内存：\n\n```\n#include \n#include \nint main(void)\n{\nprintf(\"\
+  分配内存...\\n\");\nint *p = malloc(sizeof(int));\n*p = 123;\nprintf(\"值为：%d\\n\", *p);\n\
+  printf(\"只释放一次内存。\\n\");\nfree(p); // 正确\n}\n```\n\n*输出：*\n\n```\n分配内存...\n值为：123\n\
+  只释放一次内存。\n```\n\n"
+- "# 40. 不要对 malloc 的结果进行强制类型转换\n\n在 C 语言中，我们不需要对 `malloc` 的结果进行强制类型转换。以下示例错误地进行了强制类型转换：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nprintf(\"对 malloc 的结果进行强制类型转换。不需要！\\\
+  n\");\nint *p = (int *)malloc(sizeof(int));\n*p = 123;\nprintf(\"结果为：%d\\n\", *p);\n\
+  free(p);\n}\n```\n\n*输出：*\n\n```\n对 malloc 的结果进行强制类型转换。不需要！\n结果为：123\n```\n\n此示例将\
+  \ `malloc` 的结果强制转换为 `int*` 类型。这是不必要的，因为 `malloc` 的返回值类型是 `void*`。而 `void*` 可以安全且隐式地转换为正确的指针类型。强制类型转换还会增加不必要的代码混乱。正确的示例应为：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nprintf(\"分配内存而不进行强制类型转换。\\n\");\n\
+  int *p = malloc(sizeof(int));\n*p = 123;\nprintf(\"结果为：%d\\n\", *p);\nfree(p);\n\
+  }\n```\n\n*输出：*\n\n```\n分配内存而不进行强制类型转换。\n结果为：123\n```\n\n此外，我们还可以将 `sizeof(int)`\
+  \ 表达式替换为 `sizeof *p` 表达式，以避免依赖类型名称。示例：\n\n```\n#include \n#include \nint main(void)\n\
+  {\nprintf(\"分配内存而不进行强制类型转换。\\n\");\nint *p = malloc(sizeof *p);\n*p = 123;\nprintf(\"\
+  结果为：%d\\n\", *p);\nfree(p);\n}\n```\n\n*输出：*\n\n```\n分配内存而不进行强制类型转换。\n结果为：123\n\
+  ```\n\n这种强制类型转换的习惯可能源于 C++ 世界，在 C++ 中需要进行强制类型转换。经验法则是：在 `C` 语言中，我们不需要对 `malloc`\
+  \ 的结果进行强制类型转换，而在 `C++` 中，我们应该进行强制类型转换。我们应该记住，C 和 C++ 是两种不同的编程语言，具有不同的规则集。\n\n\n\n"
+- "# 41. 不要使有符号整数溢出\n\n有符号整数能保存的值有上下限。`INT_MAX` 宏表示有符号整数的最大值，而有符号整数的最小值由 `INT_MIN`\
+  \ 宏表示。这些宏在 `<limits.h>` 头文件中声明。\n\n尝试存储高于允许最大值或低于允许最小值的值会导致*未定义行为*。示例：\n\n```\n\
+  #include \n#include \nint main(void)\n{\nint x = INT_MAX;\nprintf(\"最大整数值是：%d\\\
+  n\", x);\nprintf(\"尝试存储一个高于最大值的值...\\n\");\nx = INT_MAX + 1; // 未定义行为\nprintf(\"\
+  该变量现在的值是：%d\\n\", x);\n}\n```\n\n*输出：*\n\n```\n最大整数值是：2147483647\n尝试存储一个高于最大值的值...\n\
+  该变量现在的值是：-2147483648\n```\n\n此示例尝试存储一个高于 `int` 类型允许最大值的数字。这会导致未定义行为和所谓的*整数溢出*，从而输出奇怪的负数值。我们应该确保不会尝试存储超出允许范围的有符号整数值。\n\
+  \n注意\n\n使**无符号**整数溢出是定义明确的，但也应避免。\n\n"
+- "# 42. 通过 printf 打印指针时，将其转换为 void* 类型\n\n当使用 `printf` 函数和 `%p` 格式说明符打印指针的值（它指向的内存地址）时，我们需要先将该指针转换为\
+  \ `void*` 类型。简单地尝试通过 `printf` 打印指针值会导致未定义行为。示例：\n\n```\n#include \nint main(void)\n\
+  {\nint x = 123;\nint *p = &x;\nprintf(\"指针的值是：%p\\n\", p); // 未定义行为\n}\n```\n\n\
+  *可能的输出：*\n\n```\n指针的值是：0x7ffc57d762ec\n```\n\n此示例会导致未定义行为，因为 `%p` 格式说明符期望一个 `void*`\
+  \ 类型，而我们传入的是 `int*` 类型。尝试打印任何其他指针类型时也是如此。\n\n当使用 `printf` 函数和 `%p` 转换说明符打印指针值时，我们需要将指针转换为\
+  \ `void*` 类型。示例：\n\n```\n#include \nint main(void)\n{\nint x = 123;\nint *p = &x;\n\
+  printf(\"指针的值是：%p\\n\", (void *)p); // 正确\n}\n```\n\n*可能的输出：*\n\n```\n指针的值是：0x7ffe9d9262dc\n\
+  ```\n\n"
+- "# 43. 不要除以零\n\n尝试除以零 (0) 会导致未定义行为，如下例所示：\n\n```\n#include \nint main(void)\n{\n\
+  printf(\"尝试除以零...\\n\");\nint x = 123;\nint y = x / 0; // 未定义行为\nprintf(\"结果是：%d\\\
+  n\", y);\n}\n```\n\n*可能的输出：*\n\n```\n尝试除以零...\n浮点异常 (核心已转储)\n```\n\n与数学规则类似，在 C\
+  \ 语言中我们也不应该除以零。前面的示例会导致未定义行为。\n\n"
+- "# 44. 在何处使用指针？\n\n在本章中，我们将讨论几种指针的使用场景，包括将指针用作函数参数。\n\n## 44.1 指向现有对象的指针\n\n指针可以使用取地址运算符\
+  \ `&` 指向现有的数据对象。示例：\n\n```\n#include \nint main(void)\n{\nchar mychar = 'A';\nchar\
+  \ *p = &mychar;\nprintf(\"指向的值是：%c\\n\", *p);\n}\n```\n\n*输出：*\n\n```\n指向的值是：A\n\
+  ```\n\n此示例定义了一个 `char` 类型的变量，并使用 `&` 运算符使指针指向该变量/数据对象。变量的类型 `char` 与指针的 `char *`\
+  \ 类型匹配。如果我们想要一个指向现有 `int` 对象的指针，我们将使用 `int *` 类型的指针。示例：\n\n```\n#include \nint main(void)\n\
+  {\nint myvar = 123;\nint *p = &myvar;\nprintf(\"指向的值是：%d\\n\", *p);\n}\n```\n\n\
+  *输出：*\n\n```\n指向的值是：123\n```\n\n## 44.2 指向数组的指针\n\n指针可以指向一个数组。我们可以简单地将*数组名*赋值给*指针名*，而无需使用\
+  \ `&` 运算符。然后指针指向数组的第一个元素。示例：\n\n```\n#include \nint main(void)\n{\nint arr[] = {10,\
+  \ 20, 30, 40, 50};\nint *p = arr;\nprintf(\"第一个数组元素是：%d\\n\", *p);\n}\n```\n\n*输出：*\n\
+  \n```\n第一个数组元素是：10\n```\n\n要打印下一个数组元素，我们可以使用指针算术。通过将指针加 1，我们将其指向的地址增加 1（1 乘以指向元素的大小），即值为\
+  \ 20 的第二个数组元素。示例：\n\n```\n#include \nint main(void)\n{\nint arr[] = {10, 20, 30,\
+  \ 40, 50};\nint *p = arr;\nprintf(\"第一个数组元素是：%d\\n\", *p);\np++;\nprintf(\"下一个数组元素是：%d\\\
+  n\", *p);\n}\n```\n\n*输出：*\n\n```\n第一个数组元素是：10\n下一个数组元素是：20\n```\n\n要使用指针访问所有数组元素，我们可以使用下标运算符\
+  \ `[]` 结合索引/计数器来解引用指针，以遍历所有数组元素：\n\n```\n#include \nint main(void)\n{\nint arr[]\
+  \ = {10, 20, 30, 40, 50};\nint *p = arr;\nprintf(\"使用指针打印数组元素：\\n\");\nfor (int\
+  \ i = 0; i < 5; i++)\n{\nprintf(\"%d \", p[i]);\n}\n}\n```\n\n*输出：*\n\n```\n使用指针打印数组元素：\n\
+  10 20 30 40 50\n```\n\n## 44.3 指向字符串常量的指针\n\n字符串常量是用双引号括起来的字符数组。以下是一个字符串常量：\n\n\
+  ```\n\"Hello World!\"\n```\n\n字符串常量是一个字符数组，由可见字符加上末尾一个不可见的、以空字符结尾的 `\\0` 字符组成。字符串常量/字符数组的类型是\
+  \ `char[]`。我们可以直接将此字符串常量赋值给 `char*` 类型的指针。示例：\n\n```\n#include \nint main(void)\n\
+  {\nchar *str = \"Hello World!\";\nprintf(\"值是：%s\\n\", str);\n}\n```\n\n*输出：*\n\n\
+  ```\n值是：Hello World!\n```\n\n由于字符串常量本身是只读的且无法修改，我们还应该添加 `const` 限定符：\n\n```\n#include\
+  \ \nint main(void)\n{\nconst char *str = \"这个字符串不能被修改！\";\nprintf(\"值是：%s\\n\",\
+  \ str);\n}\n```\n\n*输出：*\n\n```\n值是：这个字符串不能被修改！\n```\n\n注意\n\n我们**不要**释放指向现有变量、数组和字符串常量的指针。我们只释放指向动态分配内存的指针。\n\
+  \n我们将在以下章节讨论指向动态分配内存的指针。\n\n## 44.4 指向动态分配内存的指针\n\n通过调用 `malloc`、`calloc` 和 `realloc`\
+  \ 获得的内存是*动态分配的内存*。指针可以指向这个新分配的内存块。当我们不再需要动态分配的内存时，必须显式地释放它。以下示例使用 `malloc` 为一个整数动态分配内存块：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nprintf(\"正在分配内存...\\n\");\nint *p\
+  \ = malloc(sizeof(int)); // 分配内存\nif (p)\n{\n*p = 123456; // 操作内存\nprintf(\"值是：%d\\\
+  n\", *p);\n}\nprintf(\"正在释放内存...\\n\");\nfree(p); // 释放内存\nprintf(\"完成。\\n\");\n\
+  }\n```\n\n*输出：*\n\n```\n正在分配内存...\n值是：123456\n正在释放内存...\n完成。\n```\n\n注意\n\n通过 `malloc`、`calloc`\
+  \ 或 `realloc` 获得的动态分配内存**必须**显式地释放/解除分配。\n\n\n\n## 44.5 指针作为函数参数\n\n函数可以拥有指针类型的参数。我们将指针作为参数传递给这些函数。下面的示例定义了一个函数，该函数期望一个整型指针作为参数，并修改指针所指向的值。示例：\n\
+  \n```\n#include \n#include \nvoid myfunction(int *arg)\n{\n*arg = 456;\n}\nint main(void)\n\
+  {\nint x = 123;\nint *p = &x;\nprintf(\"函数调用前指针指向的值: %d\\n\", *p);\nmyfunction(p);\n\
+  printf(\"函数调用后指针指向的值: %d\\n\", *p);\n}\n```\n\n*输出：*\n\n```\n函数调用前指针指向的值: 123\n\
+  函数调用后指针指向的值: 456\n```\n\n此示例定义了一个接受指针作为参数的函数。然后，该函数通过解引用参数来修改指针所指向的值。在 main 函数中，指针\
+  \ p 指向一个名为 `x` 的 `int` 变量。我们将该指针传递给函数，函数修改了指针所指向的值。\n\n要将一个*普通变量*传递给接受指针的函数，我们需要传入*变量/对象的地址*。示例：\n\
+  \n```\n#include \n#include \nvoid myfunction(int *arg)\n{\n*arg = 456;\n}\nint main(void)\n\
+  {\nint x = 123;\nprintf(\"函数调用前的值: %d\\n\", x);\nmyfunction(&x); // 传入 x 的地址\nprintf(\"\
+  函数调用后的值: %d\\n\", x);\n}\n```\n\n*输出：*\n\n```\n函数调用前的值: 123\n函数调用后的值: 456\n```\n\
+  \n此示例使用 `x` 的地址（`&x`）表达式作为接受指针类型参数的函数的参数。我们说我们是通过*地址/引用*传递参数。\n\n假设一个函数需要修改指针本身的值（而不是指针指向的值）。例如，函数将指针的值加一。在这种情况下，我们使用双重指针作为函数参数，并在主程序中传入指针变量的地址。示例：\n\
+  \n```\n#include \n#include \nvoid myfunction(int **arg)\n{\n(*arg)++;\n}\nint main(void)\n\
+  {\nint arr[] = {10, 20, 30};\nint *p = arr;\nprintf(\"函数调用前指针的值: %p\\n\", (void\
+  \ *)p);\nprintf(\"函数调用前指针指向的值: %d\\n\", *p);\nmyfunction(&p); // 传入指针\nprintf(\"\
+  函数调用后指针的值: %p\\n\", (void *)p);\nprintf(\"函数调用后指针指向的值: %d\\n\", *p);\n}\n```\n\n\
+  *可能的输出：*\n\n```\n函数调用前指针的值: 0x7fffe590b22c\n函数调用前指针指向的值: 10\n函数调用后指针的值: 0x7fffe590b230\n\
+  函数调用后指针指向的值: 20\n```\n\n该函数接受一个 `int **` 类型的参数（指向指针类型的指针）。它使用 `*arg` 表达式解引用双重指针（得到实际的指针类型\
+  \ `int*`），并使用 `++` 运算符递增它。`(*arg)++` 表达式中的括号确保解引用发生在递增之前。该函数递增的是指针本身的值。在主程序中，我们有一个指向数组第一个元素的指针。函数调用后，其值被递增，指针\
+  \ p 现在指向数组的第二个元素。\n\n结合结构体，指针还可以用于创建内存中的数据结构，例如链表、二叉树等。\n\n"
+- "# 45. 优先使用函数而非函数式宏\n\n我们应该优先编写和使用*真正的函数*，而不是*函数式宏*。虽然编写和使用函数式宏来代替函数可能很诱人，但出于以下原因，这可能不是一个好的选择：\n\
+  \n*   宏可能导致副作用。\n*   不执行类型检查。\n*   宏是预处理的，而不是编译的。\n*   它们不检查编译器错误，并且更难调试。\n\n考虑以下示例，它使用一个类似函数的宏来计算给定参数的平方：\n\
+  \n```\n#include \n#define SQR(a) ((a) * (a))\nint main(void)\n{\nint x = 1;\nint\
+  \ result = SQR(++x);\nprintf(\"使用宏的结果: %d\\n\", result);\n}\n```\n\n*输出：*\n\n```\n\
+  使用宏的结果: 9\n```\n\n此示例定义了一个计算数值平方的函数式宏。为了说明问题，我们传入 `++x` 表达式作为参数。我们得到的结果是 9，而不是预期的\
+  \ 4。这是因为 `SQR` 宏展开为 `((++a) * (++a))`，变量 `a` 被递增了两次。变量 `a` 现在变为 3，3 的平方等于 9。\n\n\
+  当使用函数时，我们得到预期的结果 4。示例：\n\n```\n#include \n#define SQR(a) ((a) * (a))\nint sqr(int\
+  \ a)\n{\nreturn a * a;\n}\nint main(void)\n{\nint x = 1;\nint result = SQR(++x);\n\
+  printf(\"使用宏的结果: %d\\n\", result);\nint y = 1;\nresult = sqr(++y);\nprintf(\"使用函数的结果:\
+  \ %d\\n\", result);\n}\n```\n\n*输出：*\n\n```\n使用宏的结果: 9\n使用函数的结果: 4\n```\n\n"
+- "# 46. 静态全局名称\n\n当我们在文件/全局作用域内定义变量或函数时，它们默认具有*外部链接*。它们可以从其他 .c 文件/翻译单元中引用。在全局作用域中，变量和函数前面的\
+  \ `static` 关键字将它们标记为仅对当前源文件/翻译单元（即声明/定义它们的单元）可见。我们说 `static` 说明符使它们具有*内部链接*。因此，我们不想与其他\
+  \ .c 文件共享的全局变量应标记为 `static`。全局变量 `globalx` 和函数 `globalfn()` 都定义在 *source.c* 文件中，并且也可以从其他\
+  \ *.c* 文件中引用：\n\n```\n#include \n// 全局作用域\nint globalx = 123;\nvoid globalfn(void)\n\
+  {\nprintf(\"全局变量的值为: %d\\n\", globalx);\n}\nint main(void)\n{\n// 局部作用域\nint localx\
+  \ = 456;\nglobalfn();\nprintf(\"局部变量的值为: %d\\n\", localx);\n}\n```\n\n*输出：*\n\n\
+  ```\n全局变量的值为: 123\n局部变量的值为: 456\n```\n\n相反，我们可以选择静态全局声明，使我们的 `globalx` 和 `globalfn()`\
+  \ 全局变量仅对 *source.c* 文件/翻译单元可见：\n\n```\n#include \n// 全局作用域\nstatic int globalx =\
+  \ 123;\nstatic void globalfn(void)\n{\nprintf(\"全局变量的值为: %d\\n\", globalx);\n}\n\
+  int main(void)\n{\n// 局部作用域\nint localx = 456;\nglobalfn();\nprintf(\"局部变量的值为: %d\\\
+  n\", localx);\n}\n```\n\n*输出：*\n\n```\n全局变量的值为: 123\n局部变量的值为: 456\n```\n\n现在，`static`\
+  \ 说明符应用于我们的全局变量，使它们对其他翻译单元不可见。我们说这些名称现在具有*内部链接*，使它们仅对当前翻译单元/源文件可见。\n\n"
+- "# 47. 头文件中应该放什么？\n\n本章解释头文件中应该放什么和不应该放什么。通常，当我们想在多个源文件之间共享数据时，我们会创建一个公共头文件，并将其包含在每个源文件中。对于以下示例，我们将使用两个源文件和一个公共头文件：\n\
+  \n*   myheaderfile.h – 共享头文件\n*   source.c – 主源文件\n*   source2.c – 第二个源文件\n\n一个好的做法是使用*包含守卫/头文件守卫*来保护\
+  \ *myheaderfile.h* 文件的内容：\n\n```\n#ifndef MYHEADERFILE_H\n#define MYHEADERFILE_H\n\
+  // 头文件源代码放在这里\n#endif\n```\n\n\n\n## 47.1 共享宏\n\n我们可以将宏定义包含在头文件中。这样，该宏就能在多个源文件/翻译单元中访问。*myheaderfile.h*\
+  \ 文件内容如下：\n\n```\n#ifndef MYHEADERFILE_H\n#define MYHEADERFILE_H\n#define MYMACRO\
+  \ 123\n#endif\n```\n\n然后，我们在 *source.c* 文件中包含该头文件：\n\n```\n#include \"myheaderfile.h\"\
+  \n#include \nvoid myfunction(); // 声明定义在 source2.c 中的函数\nint main(void)\n{\nprintf(\"\
+  从 main 函数调用宏: %d\\n\", MYMACRO);\nmyfunction();\n}\n```\n\n接着，我们在 *source2.c* 文件中包含同一个头文件：\n\
+  \n```\n#include \"myheaderfile.h\"\n#include \nvoid myfunction(void)\n{\nprintf(\"\
+  从 source2.c 中的函数调用宏: %d\\n\", MYMACRO);\n}\n```\n\n我们使用以下语法编译这两个源文件：\n\n```\ngcc\
+  \ -Wall source.c source2.c -std=c11 -pedantic && ./a.out\n```\n\n*输出：*\n\n```\n\
+  Calling macro from a main: 123\nCalling macro from a function inside a source2.c:\
+  \ 123\n```\n\n总结：我们创建了一个公共头文件，并将宏定义代码放入其中。然后，我们在两个源文件中都包含了该头文件。现在，`MYMACRO` 既可以在\
+  \ *source.c* 的 `main` 函数（以及任何其他函数）中访问，也可以在 *source2.c* 的 `myfunction` 函数（以及任何其他函数）中访问。\n\
+  \n请注意，我们还需要在 *source.c* 中创建 `myfunction` 的声明才能调用它。下一节将解释如何将函数声明移到我们的头文件中。\n\n##\
+  \ 47.2 函数声明\n\n当我们想要在多个源文件之间共享对全局函数的访问时，我们将这些函数声明放在一个公共头文件中。如果某个函数在任何源文件的文件作用域内定义，并且我们希望在其它源文件中使用它，我们就将该函数的声明放在一个共享头文件中。*myheaderfile.h*\
+  \ 文件示例：\n\n```\n#ifndef MYHEADERFILE_H\n#define MYHEADERFILE_H\nvoid myfunction();\
+  \ // 函数声明\n// 此函数定义在 source2.c 文件中\n#endif\n```\n\n*source.c* 文件内容：\n\n```\n#include\
+  \ \"myheaderfile.h\"\n#include \nint main(void)\n{\nprintf(\"调用定义在 source2.c 文件中的函数:\\\
+  n\");\nmyfunction();\n}\n```\n\n*source2.c* 文件：\n\n```\n#include \"myheaderfile.h\"\
+  \n#include \n// 函数定义\nvoid myfunction(void)\n{\nprintf(\"此函数定义在 source2.c 中。\\n\"\
+  );\n}\n```\n\n我们编译这两个源文件，并观察到以下输出：\n\n```\nCalling a function defined in the source2.c\
+  \ file:\nThis function is defined inside the source2.c.\n```\n\n总结：在我们的 *myheaderfile.h*\
+  \ 中，我们提供了 `myfunction` 的声明。然后，我们在两个源文件中都包含了该头文件。`myfunction` 函数本身定义在 *source2.c*\
+  \ 文件的全局/文件作用域内。现在，我们可以从任何包含了 *myheaderfile.h* 文件的源文件中调用 `myfunction` 函数。我们说该函数现在具有*共享访问*权限。\n\
+  \n## 47.3 共享的 extern 变量和常量\n\n对于共享的全局变量或常量，事情比仅仅将变量定义放在共享文件中要复杂一些。我们需要将共享变量的声明放在头文件中，并将它们标记为\
+  \ `extern`。然后，我们只需要在某个源文件中定义它们一次。\n\n`extern` 说明符表示该名称具有外部链接，并且可以在多个源文件/翻译单元中访问。全局名称（包括函数）默认是\
+  \ `extern` 的，我们不需要在全局函数上显式使用 extern。`extern` 也意味着该对象将具有静态存储期。\n\n虽然全局变量的使用存在争议，但这种方法允许我们为所有共享常量和变量提供一个集中的位置。*myheaderfile.h*\
+  \ 文件如下：\n\n```\n#ifndef MYHEADERFILE_H\n#define MYHEADERFILE_H\n// 共享常量和变量的声明\n\
+  extern const int MY_MAX;\nextern const char *MY_MESSAGE;\nextern const double MY_PI;\n\
+  // 共享变量\nextern int mysharedint;\nextern double myshareddouble;\n#endif\n```\n\n\
+  *source.c* 文件如下：\n\n```\n#include \"myheaderfile.h\"\n#include \n// myfunction 声明\n\
+  void myfunction(void);\nint main(void)\n{\nprintf(\"从 source.c 访问共享常量:\\n\");\n\
+  printf(\"%d, %s, %f\\n\", MY_MAX, MY_MESSAGE, MY_PI);\nprintf(\"从 source.c 访问共享全局变量:\\\
+  n\");\nprintf(\"%d %f\\n\", mysharedint, myshareddouble);\nmyfunction(); // 定义在\
+  \ source2.c 文件中\n}\n```\n\n*source2.c* 文件如下：\n\n```\n#include \"myheaderfile.h\"\
+  \n#include \n// 共享常量定义\nconst int MY_MAX = 123;\nconst char *MY_MESSAGE = \"This\
+  \ is a constant string.\";\nconst double MY_PI = 3.14;\n// 共享变量定义\nint mysharedint\
+  \ = 123;\ndouble myshareddouble = 456.789;\nvoid myfunction(void)\n{\nprintf(\"\\\
+  n 从 source2.c 访问共享常量:\\n\");\nprintf(\"%d, %s, %f\\n\", MY_MAX, MY_MESSAGE, MY_PI);\n\
+  printf(\"从 source2.c 访问共享全局变量:\\n\");\nprintf(\"%d %f\\n\", mysharedint, myshareddouble);\n\
+  }\n```\n\n*输出：*\n\n```\nAccessing shared constants from source.c:\n123, This is\
+  \ a constant string., 3.140000\nAccessing shared global variables from source.c:\n\
+  123 456.789000\nAccessing shared constants from source2.c:\n123, This is a constant\
+  \ string., 3.140000\nAccessing shared global variables from source2.c:\n123 456.789000\n\
+  ```\n\n对于共享全局变量和共享常量，事情稍微复杂一些。首先，我们需要在 *myheaderfile.h* 文件中声明共享变量和常量，并将它们标记为 `extern`。然后，我们只需要在其中一个源文件中*定义一次*它们。通过在两个源文件中都包含共享的\
+  \ myheaderfile.h 文件，我们可以从任何源文件访问共享全局变量。\n\n头文件不应提供定义，只应提供声明。源文件不应包含外部声明，只应包含定义。\n\
+  \n## 47.4 其他头文件\n\n我们的头文件在需要时也可以包含其他头文件。例如，我们用户自定义的头文件可以同时包含标准库和用户自定义的头文件。\n\n包含其他头文件的\
+  \ *myheaderfile.h* 文件可以如下所示：\n\n```\n#ifndef MYHEADERFILE_H\n#define MYHEADERFILE_H\n\
+  #include  // 包含标准库头文件\n#include \"userdefined.h\" // 包含用户自定义头文件\n#endif\n```\n\n"
+- '# 第五部分附录
+
+
+
+
+  '
+- "# 链接\n\n当我们编译源代码时，编译器会将头文件和源文件内容拼接起来，生成一个名为*翻译单元*的单一源文件。随后，翻译单元被用于生成一个*目标文件*。如果我们编译多个源文件，就会得到多个目标文件。然后，链接器将这些目标文件组装起来，生成一个*可执行文件*。\n\
+  \n*链接*可以看作是一种名称的属性，它决定了该名称在翻译单元之间的可访问性。这里的*名称*指的是*变量和函数*。如果一个名称仅对*当前*翻译单元内部可见，我们就称它具有*内部链接*。如果一个名称对*所有*翻译单元都可见，我们就称它具有*外部链接*。\n\
+  \n静态全局名称具有内部链接。示例：\n\n```\n#include \n// 全局作用域\nstatic int x = 123; // 内部链接\nstatic\
+  \ void myfunction() // 内部链接\n{\nprintf(\"值为: %d\\n\", x);\n}\nint main(void)\n{\n\
+  printf(\"调用一个具有内部链接的全局函数。\\n\");\nmyfunction();\n}\n```\n\n*输出：*\n\n```\n调用一个具有内部链接的全局函数。\n\
+  值为: 123\n```\n\n在全局/文件作用域内声明的名称默认具有*外部链接*。示例：\n\n```\n#include \n// 全局作用域\nint x\
+  \ = 123; // 外部链接\nvoid myfunction() // 外部链接\n{\nprintf(\"值为: %d\\n\", x);\n}\nint\
+  \ main(void)\n{\nprintf(\"调用一个具有外部链接的全局函数。\\n\");\nmyfunction();\n}\n```\n\n*输出：*\n\
+  \n```\n调用一个具有外部链接的全局函数。\n值为: 123\n```\n\n局部名称（函数内部的名称）没有链接。示例：\n\n```\n#include\
+  \ \n// 全局作用域\nint main(void)\n{\n// 局部作用域\nint x = 123; // 无链接\nprintf(\"一个无链接变量的值为:\
+  \ %d\\n\", x);\n}\n```\n\n*输出：*\n\n```\n一个无链接变量的值为: 123\n```\n\n"
+- "# 时间和日期\n\n`<time.h>` 头文件声明了一些函数，使我们能够处理日期和时间。本章将解释如何获取和格式化当前时间和日期。\n\n`time` 函数在\
+  \ `<time.h>` 头文件中声明，并以 `time_t` 类型的对象形式返回当前日期时间（自纪元以来的日期时间）。该函数具有以下签名：\n\n```\n\
+  timet_ time(time_t *arg);\n```\n\n`time_t` 类型是一种能够存储时间的类型。当 `arg` 为 `NULL` 时，`time`\
+  \ 函数可以返回日历时间：\n\n```\n#include \n#include \nint main(void)\n{\ntime_t mytime = time(NULL);\n\
+  printf(\"已将当前时间获取到 mytime 变量中。\\n\");\n}\n```\n\n或者将其存储在 `arg` 指向的对象中：\n\n```\n\
+  #include \n#include \nint main(void)\n{\ntime_t mytime;\ntime(&mytime);\nprintf(\"\
+  已将当前时间获取到 mytime 变量中。\\n\");\n}\n```\n\n获取和格式化时间涉及几个步骤。\n\n*   使用 `time` 函数获取当前日期时间。\n\
+  *   使用 `localtime` 或 `gmtime` 将获取的日期时间存储/转换为 `tm` 结构体。\n*   使用 `strftime` 格式化获取的时间。\n\
+  \n以下示例使用 `localtime` 函数获取日期时间并将其存储到 `tm` 结构体中：\n\n```\n#include \n#include \nint\
+  \ main(void)\n{\ntime_t mytime = time(NULL);\nstruct tm *now;\nnow = localtime(&mytime);\n\
+  printf(\"已获取并存储当前时间。\\n\");\n}\n```\n\n`localtime` 函数将获取的本地时间转换为 `tm` 日历时间。`tm`\
+  \ 结构体保存日历日期和时间。`tm` 结构体具有以下预定义的 `int` 类型成员字段：\n\n*   `tm_sec` – 秒，范围 0 到 60\n* \
+  \  `tm_min` – 分，范围 0 到 59\n*   `tm_hour` – 时，范围 0 到 23\n*   `tm_mday` – 日，范围 1 到\
+  \ 31\n*   `tm_mon` – 月，范围 0 到 11\n*   `tm_year` – 自 1900 年以来的年数\n*   `tm_wday` –\
+  \ 自星期日以来的天数，范围 0 到 6\n*   `tm_yday` – 自 1 月 1 日以来的天数，范围 0 到 365\n*   `tm_isdst`\
+  \ – 夏令时值，正数表示生效，零表示未生效\n\n最后要做的是使用 `strftime` 函数和适当的格式说明符将 `tm` 时间转换为字符串：\n\n```\n\
+  #include \n#include \nint main(void)\n{\ntime_t mytime = time(NULL);\nstruct tm\
+  \ *nowtm;\nchar str[70];\nnowtm = localtime(&mytime);\nstrftime(str, sizeof str,\
+  \ \"%T\", nowtm);\nprintf(\"当前时间为: %s\\n\", str);\n}\n```\n\n*输出：*\n\n```\n当前时间为:\
+  \ 23:02:10\n```\n\n`strftime` 函数根据所使用的格式说明符，将存储在 `tm` 结构体中的日历日期/时间转换为字符串。这里我们使用了\
+  \ `%T` 格式说明符，它等同于 `%H:%M:%S` 格式。\n\n要仅将获取的日期/时间格式化为日期，我们可以使用 `%D` 格式说明符。示例：\n\n\
+  ```\n#include \n#include \nint main(void)\n{\ntime_t mytime = time(NULL);\nstruct\
+  \ tm *nowtm;\nchar str[70];\nnowtm = localtime(&mytime);\nstrftime(str, sizeof str,\
+  \ \"%D\", nowtm);\nprintf(\"当前日期为: %s\\n\", str);\n}\n```\n\n*输出：*\n\n```\n当前日期为:\
+  \ 11/26/23\n```\n\n此示例在 `strftime` 函数内部使用 `%D` 格式说明符，仅输出获取的日期时间中的日期部分。`%D` 格式说明符等同于\
+  \ `%m/%d/%y` 格式。\n\n当我们填充 `tm` 结构体后，可以访问其各个字段。例如，如果我们需要访问并将分钟和秒显示为整数，我们可以这样写：\n\n\
+  ```\n#include \n#include \nint main(void)\n{\ntime_t mytime = time(NULL);\nstruct\
+  \ tm *nowtm;\nnowtm = localtime(&mytime);\nprintf(\"分钟和秒为: %d:%d\\n\", nowtm->tm_min,\
+  \ nowtm->tm_sec);\n}\n```\n\n*输出：*\n\n```\n分钟和秒为: 42:12\n```\n\n在此示例中，我们没有使用 `strftime`\
+  \ 函数将获取的日期时间转换为字符串。我们直接使用了 `tm` 结构体中表示分钟和秒的字段（称为 `tm_min` 和 `tm_sec`），并使用 `printf`\
+  \ 函数将它们打印出来。\n\n"
+- "# 位运算符\n\n到目前为止，我们都是以字节为单位来讨论数据。一个*字节*是内存/数据存储中可寻址的最小区域。我们通过变量和指针来访问和操作这块内存。一个字节可以用来表示单个\
+  \ `char` 变量的值。四个字节可以用来表示单个 `int` 的值。\n\n一个字节通常由八个更小的部分组成，称为*位*。一个位可以有两个值之一，我们象征性地将其称为\
+  \ 0 和 1。表示十进制数 1 的单个字节可以具有以下位表示：\n\n![](img/502111_2_En_50_Fig1_HTML.jpg)\n\n一个\
+  \ 8 位的数组示意图。依次为 0, 0, 0, 0, 0, 0, 0, 1。\n\n图 C-1\n\n表示十进制数 1 的八个位\n\n表示十进制值 10 的单个字节（通常，取决于实现和字节序）具有以下位：\n\
+  \n![](img/502111_2_En_50_Fig2_HTML.jpg)\n\n一个 8 位的数组示意图。依次为 0, 0, 0, 0, 1, 0, 1,\
+  \ 0。\n\n图 C-2\n\n表示十进制数 10 的八个位\n\n位运算符允许我们以多种方式操作一个或多个字节的各个位。我们讨论的第一个位运算符是按位取反运算符\
+  \ `~`。\n\n\n\n## 1 按位非运算符 ~\n\n按位非运算符 `~`，也称为*一元补码运算符*，返回对表达式中的每个位进行转换/翻转后的结果。该运算符具有以下签名：\n\
+  \n```\n~integral_type_expression\n```\n\n每个位的值 1 变为 0，值 0 变为 1。以下示例翻转整数常量 10 的位，并将结果存储到我们的\
+  \ `char` 变量中：\n\n```\n#include \nint main(void)\n{\nchar c = 10;\nprintf(\"The value\
+  \ is: %d\\n\", c);\nprintf(\"Applying the bitwise ~ operation...\\n\");\nc = ~10;\
+  \ // 按位非\nprintf(\"The value is: %d\\n\", c);\n}\n```\n\n*输出：*\n\n```\nThe value\
+  \ is: 10\nApplying the bitwise ~ operation...\nThe value is: -11\n```\n\n此示例首先将值\
+  \ 10 赋值给我们的 `char` 变量 `c`。请记住，我们可以将数字和字符常量都赋值给 char 变量。十进制值 `10` 等于二进制值 `00001010`。现在，我们的字节可能看起来像这样：\n\
+  \n![](img/502111_2_En_50_Fig3_HTML.jpg)\n\n一个 8 位的数组示意图。它依次读取 0、0、0、0、1、0、1 和 0。\n\
+  \n图 C-3\n\n表示十进制值 10 的八个位\n\n接下来，我们使用 `~10` 表达式对整数常量 `10` 执行按位非运算，并将结果赋值给我们的 `char`\
+  \ 变量。所有位都被翻转，结果字节现在看起来像这样：\n\n![](img/502111_2_En_50_Fig4_HTML.jpg)\n\n一个 8 位的数组示意图。它依次读取\
+  \ 1、1、1、1、0、1、0 和 1。\n\n图 C-4\n\n表示十进制值 -11 的八个位\n\n我们的变量 `c` 现在保存十进制值 `-11`，二进制表示为\
+  \ `11110101`。\n\n## 2 按位移位运算符 << 和 >>\n\n按位移位运算符 `<<` 和 `>>` 返回将整数表达式的位向左/右移动 N\
+  \ 位后的结果。按位操作数具有以下签名：\n\n*   `integral_expression << n_places` – 将位向左移动 *n_places*\
+  \ 位\n*   `integral_expression >> n_places` – 将位向右移动 *n_places* 位\n\n要将位向左移动四位，我们编写：\n\
+  \n```\n#include \nint main(void)\n{\nchar c = 10;\nprintf(\"The value before the\
+  \ bit shifting is: %d\\n\", c);\nc = c << 4;\nprintf(\"The value after the bit shifting\
+  \ is: %d\\n\", c);\n}\n```\n\n*输出：*\n\n```\nThe value before the bit shifting is:\
+  \ 10\nThe value after the bit shifting is: -96\n```\n\n此示例将十进制值 10 赋值给我们的 `char`\
+  \ 变量。然后，它执行左移四位，并将结果赋值给同一个变量。向左移位时，空出的位用零填充。左移前，值为 10 的字节看起来像这样：\n\n![](img/502111_2_En_50_Fig5_HTML.jpg)\n\
+  \n一个 8 位的数组示意图。它依次读取 0、0、0、0、1、0、1 和 0。\n\n图 C-5\n\n表示数字 10 的八个位\n\n左移四位后，字节看起来像这样：\n\
+  \n![](img/502111_2_En_50_Fig6_HTML.jpg)\n\n一个 8 位的数组示意图。它依次读取 1、0、1、0、0、0、0 和 0。\n\
+  \n图 C-6\n\n表示值 -96 的八个位\n\n二进制值 `10100000` 等于十进制值 `-96`。\n\n如果我们想将位向右移动四位，我们使用右移运算符\
+  \ `>>`。示例：\n\n```\n#include \nint main(void)\n{\nchar c = 10;\nprintf(\"The value\
+  \ before the bit shifting is: %d\\n\", c);\nc = c >> 4;\nprintf(\"The value after\
+  \ the bit shifting is: %d\\n\", c);\n}\n```\n\n*输出：*\n\n```\nThe value before the\
+  \ bit shifting is: 10\nThe value after the bit shifting is: 0\n```\n\n在此示例中，我们执行了向右移动四位的右移操作。在这种情况下，空出的位用零填充。\n\
+  \n当对有符号整数执行右移时，空出的位根据具体实现用 0 或符号位填充。以下是一个将有符号数的位移动四位的示例：\n\n```\n#include \nint\
+  \ main(void)\n{\nchar c = -10;\nprintf(\"The value before the bit shifting is: %d\\\
+  n\", c);\nc = c >> 4;\nprintf(\"The value after the bit shifting is: %d\\n\", c);\n\
+  }\n```\n\n*输出：*\n\n```\nThe value before the bit shifting is: -10\nThe value after\
+  \ the bit shifting is: -1\n```\n\n这里，我们执行向右移动四位的位移操作。空出的位用符号位值填充（空出的位用 1 填充），结果得到十进制值\
+  \ -1。移位前，十进制值为 -10 的字节看起来像这样：\n\n![](img/502111_2_En_50_Fig7_HTML.jpg)\n\n一个 8 位的数组示意图。它依次读取\
+  \ 1、1、1、1、0、1、1 和 0。\n\n图 C-7\n\n表示值 -10 的八个位\n\n将所有位向右移动四位并用 1 填充空出的位后，字节看起来像这样：\n\
+  \n![](img/502111_2_En_50_Fig8_HTML.jpg)\n\n一个 8 位的数组示意图。它依次读取 1、1、1、1、1、1、1 和 1。\n\
+  \n图 C-8\n\n表示数字 -1 的八个位\n\n提示\n\n尝试移动小于 -16 的值的位，以观察除 -1 之外的其他结果。\n\n以下示例将无符号值 256u\
+  \ 向右移动四位：\n\n```\n#include \nint main(void)\n{\nunsigned x = 256u;\nprintf(\"The\
+  \ value before the bit shifting is: %d\\n\", x);\nx = x >> 4;\nprintf(\"The value\
+  \ after the bit shifting is: %d\\n\", x);\n}\n```\n\n*输出：*\n\n```\nThe value before\
+  \ the bit shifting is: 256\nThe value after the bit shifting is: 16\n```\n\n在此示例中，我们使用了一个\
+  \ `unsigned int` 类型的变量，其十进制值为 256u。由于 `unsigned` 可以是 4 字节长，十进制数 256 可以有以下二进制表示：\n\
+  \n```\n00000000 00000000 00000001 00000000\n```\n\n将所有位向右移动四位后，二进制值可能看起来像这样：\n\n\
+  ```\n00000000 00000000 00000000 00010000\n```\n\n前面的位表示十进制值 16。\n\n注意\n\n多字节类型中字节的顺序取决于字节序。\n\
+  \n字节序是多字节数据/内存中字节的顺序（字节序列）。大端序将最高有效字节存储在开头。小端序将最高有效字节存储在多字节内存区域的末尾。\n\n\n\n## 3\
+  \ 按位与运算符 &\n\n按位与运算符 `&` 返回对左侧表达式的位与右侧参数对应位执行*逻辑与*运算的结果。`&` 运算符的语法如下：\n\n```\nleft_integral_expression\
+  \ & right_integral_expression\n```\n\n如果左侧和右侧表达式的位均为 1，则结果为 1，否则为 0。下表展示了按位与运算的结果：\n\
+  \n| X | Y | X & Y |\n| --- | --- | --- |\n| 1 | 1 | **1** |\n| 0 | 1 | **0** |\n\
+  | 1 | 0 | **0** |\n| 0 | 0 | **0** |\n\n一个使用 1111 和 1010 模式进行逻辑与按位运算的示例：\n\n```\n\
+  #include \nint main(void)\n{\nunsigned x = 255;\nprintf(\"按位与运算前的值: %d\\n\", x);\n\
+  x = x & 0xffff; // 0xffff 对应 1111 模式\nprintf(\"使用 1111 掩码进行按位与运算后的值: %d\\n\", x);\n\
+  unsigned y = 255;\nprintf(\"按位与运算前的值: %d\\n\", y);\ny = y & 0xaaaa; // 0xaaaa 对应\
+  \ 1010 模式\nprintf(\"使用 1010 掩码进行按位与运算后的值: %d\\n\", y);\n}\n```\n\n*输出：*\n\n```\n\
+  按位与运算前的值: 255\n使用 1111 掩码进行按位与运算后的值: 255\n按位与运算前的值: 255\n使用 1010 掩码进行按位与运算后的值: 170\n\
+  ```\n\n此示例对其两个操作数应用按位 `&` 运算符。首先，它使用十六进制常量 `0xffff` 作为其右侧表达式。`0xffff` 的值对应 1111\
+  \ 模式。`255 & 0xffff` 表达式的结果与原始值 255 相同。接下来，我们对 `y` 的位与十六进制常量 `0xaaaa` 的位执行按位与运算。`0xaaaa`\
+  \ 的值对应 `1010` 模式，`255 & 0xaaaa` 表达式的结果是十进制数 170。\n\n请注意，还有其他按位运算符。它们是：\n\n*   按位或\
+  \ `|`\n\n*   按位异或 `^`\n\n*   复合左移赋值 `>>=`\n\n*   复合右移赋值 `<<=`\n\n"
+- "# 数值极限\n\nC 标准库提供了帮助我们确定各种整数和浮点类型数值极限的工具。\n\n## 1 整数类型极限\n\n`<limits.h>` 头文件提供了用于检查各种整数类型和对象极限的实用宏。这里我们介绍几个。\n\
+  \n`CHAR_BIT` 宏常量表示一个字节中的位数。示例：\n\n```\n#include \n#include \nint main(void)\n{\n\
+  printf(\"一个字节中的位数: %d\\n\", CHAR_BIT);\n}\n```\n\n*输出：*\n\n```\n一个字节中的位数: 8\n```\n\
+  \n`CHAR_MIN` 和 `CHAR_MAX` 宏表示在我们的实现中 `char` 类型可以存储的最小值和最大值。示例：\n\n```\n#include\
+  \ \n#include \nint main(void)\n{\nprintf(\"char 可以存储的最小值是: %d\\n\", CHAR_MIN);\n\
+  printf(\"char 可以存储的最大值是: %d\\n\", CHAR_MAX);\n}\n```\n\n*输出：*\n\n```\nchar 可以存储的最小值是:\
+  \ -128\nchar 可以存储的最大值是: 127\n```\n\n`INT_MIN` 和 `INT_MAX` 宏表示 `int` 类型可以容纳的最小值和最大值。示例：\n\
+  \n```\n#include \n#include \nint main(void)\n{\nprintf(\"int 可以存储的最小值是: %d\\n\"\
+  , INT_MIN);\nprintf(\"int 可以存储的最大值是: %d\\n\", INT_MAX);\n}\n```\n\n*输出：*\n\n```\n\
+  int 可以存储的最小值是: -2147483648\nint 可以存储的最大值是: 2147483647\n```\n\n`<limits.h>` 头文件中声明的其他一些宏常量包括：\n\
+  \n*   `LONG_MIN` – `long` 类型可以容纳的最小值\n\n*   `LLONG_MIN` – `long long` 类型可以容纳的最小值\n\
+  \n*   `LONG_MAX` – `long` 类型可以容纳的最大值\n\n*   `LLONG_MAX` – `long long` 类型可以容纳的最大值\n\
+  \n*   `UCHAR_MAX` – `unsigned char` 类型可以容纳的最大值\n\n*   `UINT_MAX` – `unsigned` 类型可以容纳的最大值\n\
+  \n*   `ULONG_MAX` – `unsigned long` 类型可以容纳的最大值\n\n*   `ULLONG_MAX` – `unsigned long\
+  \ long` 类型可以容纳的最大值\n\n## 2 浮点类型极限\n\n作为 C 标准库的一部分，`<float.h>` 头文件定义了多个表示浮点类型最小值和最大值的宏。\n\
+  \n`FLT_MIN` 宏表示 `float` 类型的最小正数值。示例：\n\n```\n#include \n#include \nint main(void)\n\
+  {\nprintf(\"float 的最小正数值是: %e\\n\", FLT_MIN);\n}\n```\n\n*输出：*\n\n```\nfloat 的最小正数值是:\
+  \ 1.175494e-38\n```\n\n在此示例中，我们使用了 `%e` 格式说明符，它将浮点值转换为指数十进制（科学计数法）表示形式。\n\n`FLT_MAX`\
+  \ 宏表示 `float` 类型的最大值。示例：\n\n```\n#include \n#include \nint main(void)\n{\nprintf(\"\
+  float 的最大值是: %f\\n\", FLT_MAX);\n}\n```\n\n*输出：*\n\n```\nfloat 的最大值是: 340282346638528859811704183484516925440.000000\n\
+  ```\n\n另一个重要的宏是 `FLT_EPSILON` 常量，它表示 1.0 与可以使用 `float` 类型表示的下一个数字之间的差值。示例：\n\n```\n\
+  #include \n#include \nint main(void)\n{\nfloat f = 1.0f;\nprintf(\"f 的值是: %e\\n\"\
+  , f);\nprintf(\"下一个可表示的数字比它大: %e\\n\", FLT_EPSILON);\n}\n```\n\n*输出：*\n\n```\nf\
+  \ 的值是: 1.000000e+00\n下一个可表示的数字比它大: 1.192093e-07\n```\n\n其他浮点宏常量包括：\n\n*   `DBL_EPSILON`\
+  \ – 1.0 与可以使用 `double` 类型表示的下一个数字之间的差值\n\n*   `LDBL_EPSILON` – 1.0 与可以使用 `long double`\
+  \ 类型表示的下一个数字之间的差值\n\n*   `DBL_MIN` – `double` 类型的最小正数值\n\n*   `LDBL_MIN` – `long\
+  \ double` 类型的最小正数值\n\n*   `DBL_MAX` – `double` 类型的最大值\n\n*   `LDBL_MAX` – `long\
+  \ double` 类型的最大值\n\n"
+- '# 总结与建议
+
+
+  亲爱的读者，恭喜你读完了这本书。至此，你应该已经充分熟悉了 C 语言和 C 标准库的基本知识。
+
+
+  即使经过了几十年，C 编程语言仍然发展强劲。C 语言在现实世界中用在哪里？主要操作系统都是用 C 语言编写的。我们的机器中充满了各种硬件，其软件是用 C 语言编写的。大型工业设施由运行在用
+  C 语言编写的软件上的机器控制。大量的嵌入式开发依赖于 C 语言。因此，成为一名 C 语言开发者是一个不错的职业选择。
+
+
+  ## 1 接下来学什么？
+
+
+  一旦我们编写了程序，我们希望能够单步执行代码并检查所有值。这被称为*调试*。如果在 Linux 上，学习使用 *GDB* 进行调试，或者使用 Visual Studio
+  中的内置调试器。
+
+
+  学习数据结构和算法，以及如何用 C 语言实现它们。
+
+
+  当我们有一个由多个文件组成的大型项目时，我们希望通过调用底层构建系统来编译它们。学习诸如 *Make* 和 *CMake* 之类的构建系统。
+
+
+  软件项目使用所谓的*源代码控制*或*版本控制*软件进行管理。该软件允许我们管理和控制对源代码的更改。我们将源代码提交到仓库，进行更改，并在需要时回退代码。学习诸如
+  *Git*、*Subversion* 等版本控制软件。
+
+
+  探索 GitHub 上现有的 C 项目以及其他用 C 语言编写的开源项目。
+
+
+  ## 3 其他 C 语言书籍
+
+
+  如需更多 C 语言书籍，请参考 Stack Overflow 上精选的 C 语言书籍列表：
+
+
+  *   [`https://stackoverflow.com/questions/562303/the-definitive-c-book-guide-and-list`](https://stackoverflow.com/questions/562303/the-definitive-c-book-guide-and-list)
+
+
+
+
+  ## 4 条建议
+
+
+  C 语言是一种直接、过程化且相对简洁的语言。它能高效地映射到硬件，并赋予我们对机器的巨大控制力。以下是一些建议，或许能帮助你进一步提升 C 语言知识。
+
+
+  务必区分 C 和 C++，因为它们是两种完全不同的语言。
+
+
+  但最重要的是，享受用 C 语言编程的乐趣，因为 C 语言编程的世界是一个回报丰厚且令人兴奋的领域。
+
+
+  索引 A abs 函数 加法运算符 + _Alignas 说明符 _Alignof 运算符 分配内存两次 分配存储期 算术运算 数组 字符 定义 元素 初始化
+  多维 大小/计数 下标运算符 赋值运算符 = B 位运算符 与 非 移位 边界检查函数 内置宏 内置类型 浮点型 整型 类型 char C C11 标准 _Alignas
+  说明符 aligned_alloc 函数 _Alignof 运算符 匿名结构 边界检查函数 _Generic ISO/IEC 9899:2011 _Noreturn
+  函数说明符 _Static_assert 线程支持 unicode 转换函数 C17 标准 C23 标准 属性 二进制整数常量 constexpr #embed
+  空初始化器 memccpy 函数 无参数 nullptr strdup 函数 true 或 false 值 calloc 函数 字符数组 命令行参数 注释，Hello
+  World 声明 定义 条件编译 条件表达式 条件语句 常量 函数参数 指针 const 限定符 编译时错误 示例 类型 C 编程语言 定义 安装编译器 在 Linux
+  上 在 Windows 上 标准 系统编程 C 标准库函数 数学函数 内存操作函数 字符串转换函数 字符串操作函数 D 调试 自减运算符 -- #define
+  指令 指定初始化器 除以零，不要 动态内存分配 数组 calloc 示例 malloc realloc 调整大小 E 枚举 常量 定义 枚举项 示例 枚举项 定义
+  表达式 初始化 语句 类型转换 F fabs 函数 fgets 函数 文件输入 文件输出 浮点数除法/类型转换 浮点类型 float long double 形式参数
+  函数参数 通过指针/地址传递 通过值传递 声明 定义 练习 mySum() 参数 指针 printmessage() 返回语句 函数调用语句 类函数宏 函数宏
+  函数指针 G gets 函数 globalfn() H 头文件 示例 extern 变量/常量 函数声明 共享宏 标准库和用户定义 “Hello World”
+  程序 注释 Hello World 消息 “Hello World” 程序 I, J, K #if 指令 自增运算符 ++ 整数除法 ISO/IEC:9989
+  标准 迭代语句 do while while L 链接 localtime 函数 逻辑运算符 M 宏 malloc 函数 malloc，不要强制转换结果 memccpy
+  函数 memchr 函数 memcmp 函数 memcpy 函数 多维数组 MyEnum myFunction MyStruct mySum() 函数 N _Noreturn
+  函数说明符 数值限制 浮点类型 整数类型 O 运算符 算术 赋值 复合赋值 定义 相等性 自增/自减 逻辑 优先级 关系 P, Q 指针 算术 数组 指针数组
+  字符数组 声明/初始化 定义 指向现有对象 类型 使用数组 动态分配内存 现有对象 函数参数 字符串常量 void 后缀运算符 pow 函数 预处理器 内置宏
+  条件编译 #if #ifdef #ifndef #define 指令 类函数宏 #include #undef printf() 函数 printf 函数 printMessage()
+  putchar() 函数 putchar 函数 R 越界读取 实数 关系和逻辑运算符 关系运算符 右侧表达式或 rhs S scanf 函数 作用域 全局 局部
+  选择语句 if if-else switch 有符号整数，溢出 snprintf 函数 源文件 sqrt 函数 sscanf 函数 标准输入/键盘 fgets
+  scanf sscanf 标准输出 fputs printf putchar puts 语句 内置 定义 迭代 选择 静态全局名称 存储 分配存储期 自动存储期
+  静态存储期 strcat 函数 strcmp 函数 strcpy 函数 strdup 函数 strftime 函数 strlen 函数 strstr 函数 strtol
+  函数 结构 复制 声明 定义 函数参数 初始化 成员访问运算符 指针 自引用 typedef 别名 switch 语句 系统编程 T thrd_create 函数
+  time 函数 翻译单元 Typedef 声明 示例 U #undef 指令 未初始化变量 联合 用户自定义函数 V, W, X, Y, Z 变量声明 void*
+
+  '

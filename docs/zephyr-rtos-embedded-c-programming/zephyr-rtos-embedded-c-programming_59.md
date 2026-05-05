@@ -1,0 +1,2 @@
+# 在拥挤环境中应使用更高的超时时间。
+CONFIG_NET_MGMT_EVENT_QUEUE_TIMEOUT=5000

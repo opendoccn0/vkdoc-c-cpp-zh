@@ -1,0 +1,1 @@
+# manufacturer,sensor-spi.yaml,

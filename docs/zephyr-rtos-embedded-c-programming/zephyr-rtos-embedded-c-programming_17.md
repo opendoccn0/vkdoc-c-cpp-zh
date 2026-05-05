@@ -1,0 +1,3 @@
+# Network shell
+CONFIG_NET_SHELL=y
+CONFIG_SHELL=y

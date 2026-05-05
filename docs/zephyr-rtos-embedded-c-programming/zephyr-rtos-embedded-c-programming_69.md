@@ -1,0 +1,2 @@
+# 内核选项
+CONFIG_ENTROPY_GENERATOR=y

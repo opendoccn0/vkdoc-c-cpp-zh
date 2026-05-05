@@ -1,0 +1,3 @@
+# 网络 shell
+CONFIG_NET_SHELL=y
+CONFIG_SHELL=y

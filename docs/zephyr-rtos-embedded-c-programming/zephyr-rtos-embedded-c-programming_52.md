@@ -1,0 +1,2 @@
+# 系统设置
+CONFIG_NEWLIB_LIBC=y

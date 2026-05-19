@@ -1,5 +1,5 @@
 +   [Arduino 高级科学技巧](README.md)
-+   [免责声明](advanced-arduino-techniques-in-science_00.md)
++   [**《科学中的 Arduino 高级技术》作者序言**](advanced-arduino-techniques-in-science_00.md)
 +   [1. Arduino 与 Raspberry Pi](advanced-arduino-techniques-in-science_01.md)
 +   [2. 开发一个简化的 Python 监控与数据采集系统](advanced-arduino-techniques-in-science_02.md)
 +   [3. 高温与高热下的实验工作](advanced-arduino-techniques-in-science_03.md)

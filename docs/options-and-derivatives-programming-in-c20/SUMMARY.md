@@ -1,5 +1,5 @@
 +   [C++20 期权与衍生品编程](README.md)
-+   [目标读者](options-and-derivatives-programming-in-c20_00.md)
++   [引言](options-and-derivatives-programming-in-c20_00.md)
 +   [1. 期权概念](options-and-derivatives-programming-in-c20_01.md)
 +   [2. 金融衍生品](options-and-derivatives-programming-in-c20_02.md)
 +   [3. 基本 C++算法](options-and-derivatives-programming-in-c20_03.md)

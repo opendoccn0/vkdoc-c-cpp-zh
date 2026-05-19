@@ -1,5 +1,5 @@
 +   [PIC 微控制器中级 C 语言编程指南](README.md)
-+   [本书的目标与宗旨](intermediate-c-programming-for-the-pic-microcontroller_0.md)
++   [引言](intermediate-c-programming-for-the-pic-microcontroller_0.md)
 +   [1. 创建头文件](intermediate-c-programming-for-the-pic-microcontroller_1.md)
 +   [2. 控制七段数码管](intermediate-c-programming-for-the-pic-microcontroller_2.md)
 +   [3. 24 小时时钟](intermediate-c-programming-for-the-pic-microcontroller_3.md)

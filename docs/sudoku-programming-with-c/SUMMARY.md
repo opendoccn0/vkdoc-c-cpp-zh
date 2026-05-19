@@ -18,5 +18,5 @@
 +   [16. 谜题统计与更多谜题](sudoku-programming-with-c_16.md)
 +   [17. 特殊数独](sudoku-programming-with-c_17.md)
 +   [18. 多格数独](sudoku-programming-with-c_18.md)
-+   [开发环境](sudoku-programming-with-c_19.md)
-+   [缩写与首字母缩略词](sudoku-programming-with-c_20.md)
++   [A. 开发环境](sudoku-programming-with-c_19.md)
++   [B. 缩写与首字母缩略词](sudoku-programming-with-c_20.md)

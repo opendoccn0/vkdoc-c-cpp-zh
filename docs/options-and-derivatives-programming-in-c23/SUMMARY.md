@@ -1,5 +1,5 @@
 +   [C++23 期权与衍生品编程](README.md)
-+   [目标读者](options-and-derivatives-programming-in-c23_00.md)
++   [引言](options-and-derivatives-programming-in-c23_00.md)
 +   [1. 期权概念](options-and-derivatives-programming-in-c23_01.md)
 +   [2. 金融衍生品](options-and-derivatives-programming-in-c23_02.md)
 +   [3. 基础 C++ 算法](options-and-derivatives-programming-in-c23_03.md)

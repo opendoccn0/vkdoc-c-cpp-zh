@@ -1,5 +1,5 @@
 +   [C++17 入门指南](README.md)
-+   [使用本书](beginning-c17_0.md)
++   [引言](beginning-c17_0.md)
 +   [1. 基本概念](beginning-c17_1.md)
 +   [2. 介绍基本数据类型](beginning-c17_2.md)
 +   [3. 使用基本数据类型](beginning-c17_3.md)

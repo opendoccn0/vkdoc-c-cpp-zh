@@ -1,5 +1,5 @@
 +   [PIC 微控制器 Arduino 项目编程指南](README.md)
-+   [本书目标](programming-arduino-projects-with-the-pic-microcontroller_00.md)
++   [引言](programming-arduino-projects-with-the-pic-microcontroller_00.md)
 +   [1. MPLABX 简介](programming-arduino-projects-with-the-pic-microcontroller_01.md)
 +   [2. 编程基础](programming-arduino-projects-with-the-pic-microcontroller_02.md)
 +   [3. 七段数码管与步进电机](programming-arduino-projects-with-the-pic-microcontroller_03.md)

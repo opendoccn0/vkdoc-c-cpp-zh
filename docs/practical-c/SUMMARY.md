@@ -7,8 +7,6 @@
 +   [6. 字符串工具](practical-c_06.md)
 +   [7. 动态数组](practical-c_07.md)
 +   [8. 搜索](practical-c_08.md)
-+   [id idL idR  ..     Address         Left       Right](practical-c_09.md)
-+   [id idL idR  ..     Address         Left       Right](practical-c_10.md)
 +   [9. 排序](practical-c_11.md)
 +   [10. 数值积分](practical-c_12.md)
 +   [11. 嵌入式软件](practical-c_13.md)

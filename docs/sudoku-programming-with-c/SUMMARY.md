@@ -1,4 +1,5 @@
 +   [C 语言数独编程](README.md)
++   [引言](sudoku-programming-with-c_00.md)
 +   [1. 用 C 语言为数独谜题建模](sudoku-programming-with-c_01.md)
 +   [2. 策略](sudoku-programming-with-c_02.md)
 +   [3. 求解器程序](sudoku-programming-with-c_03.md)

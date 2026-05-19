@@ -1,5 +1,5 @@
 +   [C++ 11 探索指南](README.md)
-+   [如何使用本书](exploring-c-11_00.md)
++   [关于作者](exploring-c-11_00.md)
 +   [1. 磨砺你的工具](exploring-c-11_01.md)
 +   [2. 阅读 C 代码](exploring-c-11_02.md)
 +   [3. 整数表达式](exploring-c-11_03.md)

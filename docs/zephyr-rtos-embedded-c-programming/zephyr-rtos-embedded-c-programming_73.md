@@ -1,2 +1,0 @@
-# WPA 请求方
-CONFIG_WPA_SUPP=y

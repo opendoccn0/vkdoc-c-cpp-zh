@@ -1,3 +1,0 @@
-# 日志
-CONFIG_LOG=y
-CONFIG_PRINTK=y

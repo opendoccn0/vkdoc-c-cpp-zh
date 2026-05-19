@@ -1,5 +1,5 @@
 +   [C++20 入门指南](README.md)
-+   [使用本书](beginning-c20_00.md)
++   [引言](beginning-c20_00.md)
 +   [1. 基本概念](beginning-c20_01.md)
 +   [2. 引入基本数据类型](beginning-c20_02.md)
 +   [3. 使用基本数据类型](beginning-c20_03.md)

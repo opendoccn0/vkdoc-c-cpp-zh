@@ -1,5 +1,5 @@
 +   [C 秘籍](README.md)
-+   [本书读者对象](c-recipes_00.md)
++   [引言](c-recipes_00.md)
 +   [1. 欢迎来到 C 语言的世界](c-recipes_01.md)
 +   [2. 控制语句](c-recipes_02.md)
 +   [3. 函数与数组](c-recipes_03.md)

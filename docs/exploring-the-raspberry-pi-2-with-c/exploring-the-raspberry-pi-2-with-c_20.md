@@ -1,4 +1,4 @@
-# E. 类 MTop 和 Diskstat
+# F. 类 MTop 和 Diskstat
 
 本附录记录了第 3 章中 mtop 项目所使用的 MTop 和 Diskstat 类。它们用于收集信息以显示在 LED 矩阵上，例如：
 

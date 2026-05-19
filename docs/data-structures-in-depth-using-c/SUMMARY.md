@@ -1,5 +1,5 @@
 +   [C++ 数据结构深度解析](README.md)
-+   [本书适合读者](data-structures-in-depth-using-c_00.md)
++   [引言](data-structures-in-depth-using-c_00.md)
 +   [1. 引言](data-structures-in-depth-using-c_01.md)
 +   [2. 基本构建块](data-structures-in-depth-using-c_02.md)
 +   [3. 数组与动态数组](data-structures-in-depth-using-c_03.md)

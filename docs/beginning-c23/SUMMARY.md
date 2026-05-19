@@ -1,5 +1,5 @@
 +   [C++23 入门指南](README.md)
-+   [使用本书](beginning-c23_00.md)
++   [引言](beginning-c23_00.md)
 +   [1. 基本概念](beginning-c23_01.md)
 +   [2. 介绍基本数据类型](beginning-c23_02.md)
 +   [3. 使用基本数据类型](beginning-c23_03.md)

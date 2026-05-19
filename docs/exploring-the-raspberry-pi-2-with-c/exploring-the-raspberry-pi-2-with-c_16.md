@@ -1,4 +1,4 @@
-# Class GPIO 2
+# B. Class GPIO 2
 
 库类 GPIO 提供了一个非常简单的 API，用于在 C++ 程序中操作 Raspberry Pi GPIO 硬件。使用这个库类，你可以立即着手定义你的应用程序，而无需重写或改编代码。
 

@@ -1,2 +1,0 @@
-# export PREFIX=/opt/local
-

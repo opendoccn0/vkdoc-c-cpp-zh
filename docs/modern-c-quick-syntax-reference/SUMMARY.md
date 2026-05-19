@@ -1,5 +1,5 @@
 +   [Modern C 快速语法参考](README.md)
-+   [C 语言版本](modern-c-quick-syntax-reference_00.md)
++   [引言](modern-c-quick-syntax-reference_00.md)
 +   [1.  Hello World](modern-c-quick-syntax-reference_01.md)
 +   [2. 编译与运行](modern-c-quick-syntax-reference_02.md)
 +   [3. 变量](modern-c-quick-syntax-reference_03.md)

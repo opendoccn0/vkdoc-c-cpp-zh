@@ -1,4 +1,4 @@
-
+<!--
 
 ![](img/A978-1-4842-0847-2_CoverFigure_HTML.jpg)
 
@@ -23,8 +23,9 @@ DOI 10.1007/978-1-4842-0847-2
 本书通过 Springer Science+Business Media New York 在全球图书贸易中发行，地址：233 Spring Street, 6th Floor, New York, NY 10013。电话：1-800-SPRINGER，传真：(201) 348-4505，电子邮件：`orders-ny@springer-sbm.com`，或访问 [`www.springeronline.com`](http://www.springeronline.com/)。Apress Media, LLC 是一家加利福尼亚有限责任公司，其唯一成员（所有者）是 Springer Science + Business Media Finance Inc (SSBM Finance Inc)。SSBM Finance Inc 是一家特拉华州公司。如需翻译相关信息，请发送电子邮件至 `rights@apress.com`，或访问 [`www.apress.com`](http://www.apress.com/)。Apress 及 friends of ED 的书籍可批量购买用于学术、企业或促销用途。大多数图书也提供电子书版本和许可证。如需更多信息，请参考我们的特殊批量销售–电子书许可网页：[`www.apress.com/bulk-sales`](http://www.apress.com/bulk-sales)。作者在本文中引用的任何源代码或其他补充材料，读者可在 [`www.apress.com`](http://www.apress.com/) 获取。有关如何找到本书源代码的详细信息，请访问 [`www.apress.com/source-code/`](http://www.apress.com/source-code/)。  
 本作品受版权保护。出版商保留所有权利，无论涉及材料的全部或部分，特别是翻译、重印、插图重用、朗诵、广播、微缩胶片复制或任何其他物理方式，以及信息存储与检索、电子改编、计算机软件，或现在已知或今后开发的类似或不同方法的权利。  
 谨以此书献给我已故的父亲克劳迪斯·福斯特，他教会了我做一个负责任的人所应具备的纪律。同时也献给我的学生们——无论是过去、现在还是未来的。你们是我灵感和动力的源泉；你们是这本书存在的理由。
+-->
 
-前言
+# 前言
 
 本书的编写主要针对三个目标群体：最适合正在攻读软件工程课程的本科生。对于正在学习该学科入门课程的研究生来说，本书也会有所帮助。最后，对于需要快速参考各种软件工程方法的在职软件工程师，本书同样具有实用价值。
 

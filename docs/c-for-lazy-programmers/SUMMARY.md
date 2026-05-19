@@ -1,5 +1,5 @@
 +   [懒惰程序员的 C++](README.md)
-+   [为什么选择 SDL？](c-for-lazy-programmers_00.md)
++   [引言](c-for-lazy-programmers_00.md)
 +   [1. 开始入门](c-for-lazy-programmers_01.md)
 +   [2. 图像与声音](c-for-lazy-programmers_02.md)
 +   [3. 数字](c-for-lazy-programmers_03.md)

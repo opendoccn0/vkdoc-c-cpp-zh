@@ -68,57 +68,57 @@ Download section.
 
 Contents at a Glance
 
-About the Author . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xiii About the Technical Reviewer. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xv Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xvii
+About the Author xiii About the Technical Reviewerxv Acknowledgments . . . xvii
 
 ■**CHAPTER 1**
 
-Why C++/CLI? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+Why C++/CLI? 1
 
 ■**CHAPTER 2**
 
-Managed Types, Instances, and Memory. . . . . . . . . . . . . . . . . . . . . . . . 11
+Managed Types, Instances, and Memory. . . . 11
 
 ■**CHAPTER 3**
 
-Writing Simple .NET Applications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+Writing Simple .NET Applications . 31
 
 ■**CHAPTER 4**
 
-Assemblies, Metadata, and Runtime Services . . . . . . . . . . . . . . . . . . 49
+Assemblies, Metadata, and Runtime Services . . . 49
 
 ■**CHAPTER 5**
 
-Defining Managed Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 73
+Defining Managed Types . . . . 73
 
 ■**CHAPTER 6**
 
-Special Member Functions and Resource Management . . . . . . . . 117
+Special Member Functions and Resource Management . . . 117
 
 ■**CHAPTER 7**
 
 Using C++/CLI to Extend Visual C++ Projects
 
-with Managed Code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 143
+with Managed Code . . 143
 
 ■**CHAPTER 8**
 
-Mixing the Managed and the Native Type System . . . . . . . . . . . . . . 173
+Mixing the Managed and the Native Type System . . . . 173
 
 ■**CHAPTER 9**
 
-Managed-Unmanaged Transitions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 203
+Managed-Unmanaged Transitions . . . . 203
 
-■**CHAPTER 10** Wrapping Native Libraries . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 233
+■**CHAPTER 10** Wrapping Native Libraries . 233
 
-■**CHAPTER 11** Reliable Resource Management. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 253
+■**CHAPTER 11** Reliable Resource Management. 253
 
-■**CHAPTER 12** Assembly Startup and Runtime Initialization. . . . . . . . . . . . . . . . . . . 279
+■**CHAPTER 12** Assembly Startup and Runtime Initialization. . . . 279
 
-■**APPENDIX A** Programmatically Updating the .NET Security Policy . . . . . . . . . . . 303
+■**APPENDIX A** Programmatically Updating the .NET Security Policy . 303
 
-■**APPENDIX B** Measuring the Performance of Thunks . . . . . . . . . . . . . . . . . . . . . . . . 307
+■**APPENDIX B** Measuring the Performance of Thunks . . . . 307
 
-■**INDEX** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 319
+■**INDEX** . 319
 
 **iii**
 
@@ -126,67 +126,67 @@ Managed-Unmanaged Transitions . . . . . . . . . . . . . . . . . . . . . . . . . 
 
 Contents
 
-About the Author . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xiii About the Technical Reviewer. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xv Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xvii
+About the Author xiii About the Technical Reviewerxv Acknowledgments . . . xvii
 
 ■**CHAPTER 1**
 
-Why C++/CLI? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+Why C++/CLI? 1
 
-Extending C++ with .NET Features . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+Extending C++ with .NET Features . . . 1
 
-What Is .NET?. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+What Is .NET?. . 2
 
-What Is C++/CLI? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+What Is C++/CLI? . . . 3
 
-Building C++/CLI Applications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+Building C++/CLI Applications . . 3
 
-Object File Compatibility. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Object File Compatibility. . . 4
 
-Interaction Between Managed and Unmanaged Code . . . . . . . . . . . . . . . . . 6
+Interaction Between Managed and Unmanaged Code . . 6
 
-DLLs with Managed Entry Points . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+DLLs with Managed Entry Points 7
 
-Compilation Models. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+Compilation Models. . 8
 
-Wrapping Native Libraries . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+Wrapping Native Libraries . 9
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+Summary . . . . 10
 
 ■**CHAPTER 2**
 
-**Managed Types, Instances, and Memory** . . . . . . . . . . . . . . . . . . 11
+**Managed Types, Instances, and Memory** . . . 11
 
-System::Object. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+System::Object12
 
-Primitive Types. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+Primitive Types13
 
-Custom CTS Type Definitions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+Custom CTS Type Definitions . . 14
 
-Managed Memory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+Managed Memory . . 15
 
-Managed Heap . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+Managed Heap 15
 
-Tracking Handles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+Tracking Handles . . . 16
 
-Values and Objects . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+Values and Objects . 18
 
-Value Types and Reference Types. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+Value Types and Reference Types. . . . 20
 
-Boxing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+Boxing . . 20
 
-Unboxing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+Unboxing 22
 
-System::String . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+System::String 23
 
-Managed Arrays. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+Managed Arrays. . . . 24
 
-Managed Array Initialization. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+Managed Array Initialization. . . . 25
 
-Iterating Through an Array . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+Iterating Through an Array 26
 
-Managed Arrays of Tracking Handles . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+Managed Arrays of Tracking Handles . 28
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+Summary . . . . 29
 
 **v**
 
@@ -198,73 +198,73 @@ Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
 
 ■**CHAPTER 3**
 
-**Writing Simple .NET Applications** . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+**Writing Simple .NET Applications** . 31
 
-Referencing Assemblies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+Referencing Assemblies . . 31
 
-Assembly References in Visual Studio . . . . . . . . . . . . . . . . . . . . . . . . . 32
+Assembly References in Visual Studio 32
 
-Assemblies and Type Identity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+Assemblies and Type Identity . . 34
 
-Avoiding Naming Conflicts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+Avoiding Naming Conflicts 35
 
-Command-Line Arguments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+Command-Line Arguments . . . . 36
 
-Stream-Based IO . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+Stream-Based IO . . . 37
 
-Text IO . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+Text IO . . 38
 
-Reading and Writing Binary Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+Reading and Writing Binary Data . . . . 39
 
-Managed Exception Handling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+Managed Exception Handling . . 40
 
-try...finally . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+try...finally . . . . 42
 
-Web Requests . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+Web Requests 42
 
-Casting Managed Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+Casting Managed Types . . 43
 
-Managed Debug Helpers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+Managed Debug Helpers . 45
 
-Configuration Files. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+Configuration Files. . 46
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+Summary . . . . 47
 
 ■**CHAPTER 4**
 
-**Assemblies, Metadata, and Runtime Services** . . . . . . . . . . . . 49
+**Assemblies, Metadata, and Runtime Services** . . 49
 
-Assemblies and Metadata . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+Assemblies and Metadata 49
 
-Assembly Manifests . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+Assembly Manifests 51
 
-Metadata APIs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+Metadata APIs 52
 
-Assembly Identity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+Assembly Identity . . 53
 
-Assembly Loading and Deployment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 55
+Assembly Loading and Deployment . . 55
 
-The Global Assembly Cache (GAC) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+The Global Assembly Cache (GAC) . . . 56
 
-Version Redirections . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 57
+Version Redirections 57
 
-Manual Assembly Loading . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 59
+Manual Assembly Loading 59
 
-Consuming Metadata for Types and Type Members at Runtime. . . . . . . . 59
+Consuming Metadata for Types and Type Members at Runtime. . . 59
 
-Dynamic Type Instantiation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+Dynamic Type Instantiation . . . . 61
 
-Runtime Information About Type Members . . . . . . . . . . . . . . . . . . . . . 63
+Runtime Information About Type Members . 63
 
-Dynamic Member Access. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 64
+Dynamic Member Access. 64
 
-Access to Private Members . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 66
+Access to Private Members . . . . 66
 
-Attributes. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+Attributes67
 
-System::Runtime::Serialization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+System::Runtime::Serialization . 69
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 71
+Summary . . . . 71
 
 [www.it-ebooks.info](http://www.it-ebooks.info/)
 
@@ -274,81 +274,81 @@ Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
 
 ■**CHAPTER 5**
 
-**Defining Managed Types** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 73
+**Defining Managed Types** 73
 
-Type Visibility . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 74
+Type Visibility . 74
 
-Friend Assemblies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 74
+Friend Assemblies . . 74
 
-Value Type Definitions. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 76
+Value Type Definitions. . . . 76
 
-Managed Enums . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 77
+Managed Enums . . . 77
 
-Type Member Visibility . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 79
+Type Member Visibility . . . 79
 
-Visibility and Naming Conventions . . . . . . . . . . . . . . . . . . . . . . . . . . . . 82
+Visibility and Naming Conventions . . . 82
 
-Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 82
+Methods 82
 
-Default Arguments Are Not Supported . . . . . . . . . . . . . . . . . . . . . . . . . 84
+Default Arguments Are Not Supported 84
 
-const Methods Are Not Supported . . . . . . . . . . . . . . . . . . . . . . . . . . . . 85
+const Methods Are Not Supported . . . 85
 
-Fields . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 85
+Fields . . . 85
 
-Bye-Bye const . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 86
+Bye-Bye const 86
 
-Type Initialization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 86
+Type Initialization . . . 86
 
-Inheritance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 88
+Inheritance . . . 88
 
-Inheritance and Versioning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 90
+Inheritance and Versioning 90
 
-Virtual Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 91
+Virtual Functions . . . 91
 
-Overriding Interface Members. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 94
+Overriding Interface Members. . 94
 
-Interfaces Are Immutable . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 96
+Interfaces Are Immutable . 96
 
-Has-A Relationships . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 98
+Has-A Relationships 98
 
-Components . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 102
+Components . 102
 
-Handling Events of a Component . . . . . . . . . . . . . . . . . . . . . . . . . . . . 105
+Handling Events of a Component . . . 105
 
-Defining Custom Component Classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 106
+Defining Custom Component Classes . . . . 106
 
-Defining Custom Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 108
+Defining Custom Events . 108
 
-Event Handler Delegates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 111
+Event Handler Delegates 111
 
-Nontrivial Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 114
+Nontrivial Events . . 114
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 116
+Summary . . . 116
 
 ■**CHAPTER 6**
 
 **Special Member Functions and**
 
-**Resource Management** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 117
+**Resource Management** . 117
 
-Object Construction. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 117
+Object Construction117
 
 Virtual Functions Called on an Object During
 
-Construction Time. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 118
+Construction Time. . . . 118
 
-Order of Calls to Dependent Constructors . . . . . . . . . . . . . . . . . . . . . 121
+Order of Calls to Dependent Constructors . 121
 
-Object Destruction. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 123
+Object Destruction. 123
 
-Disposing Objects . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 126
+Disposing Objects . 126
 
-Cleanup for Automatic Variables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 128
+Cleanup for Automatic Variables . . . . 128
 
 Obtaining a Tracking Handle from an Implicitly
 
-Dereferenced Variable . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 129
+Dereferenced Variable 129
 
 [www.it-ebooks.info](http://www.it-ebooks.info/)
 
@@ -356,81 +356,81 @@ Dereferenced Variable . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
 
 ■CONTENTS
 
-Automatic Disposal of Fields . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 130
+Automatic Disposal of Fields . . 130
 
-Access to Disposed Objects. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 132
+Access to Disposed Objects. . . 132
 
-Requirements for Destructors of Managed Types . . . . . . . . . . . . . . . . . . . 134
+Requirements for Destructors of Managed Types . . . . 134
 
-auto_handle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 135
+auto_handle . 135
 
-auto_handle and cleanup . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 137
+auto_handle and cleanup 137
 
-Copy Constructors and Assignment Operators. . . . . . . . . . . . . . . . . . . . . . 140
+Copy Constructors and Assignment Operators. . 140
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 141
+Summary . . . 141
 
 ■**CHAPTER 7**
 
 **Using C++/CLI to Extend Visual C++ Projects with**
 
-**Managed Code** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 143
+**Managed Code** 143
 
-Up-Front Considerations. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 143
+Up-Front Considerations. 143
 
-Which Compilation Model Should You Choose? . . . . . . . . . . . . . . . . . . . . . 145
+Which Compilation Model Should You Choose? . 145
 
-Load-Time Dependencies to Other DLLs . . . . . . . . . . . . . . . . . . . . . . 146
+Load-Time Dependencies to Other DLLs . . 146
 
-Why Should You Use /clr:pure at All? . . . . . . . . . . . . . . . . . . . . . . . . . 148
+Why Should You Use /clr:pure at All? 148
 
-Compilation Models and .NET Security . . . . . . . . . . . . . . . . . . . . . . . 151
+Compilation Models and .NET Security . . . 151
 
 Adapting the Security Policy for Assemblies
 
-Using C++/CLI Interoperability. . . . . . . . . . . . . . . . . . . . . . . . . . . . 154
+Using C++/CLI Interoperability. . . 154
 
-Compatibility with Other Compiler Switches . . . . . . . . . . . . . . . . . . . . . . . 154
+Compatibility with Other Compiler Switches . . . 154
 
-Managed Compilation and the C/C++ Runtime Library . . . . . . . . . 155
+Managed Compilation and the C/C++ Runtime Library . . . . 155
 
-Managed Compilation and Exception Handling (/EHa) . . . . . . . . . . 155
+Managed Compilation and Exception Handling (/EHa) 155
 
-Features Incompatible with C++/CLI . . . . . . . . . . . . . . . . . . . . . . . . . 155
+Features Incompatible with C++/CLI 155
 
-Reviewing Compilation Models . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 156
+Reviewing Compilation Models 156
 
-Step by Step . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 157
+Step by Step . 157
 
-Step 1: Modifying Settings at the Project Level . . . . . . . . . . . . . . . . 158
+Step 1: Modifying Settings at the Project Level . 158
 
-Step 2: Creating a Second Precompiled Header. . . . . . . . . . . . . . . . 159
+Step 2: Creating a Second Precompiled Header. 159
 
-Step 3: Building and Testing. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 160
+Step 3: Building and Testing. . . 160
 
-Step 4: Adding Additional Source Files Compiled with /clr . . . . . . . 161
+Step 4: Adding Additional Source Files Compiled with /clr . . 161
 
-Step 5: Compiling Existing Files with /clr Only If Necessary. . . . . . 162
+Step 5: Compiling Existing Files with /clr Only If Necessary. 162
 
-Handling Exceptions Across Managed-Unmanaged Boundaries. . . . . . . 162
+Handling Exceptions Across Managed-Unmanaged Boundaries. . 162
 
-Mapping SEH Exceptions to .NET Exceptions . . . . . . . . . . . . . . . . . . 164
+Mapping SEH Exceptions to .NET Exceptions . . . 164
 
-Catching C++ Exceptions. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 166
+Catching C++ Exceptions166
 
-Catching Managed Exceptions in Native Code . . . . . . . . . . . . . . . . . 167
+Catching Managed Exceptions in Native Code . . 167
 
-General Hints for Mixed Compilation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 168
+General Hints for Mixed Compilation 168
 
-Avoid #pragma (un)managed . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 168
+Avoid #pragma (un)managed . 168
 
 Automatic Choice of Compilation Model: Avoid Warning 4793!. . . 169
 
-Predefined Macros for Compilation Models . . . . . . . . . . . . . . . . . . . 169
+Predefined Macros for Compilation Models . . . . 169
 
-Compilation Models and Templates . . . . . . . . . . . . . . . . . . . . . . . . . . 170
+Compilation Models and Templates . 170
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 171
+Summary . . . 171
 
 [www.it-ebooks.info](http://www.it-ebooks.info/)
 
@@ -440,81 +440,81 @@ Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
 
 ■**CHAPTER 8**
 
-**Mixing the Managed and the Native Type System** . . . . . . . 173
+**Mixing the Managed and the Native Type System** . . 173
 
-Using Native Types in Managed Code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 174
+Using Native Types in Managed Code . . . . 174
 
-Using C Structures in Managed Code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 177
+Using C Structures in Managed Code . . . . 177
 
-Using C++ Classes in Managed Code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 180
+Using C++ Classes in Managed Code . . . . 180
 
-String Literals. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 182
+String Literals182
 
-Passing Managed Memory to a Native Function . . . . . . . . . . . . . . . . . . . . 183
+Passing Managed Memory to a Native Function 183
 
-Converting Between Managed and Native Strings . . . . . . . . . . . . . . . . . . 186
+Converting Between Managed and Native Strings . . . 186
 
-Mixing the Type Systems When Defining Data Members . . . . . . . . . . . . . 188
+Mixing the Type Systems When Defining Data Members . . . 188
 
-Referring to Managed Objects in C++ Classes . . . . . . . . . . . . . . . . . . . . . 190
+Referring to Managed Objects in C++ Classes . 190
 
-Other Uses of gcroot and auto_gcroot . . . . . . . . . . . . . . . . . . . . . . . . 192
+Other Uses of gcroot and auto_gcroot . . . . 192
 
-General Hints Regarding gcroot and auto_gcroot . . . . . . . . . . . . . . 193
+General Hints Regarding gcroot and auto_gcroot . . . . 193
 
-Reducing the Overhead of gcroot and auto_gcroot . . . . . . . . . . . . . 194
+Reducing the Overhead of gcroot and auto_gcroot . . . 194
 
-Handling Events in Native Classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 197
+Handling Events in Native Classes . . 197
 
-Internals of the Delegate Map . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 199
+Internals of the Delegate Map . 199
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 201
+Summary . . . 201
 
 ■**CHAPTER 9**
 
-**Managed-Unmanaged Transitions** . . . . . . . . . . . . . . . . . . . . . . . . 203
+**Managed-Unmanaged Transitions** . . . . 203
 
-Interoperability, Metadata, and Thunks . . . . . . . . . . . . . . . . . . . . . . . . . . . . 204
+Interoperability, Metadata, and Thunks . . . 204
 
-Calling Managed Functions from Unmanaged Code . . . . . . . . . . . . . . . . . 205
+Calling Managed Functions from Unmanaged Code . . 205
 
 Interoperability Metadata for Unmanaged-to-
 
-Managed Transitions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 205
+Managed Transitions . 205
 
-Default Calling Conventions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 207
+Default Calling Conventions . . . 207
 
-Implicit Optimizations of Native-to-Managed Transitions. . . . . . . . . . . . . 208
+Implicit Optimizations of Native-to-Managed Transitions. . . 208
 
-Native and Managed Callers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 208
+Native and Managed Callers . . 208
 
-Managed Callers Only . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 209
+Managed Callers Only . . . 209
 
-Calling Native Functions from Managed Code . . . . . . . . . . . . . . . . . . . . . . 210
+Calling Native Functions from Managed Code . . 210
 
-Calling Local Native Functions from Managed Code . . . . . . . . . . . . 210
+Calling Local Native Functions from Managed Code . . 210
 
-Calling Native Functions Imported from DLLs. . . . . . . . . . . . . . . . . . 211
+Calling Native Functions Imported from DLLs. . . 211
 
-Calling C++ Classes Across Managed-Unmanaged Boundaries . . . . . . 214
+Calling C++ Classes Across Managed-Unmanaged Boundaries . 214
 
-Passing Native-Managed Boundaries with Function Pointers . . . . . . . . . 217
+Passing Native-Managed Boundaries with Function Pointers . . . . 217
 
-Passing Native-Managed Boundaries with Virtual Function Calls . . . . . . 220
+Passing Native-Managed Boundaries with Virtual Function Calls . 220
 
-Virtual Functions and Double Thunking . . . . . . . . . . . . . . . . . . . . . . . 222
+Virtual Functions and Double Thunking . . . 222
 
-Performance of Thunks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 223
+Performance of Thunks . 223
 
-Optimizing Thunks. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 225
+Optimizing Thunks. 225
 
-GetLastError-Caching . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 226
+GetLastError-Caching . . . 226
 
-Be Aware of Implicit GetLastError-Caching Optimizations . . . . . . . 229
+Be Aware of Implicit GetLastError-Caching Optimizations . . 229
 
-Generic Thunks and P/Invoke Type Marshaling . . . . . . . . . . . . . . . . . . . . . 231
+Generic Thunks and P/Invoke Type Marshaling . 231
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 232
+Summary . . . 232
 
 [www.it-ebooks.info](http://www.it-ebooks.info/)
 
@@ -522,73 +522,73 @@ Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
 
 ■CONTENTS
 
-■**CHAPTER 10 Wrapping Native Libraries**. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 233
+■**CHAPTER 10 Wrapping Native Libraries**. . . 233
 
-Up-Front Considerations. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 233
+Up-Front Considerations. 233
 
 Should You Implement Wrapper Types in a Separate
 
-DLL or Integrate Them into the Native Library Project?. . . . . . . 233
+DLL or Integrate Them into the Native Library Project?. . 233
 
-Which Features of the Native Library Should Be Exposed? . . . . . . 234
+Which Features of the Native Library Should Be Exposed? . 234
 
-Language Interoperability . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 235
+Language Interoperability . . . . 235
 
-Wrapping C++ Classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 237
+Wrapping C++ Classes . 237
 
-Mapping Native Types to CLS-Compliant Types . . . . . . . . . . . . . . . . 238
+Mapping Native Types to CLS-Compliant Types . 238
 
-Mapping C++ Exceptions to Managed Exceptions . . . . . . . . . . . . . 242
+Mapping C++ Exceptions to Managed Exceptions . . . 242
 
 Mapping Arguments of Managed Array Types to Native Types . . . 243
 
-Mapping Other Non-Primitive Arguments . . . . . . . . . . . . . . . . . . . . . 244
+Mapping Other Non-Primitive Arguments . 244
 
-Supporting Inheritance and Virtual Functions . . . . . . . . . . . . . . . . . . 248
+Supporting Inheritance and Virtual Functions . . . 248
 
-General Recommendations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 250
+General Recommendations . . . 250
 
-Simplify Wrappers Right from the Start . . . . . . . . . . . . . . . . . . . . . . . 250
+Simplify Wrappers Right from the Start . . . 250
 
-Be Aware of the .NET Mentality. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 250
+Be Aware of the .NET Mentality250
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 251
+Summary . . . 251
 
-■**CHAPTER 11 Reliable Resource Management** . . . . . . . . . . . . . . . . . . . . . . . . . . 253
+■**CHAPTER 11 Reliable Resource Management** . 253
 
-Wrapping Native Resources. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 255
+Wrapping Native Resources. . . 255
 
-Limits of IDisposable::Dispose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 257
+Limits of IDisposable::Dispose 257
 
-Garbage Collection and Last-Chance Cleanup . . . . . . . . . . . . . . . . . . . . . . 257
+Garbage Collection and Last-Chance Cleanup . . 257
 
-What Should a Finalizer Clean Up?. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 259
+What Should a Finalizer Clean Up?. . 259
 
-Finalization Issue 1: Timing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 260
+Finalization Issue 1: Timing . . . 260
 
-When Is a Reference on the Stack a Root Reference? . . . . . . . . . . 261
+When Is a Reference on the Stack a Root Reference? 261
 
-Reproducing the Finalization Timing Problem. . . . . . . . . . . . . . . . . . 262
+Reproducing the Finalization Timing Problem. . . 262
 
 Preventing Objects from Being Finalized During P/Invoke Calls . . 265
 
-Finalization Issue 2: Graph Promotion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 266
+Finalization Issue 2: Graph Promotion . . . . 266
 
-Prioritizing Finalization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 268
+Prioritizing Finalization . . 268
 
-Finalization Issue 3: Asynchronous Exceptions . . . . . . . . . . . . . . . . . . . . . 269
+Finalization Issue 3: Asynchronous Exceptions . 269
 
-ThreadAbortException. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 270
+ThreadAbortException. . . 270
 
-StackOverflowException . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 271
+StackOverflowException . 271
 
-OutOfMemoryException . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 273
+OutOfMemoryException . 273
 
-ExecutionEngineException . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 274
+ExecutionEngineException . . . . 274
 
-SafeHandle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 274
+SafeHandle . . 274
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 277
+Summary . . . 277
 
 [www.it-ebooks.info](http://www.it-ebooks.info/)
 
@@ -596,41 +596,41 @@ Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
 
 **xi**
 
-■**CHAPTER 12 Assembly Startup and Runtime Initialization** . . . . . . . . . . . . 279
+■**CHAPTER 12 Assembly Startup and Runtime Initialization** . . 279
 
-Application Startup . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 279
+Application Startup 279
 
-CLR Startup. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 280
+CLR Startup. . 280
 
-Loading the Application Assembly . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 281
+Loading the Application Assembly . . 281
 
-CRT Initialization in /clr[:pure] Assemblies . . . . . . . . . . . . . . . . . . . . . . . . . 281
+CRT Initialization in /clr[:pure] Assemblies 281
 
-Linking the CRT in Mixed-Code Assemblies . . . . . . . . . . . . . . . . . . . . . . . . 283
+Linking the CRT in Mixed-Code Assemblies . . . . 283
 
-The Module Constructor . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 284
+The Module Constructor . 284
 
-The Managed Entry Point . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 285
+The Managed Entry Point 285
 
-DLL Startup. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 288
+DLL Startup. . 288
 
-CRT Initialization in /clr DLLs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 291
+CRT Initialization in /clr DLLs . . 291
 
-Custom Startup Logic and Load-Time Deadlocks . . . . . . . . . . . . . . 292
+Custom Startup Logic and Load-Time Deadlocks . . . . 292
 
-Initialization of Global and Static Variables . . . . . . . . . . . . . . . . . . . . 296
+Initialization of Global and Static Variables 296
 
-DLLs and Module Constructors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 298
+DLLs and Module Constructors 298
 
-Initialization Timing Problems . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 298
+Initialization Timing Problems . 298
 
-CRT Initialization in /clr:pure DLLs . . . . . . . . . . . . . . . . . . . . . . . . . . . 302
+CRT Initialization in /clr:pure DLLs . . 302
 
 ■**APPENDIX A Programmatically Updating the .NET Security Policy**. . . . 303
 
-■**APPENDIX B Measuring the Performance of Thunks**. . . . . . . . . . . . . . . . . . . 307
+■**APPENDIX B Measuring the Performance of Thunks**. . . . 307
 
-■**INDEX** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 319
+■**INDEX** . 319
 
 [www.it-ebooks.info](http://www.it-ebooks.info/)
 

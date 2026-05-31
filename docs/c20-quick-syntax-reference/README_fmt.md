@@ -1,7 +1,0 @@
-# C++20 快速语法参考
-
-> 原文：[`C++20 Quick Syntax Reference`]().
-> 
-> 译者：飞龙
-> 
-> 协议：[`CC BY-NC-SA 4.0`](http://creativecommons.org/licenses/by-nc-sa/4.0/)
